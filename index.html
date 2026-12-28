@@ -441,21 +441,21 @@ document.addEventListener('DOMContentLoaded', () => {
       grammarTitle: 'Starter: Would you like...? / Whose ... is that?',
       grammarTip: '詢問對方想吃什麼用 Would you like some...?；詢問物品是誰的用 Whose ... is that?',
       grammar: [
-        { q: 'Would you like some beef sandwiches? ___, please.', options: ['Yes', 'No', 'It'], ans: 'Yes', hint: '搭配 please 通常表示肯定回答 Yes, please.' },
-        { q: '___ soda is that on the chair? It is my soda.', options: ['Whose', 'Who', 'Where'], ans: 'Whose', hint: '詢問「誰的」物品要用 Whose。' },
-        { q: "What would you like for dinner? I'd like some ___.", options: ['salad', 'fever', 'headache'], ans: 'salad', hint: '晚餐想吃的食物是 salad。' },
-        { q: '___ you have a fever? Yes, I do. I feel bad.', options: ['Do', 'Does', 'Are'], ans: 'Do', hint: '主詞是 you，助動詞用 Do。' }
+        { q: 'Would you like some beef sandwiches? ___, please.', options: ['Yes', 'No', 'It', 'They'], ans: 'Yes', hint: '搭配 please 通常表示肯定回答 Yes, please.' },
+        { q: '___ soda is that on the chair? It is my soda.', options: ['Whose', 'Who', 'Where', 'What'], ans: 'Whose', hint: '詢問「誰的」物品要用 Whose。' },
+        { q: "What would you like for dinner? I'd like some ___.", options: ['salad', 'fever', 'headache', 'soda'], ans: 'salad', hint: '晚餐想吃的食物是 salad。' },
+        { q: '___ you have a fever? Yes, I do. I feel bad.', options: ['Do', 'Does', 'Are', 'Is'], ans: 'Do', hint: '主詞是 you，助動詞用 Do。' }
       ],
       readingTitle: 'Starter Story: Let’s Have a Picnic!',
       story: "It's sunny outside. Let's have a picnic! Good idea! Would you like some beef sandwiches? Yes, please. I'd like some cheeseburgers. Whose soda is that on the chair? It's my soda. Watch out!",
       questions: [
-        { q: 'How is the weather outside?', options: ['Rainy', 'Sunny', 'Cloudy'], ans: 'Sunny' },
-        { q: 'What food does the girl ask about?', options: ['Beef sandwiches', 'Pizza', 'Noodles'], ans: 'Beef sandwiches' },
-        { q: 'Where is the soda?', options: ['On the table', 'On the chair', 'In the bag'], ans: 'On the chair' }
+        { q: 'How is the weather outside?', options: ['Rainy', 'Sunny', 'Cloudy', 'Windy'], ans: 'Sunny' },
+        { q: 'What food does the girl ask about?', options: ['Beef sandwiches', 'Pizza', 'Noodles', 'Salad'], ans: 'Beef sandwiches' },
+        { q: 'Where is the soda?', options: ['On the table', 'On the chair', 'In the bag', 'Under the tree'], ans: 'On the chair' }
       ],
       listening: [
-        { say: 'Would you like some beef sandwiches?', q: '對方想問你是否要吃什麼？', options: ['牛肉三明治', '起司漢堡', '汽水'], ans: '牛肉三明治' },
-        { say: 'Whose soda is that on the chair?', q: '椅子上的是什麼？', options: ['果汁', '汽水', '湯'], ans: '汽水' }
+        { say: 'Would you like some beef sandwiches?', q: '對方想問你是否要吃什麼？', options: ['牛肉三明治', '起司漢堡', '汽水', '沙拉'], ans: '牛肉三明治' },
+        { say: 'Whose soda is that on the chair?', q: '椅子上的是什麼？', options: ['果汁', '汽水', '湯', '牛奶'], ans: '汽水' }
       ]
     },
     u1: {
@@ -482,23 +482,23 @@ document.addEventListener('DOMContentLoaded', () => {
       grammarTitle: 'Unit 1: Where are you from? / Is she from...?',
       grammarTip: '詢問國籍用 Where + be動詞 + 主詞 + from?；國家字首大寫（the UK / the USA 要加 the）！',
       grammar: [
-        { q: '___ are you from? I am from Taiwan.', options: ['Where', 'What', 'Who'], ans: 'Where', hint: '詢問「來自哪裡」要用 Where。' },
-        { q: 'Where ___ Jill and Lucy from?', options: ['are', 'is', 'am'], ans: 'are', hint: '兩個人是複數，be動詞用 are。' },
-        { q: 'Is she from India? Yes, ___.', options: ['she is', 'she isn’t', 'he is'], ans: 'she is', hint: '肯定簡答用 Yes, she is.' },
-        { q: '___ Mike from Singapore? No, he isn’t.', options: ['Is', 'Are', 'Does'], ans: 'Is', hint: 'Mike 是單數，搭配 Is。' },
-        { q: 'I ___ from India, and Danny ___ from Singapore.', options: ['am, is', 'am, are', 'are, is'], ans: 'am, is', hint: 'I 配 am，Danny 配 is。' }
+        { q: '___ are you from? I am from Taiwan.', options: ['Where', 'What', 'Who', 'How'], ans: 'Where', hint: '詢問「來自哪裡」要用 Where。' },
+        { q: 'Where ___ Jill and Lucy from?', options: ['are', 'is', 'am', 'be'], ans: 'are', hint: '兩個人是複數，be動詞用 are。' },
+        { q: 'Is she from India? Yes, ___.', options: ['she is', 'she isn’t', 'he is', 'they are'], ans: 'she is', hint: '肯定簡答用 Yes, she is.' },
+        { q: '___ Mike from Singapore? No, he isn’t.', options: ['Is', 'Are', 'Does', 'Do'], ans: 'Is', hint: 'Mike 是單數，搭配 Is。' },
+        { q: 'I ___ from India, and Danny ___ from Singapore.', options: ['am, is', 'am, are', 'are, is', 'is, am'], ans: 'am, is', hint: 'I 配 am，Danny 配 is。' }
       ],
       readingTitle: 'Abu and Friends in India (課本 p.20)',
       story: 'Abu and his friends are in India. First, they go to the Taj Mahal. They meet a man from the UK and a woman from the USA. Next, they go to a market. Then, they try some nice curry and tea. Finally, they go to a shop and see many saris there. Abu looks beautiful in a sari. Everyone has a great time there.',
       questions: [
-        { q: 'Where do Abu and his friends go first?', options: ['A market', 'The Taj Mahal', 'A sari shop'], ans: 'The Taj Mahal' },
-        { q: 'Where is the woman from?', options: ['The UK', 'The USA', 'India'], ans: 'The USA' },
-        { q: 'What nice food and drink do they try at the market?', options: ['Curry and tea', 'Cake and ice cream', 'Salad and soup'], ans: 'Curry and tea' },
-        { q: 'Who looks beautiful in a sari?', options: ['Abu', 'Rocky', 'Mia'], ans: 'Abu' }
+        { q: 'Where do Abu and his friends go first?', options: ['A market', 'The Taj Mahal', 'A sari shop', 'A school'], ans: 'The Taj Mahal' },
+        { q: 'Where is the woman from?', options: ['The UK', 'The USA', 'India', 'Japan'], ans: 'The USA' },
+        { q: 'What nice food and drink do they try at the market?', options: ['Curry and tea', 'Cake and ice cream', 'Salad and soup', 'Pizza and soda'], ans: 'Curry and tea' },
+        { q: 'Who looks beautiful in a sari?', options: ['Abu', 'Rocky', 'Mia', 'Amber'], ans: 'Abu' }
       ],
       listening: [
-        { say: 'She is from the UK.', q: '她來自哪個國家？', options: ['英國', '美國', '澳洲'], ans: '英國' },
-        { say: 'They are having some curry and rice.', q: '他們正在吃什麼？', options: ['咖哩飯', '三明治', '麵條'], ans: '咖哩飯' }
+        { say: 'She is from the UK.', q: '她來自哪個國家？', options: ['英國', '美國', '澳洲', '印度'], ans: '英國' },
+        { say: 'They are having some curry and rice.', q: '他們正在吃什麼？', options: ['咖哩飯', '三明治', '麵條', '漢堡'], ans: '咖哩飯' }
       ]
     },
     u2: {
@@ -525,22 +525,22 @@ document.addEventListener('DOMContentLoaded', () => {
       grammarTitle: 'Unit 2: How do you go to school? / Does he go...?',
       grammarTip: '搭乘交通工具用 by + 工具（不加 a/the）；只有走路用 on foot！第三人稱單數動詞 go → goes。',
       grammar: [
-        { q: '___ do you go to school? By bus.', options: ['How', 'What', 'Where'], ans: 'How', hint: '詢問交通方式用 How。' },
-        { q: 'Patrick goes to school ___ foot.', options: ['on', 'by', 'from'], ans: 'on', hint: '走路固定用 on foot！' },
-        { q: 'My brother ___ to school by train.', options: ['goes', 'go', 'going'], ans: 'goes', hint: 'My brother 是三單，go 要加 es。' },
-        { q: '___ Amy go to school on foot? No, she doesn’t.', options: ['Does', 'Do', 'Is'], ans: 'Does', hint: 'Amy 是單數第三人稱，助動詞用 Does。' },
-        { q: 'Mom and Dad ___ to the zoo by MRT.', options: ['go', 'goes', 'going'], ans: 'go', hint: 'Mom and Dad 是複數，用原形動詞 go。' }
+        { q: '___ do you go to school? By bus.', options: ['How', 'What', 'Where', 'When'], ans: 'How', hint: '詢問交通方式用 How。' },
+        { q: 'Patrick goes to school ___ foot.', options: ['on', 'by', 'from', 'at'], ans: 'on', hint: '走路固定用 on foot！' },
+        { q: 'My brother ___ to school by train.', options: ['goes', 'go', 'going', 'to go'], ans: 'goes', hint: 'My brother 是三單，go 要加 es。' },
+        { q: '___ Amy go to school on foot? No, she doesn’t.', options: ['Does', 'Do', 'Is', 'Are'], ans: 'Does', hint: 'Amy 是單數第三人稱，助動詞用 Does。' },
+        { q: 'Mom and Dad ___ to the zoo by MRT.', options: ['go', 'goes', 'going', 'went'], ans: 'go', hint: 'Mom and Dad 是複數，用原形動詞 go。' }
       ],
       readingTitle: 'Mia and Amber in Egypt (課本 p.34)',
       story: "Mia is in Egypt with Amber now. It's sunny today. They buy some souvenirs, and then they go to the museum. Mia and Amber go there by bus and meet a student. The ways they go to school are different. Mia rides a bike to school, but the boy rides a camel. That's so cool!",
       questions: [
-        { q: 'How is the weather in Egypt today?', options: ['Sunny', 'Rainy', 'Windy'], ans: 'Sunny' },
-        { q: 'How do Mia and Amber go to the museum?', options: ['By bus', 'By train', 'On foot'], ans: 'By bus' },
-        { q: 'How does the boy in Egypt go to school?', options: ['He rides a bike', 'He rides a camel', 'He goes by car'], ans: 'He rides a camel' }
+        { q: 'How is the weather in Egypt today?', options: ['Sunny', 'Rainy', 'Windy', 'Snowy'], ans: 'Sunny' },
+        { q: 'How do Mia and Amber go to the museum?', options: ['By bus', 'By train', 'On foot', 'By bike'], ans: 'By bus' },
+        { q: 'How does the boy in Egypt go to school?', options: ['He rides a bike', 'He rides a camel', 'He goes by car', 'He goes by bus'], ans: 'He rides a camel' }
       ],
       listening: [
-        { say: 'He goes to school by scooter.', q: '他怎麼去上學？', options: ['騎機車', '搭火車', '走路'], ans: '騎機車' },
-        { say: 'We go to the museum by train.', q: '他們怎麼去博物館？', options: ['搭火車', '搭捷運', '搭計程車'], ans: '搭火車' }
+        { say: 'He goes to school by scooter.', q: '他怎麼去上學？', options: ['騎機車', '搭火車', '走路', '搭公車'], ans: '騎機車' },
+        { say: 'We go to the museum by train.', q: '他們怎麼去博物館？', options: ['搭火車', '搭捷運', '搭計程車', '騎腳踏車'], ans: '搭火車' }
       ]
     },
     r1: {
@@ -557,20 +557,20 @@ document.addEventListener('DOMContentLoaded', () => {
       grammarTitle: 'Review 1 綜合文法測驗',
       grammarTip: '綜合複習 be動詞（Where are you from?）與助動詞（How do/does ... go?）。',
       grammar: [
-        { q: 'Where ___ Jill and Lucy from?', options: ['are', 'is', 'am'], ans: 'are', hint: '兩個人是複數，用 are。' },
-        { q: '___ Anna go to the library by bike?', options: ['Does', 'Do', 'Is'], ans: 'Does', hint: 'Anna 是單數第三人稱，用 Does。' },
-        { q: 'Patrick goes to school ___ foot.', options: ['on', 'by', 'from'], ans: 'on', hint: 'on foot 固定用法。' },
-        { q: '___ Mike from Singapore? No, he ___.', options: ['Is, isn’t', 'Is, is', 'Does, doesn’t'], ans: 'Is, isn’t', hint: 'No 後面要配否定 isn’t。' }
+        { q: 'Where ___ Jill and Lucy from?', options: ['are', 'is', 'am', 'be'], ans: 'are', hint: '兩個人是複數，用 are。' },
+        { q: '___ Anna go to the library by bike?', options: ['Does', 'Do', 'Is', 'Are'], ans: 'Does', hint: 'Anna 是單數第三人稱，用 Does。' },
+        { q: 'Patrick goes to school ___ foot.', options: ['on', 'by', 'from', 'in'], ans: 'on', hint: 'on foot 固定用法。' },
+        { q: '___ Mike from Singapore? No, he ___.', options: ['Is, isn’t', 'Is, is', 'Does, doesn’t', 'Are, aren’t'], ans: 'Is, isn’t', hint: 'No 後面要配否定 isn’t。' }
       ],
       readingTitle: 'My Hometown: Kaohsiung (課本 p.36)',
       story: "Hi, I'm Annie. I'm from Taiwan. I live in Kaohsiung. It's my hometown. I can go to Shoushan Zoo by metro and bus. There are many cute animals in the zoo. Sizihwan Bay is famous for its sunset. I can go there by metro, by light rail, or by scooter. There are many other places worth visiting in my hometown. I love my hometown.",
       questions: [
-        { q: 'Where does Annie live?', options: ['Taipei', 'Kaohsiung', 'Tainan'], ans: 'Kaohsiung' },
-        { q: 'How can Annie go to Shoushan Zoo?', options: ['By metro and bus', 'By train and bike', 'On foot'], ans: 'By metro and bus' },
-        { q: 'What is Sizihwan Bay famous for?', options: ['Hot springs', 'Its sunset', 'Night view'], ans: 'Its sunset' }
+        { q: 'Where does Annie live?', options: ['Taipei', 'Kaohsiung', 'Tainan', 'Taichung'], ans: 'Kaohsiung' },
+        { q: 'How can Annie go to Shoushan Zoo?', options: ['By metro and bus', 'By train and bike', 'On foot', 'By taxi'], ans: 'By metro and bus' },
+        { q: 'What is Sizihwan Bay famous for?', options: ['Hot springs', 'Its sunset', 'Night view', 'Tall buildings'], ans: 'Its sunset' }
       ],
       listening: [
-        { say: 'Sizihwan Bay is famous for its sunset.', q: '西子灣以什麼聞名？', options: ['夕陽', '動物園', '溫泉'], ans: '夕陽' }
+        { say: 'Sizihwan Bay is famous for its sunset.', q: '西子灣以什麼聞名？', options: ['夕陽', '動物園', '溫泉', '夜市'], ans: '夕陽' }
       ]
     },
     u3: {
@@ -593,21 +593,21 @@ document.addEventListener('DOMContentLoaded', () => {
       grammarTitle: 'Unit 3: What do / does ... do in free time?',
       grammarTip: '主詞是 he / she 時，動詞要變化：watch → watches, go → goes, study → studies, play → plays。',
       grammar: [
-        { q: 'What ___ Ken do in his free time? He surfs the Internet.', options: ['does', 'do', 'is'], ans: 'does', hint: 'Ken 是單數第三人稱，助動詞用 does。' },
-        { q: 'She ___ TV in her free time.', options: ['watches', 'watch', 'watching'], ans: 'watches', hint: 'ch 結尾加 es。' },
-        { q: 'My brother ___ English in his free time.', options: ['studies', 'studys', 'study'], ans: 'studies', hint: '子音 + y 去 y 加 ies！' },
-        { q: 'Do they play basketball in their free time? Yes, they ___.', options: ['do', 'does', 'are'], ans: 'do', hint: 'Do 問就用 do 答！' }
+        { q: 'What ___ Ken do in his free time? He surfs the Internet.', options: ['does', 'do', 'is', 'are'], ans: 'does', hint: 'Ken 是單數第三人稱，助動詞用 does。' },
+        { q: 'She ___ TV in her free time.', options: ['watches', 'watch', 'watching', 'to watch'], ans: 'watches', hint: 'ch 結尾加 es。' },
+        { q: 'My brother ___ English in his free time.', options: ['studies', 'studys', 'study', 'studying'], ans: 'studies', hint: '子音 + y 去 y 加 ies！' },
+        { q: 'Do they play basketball in their free time? Yes, they ___.', options: ['do', 'does', 'are', 'is'], ans: 'do', hint: 'Do 問就用 do 答！' }
       ],
       readingTitle: 'Abu and Friends in Vienna (課本 p.52)',
       story: "Abu and his friends are in Vienna, the city of music. First, they go to an opera house. Then, they meet Mozart and Beethoven. They talk about their free time activities. Mozart writes music, and Beethoven plays the piano. Teddy watches TV, and Rocky plays baseball. Finally, Abu turns into a TV. It's amazing!",
       questions: [
-        { q: 'What is Vienna known as?', options: ['The city of math', 'The city of music', 'The city of sports'], ans: 'The city of music' },
-        { q: 'What does Beethoven do in his free time?', options: ['Writes music', 'Plays the piano', 'Watches TV'], ans: 'Plays the piano' },
-        { q: 'What does Rocky do in his free time?', options: ['Plays baseball', 'Listens to music', 'Rides a bike'], ans: 'Plays baseball' }
+        { q: 'What is Vienna known as?', options: ['The city of math', 'The city of music', 'The city of sports', 'The city of art'], ans: 'The city of music' },
+        { q: 'What does Beethoven do in his free time?', options: ['Writes music', 'Plays the piano', 'Watches TV', 'Plays baseball'], ans: 'Plays the piano' },
+        { q: 'What does Rocky do in his free time?', options: ['Plays baseball', 'Listens to music', 'Rides a bike', 'Goes jogging'], ans: 'Plays baseball' }
       ],
       listening: [
-        { say: 'He surfs the Internet in his free time.', q: '他空閒時間做什麼？', options: ['上網', '打籃球', '慢跑'], ans: '上網' },
-        { say: 'She studies English in her free time.', q: '她空閒時間做什麼？', options: ['學英文', '看電視', '聽音樂'], ans: '學英文' }
+        { say: 'He surfs the Internet in his free time.', q: '他空閒時間做什麼？', options: ['上網', '打籃球', '慢跑', '看電視'], ans: '上網' },
+        { say: 'She studies English in her free time.', q: '她空閒時間做什麼？', options: ['學英文', '看電視', '聽音樂', '騎腳踏車'], ans: '學英文' }
       ]
     },
     u4: {
@@ -630,21 +630,21 @@ document.addEventListener('DOMContentLoaded', () => {
       grammarTitle: 'Unit 4: What time do / does ...?',
       grammarTip: '問幾點用 What time；回答時間前面要加介系詞 at（例：at 7:30）。',
       grammar: [
-        { q: 'What time ___ the students go home?', options: ['do', 'does', 'are'], ans: 'do', hint: 'students 是複數，助動詞用 do。' },
-        { q: 'The boy ___ up ___ 9:30 on weekends.', options: ['gets, at', 'get, at', 'gets, on'], ans: 'gets, at', hint: '三單用 gets，明確時間用 at。' },
-        { q: 'What time ___ Jay have lunch? At 11:40.', options: ['does', 'do', 'is'], ans: 'does', hint: 'Jay 是單數第三人稱，用 does。' },
-        { q: 'He ___ his homework at school.', options: ['does', 'do', 'is'], ans: 'does', hint: 'He 三單，do → does。' }
+        { q: 'What time ___ the students go home?', options: ['do', 'does', 'are', 'is'], ans: 'do', hint: 'students 是複數，助動詞用 do。' },
+        { q: 'The boy ___ up ___ 9:30 on weekends.', options: ['gets, at', 'get, at', 'gets, on', 'get, in'], ans: 'gets, at', hint: '三單用 gets，明確時間用 at。' },
+        { q: 'What time ___ Jay have lunch? At 11:40.', options: ['does', 'do', 'is', 'are'], ans: 'does', hint: 'Jay 是單數第三人稱，用 does。' },
+        { q: 'He ___ his homework at school.', options: ['does', 'do', 'is', 'are'], ans: 'does', hint: 'He 三單，do → does。' }
       ],
       readingTitle: "Joy's Favorite Day (課本 p.66)",
       story: "Hi, I'm Joy. Friday is my favorite day! I get up at eight and have breakfast in the yard. After breakfast, I usually make a snowman. Then, I go to school at ten. School is fun! I wrap gifts at two o'clock. At five, I go home and have dinner at six thirty. I go to bed at nine thirty. What a busy day!",
       questions: [
-        { q: 'What time does Joy get up?', options: ['Seven', 'Eight', 'Ten'], ans: 'Eight' },
-        { q: 'What does Joy do at two o’clock p.m.?', options: ['Makes a snowman', 'Wraps gifts', 'Has dinner'], ans: 'Wraps gifts' },
-        { q: 'What time does Joy go to bed?', options: ['Six thirty', 'Nine thirty', 'Ten thirty'], ans: 'Nine thirty' }
+        { q: 'What time does Joy get up?', options: ['Seven', 'Eight', 'Ten', 'Six'], ans: 'Eight' },
+        { q: 'What does Joy do at two o’clock p.m.?', options: ['Makes a snowman', 'Wraps gifts', 'Has dinner', 'Goes to bed'], ans: 'Wraps gifts' },
+        { q: 'What time does Joy go to bed?', options: ['Six thirty', 'Nine thirty', 'Ten thirty', 'Eight thirty'], ans: 'Nine thirty' }
       ],
       listening: [
-        { say: 'She does her homework at eight fifteen.', q: '她幾點寫作業？', options: ['8:15', '8:30', '8:50'], ans: '8:15' },
-        { say: 'He takes a shower at seven fifty.', q: '他幾點洗澡？', options: ['7:15', '7:30', '7:50'], ans: '7:50' }
+        { say: 'She does her homework at eight fifteen.', q: '她幾點寫作業？', options: ['8:15', '8:30', '8:50', '7:15'], ans: '8:15' },
+        { say: 'He takes a shower at seven fifty.', q: '他幾點洗澡？', options: ['7:15', '7:30', '7:50', '8:50'], ans: '7:50' }
       ]
     },
     r2: {
@@ -659,19 +659,19 @@ document.addEventListener('DOMContentLoaded', () => {
       grammarTitle: 'Review 2 綜合文法測驗',
       grammarTip: '區分 What（做什麼）與 What time（幾點），以及時間介系詞 at。',
       grammar: [
-        { q: 'My brother ___ math in his free time.', options: ['studies', 'study', 'studying'], ans: 'studies', hint: 'my brother 是三單，study → studies。' },
-        { q: 'What does Vicky do in ___ free time?', options: ['her', 'his', 'your'], ans: 'her', hint: 'Vicky 是女生，所有格用 her。' },
-        { q: '___ does your English teacher do in his free time? He rides a bike.', options: ['What', 'How', 'What time'], ans: 'What', hint: '回答活動內容要用 What。' }
+        { q: 'My brother ___ math in his free time.', options: ['studies', 'study', 'studying', 'studys'], ans: 'studies', hint: 'my brother 是三單，study → studies。' },
+        { q: 'What does Vicky do in ___ free time?', options: ['her', 'his', 'your', 'my'], ans: 'her', hint: 'Vicky 是女生，所有格用 her。' },
+        { q: '___ does your English teacher do in his free time? He rides a bike.', options: ['What', 'How', 'What time', 'Where'], ans: 'What', hint: '回答活動內容要用 What。' }
       ],
       readingTitle: 'Elisa & Tiffany (習作 p.36)',
       story: "Hello, I'm Elisa. I get up at 8:30 on weekends. Then I play basketball with my sister in the park. Sometimes, I go to the museum in my free time. My friends and I read comics together on Friday night. Hi, I'm Tiffany. I get up at 9:00 on weekends. I ride a bike and play basketball with my mom and dad in my free time. I like sports and I love comics, too.",
       questions: [
-        { q: 'Do Elisa and Tiffany both get up at 9:00 on weekends?', options: ['Yes', 'No (Elisa gets up at 8:30)'], ans: 'No (Elisa gets up at 8:30)' },
-        { q: 'Who rides a bike in her free time?', options: ['Elisa', 'Tiffany'], ans: 'Tiffany' },
-        { q: 'What do Elisa and Tiffany both love?', options: ['Comics and basketball', 'Swimming', 'Cooking'], ans: 'Comics and basketball' }
+        { q: 'Do Elisa and Tiffany both get up at 9:00 on weekends?', options: ['Yes, both at 9:00', 'No, Elisa gets up at 8:30', 'No, Tiffany gets up at 8:30', 'No, both at 7:00'], ans: 'No, Elisa gets up at 8:30' },
+        { q: 'Who rides a bike in her free time?', options: ['Elisa', 'Tiffany', 'Elisa’s sister', 'Tiffany’s mom'], ans: 'Tiffany' },
+        { q: 'What do Elisa and Tiffany both love?', options: ['Comics and basketball', 'Swimming', 'Cooking', 'Watching TV'], ans: 'Comics and basketball' }
       ],
       listening: [
-        { say: 'I have lunch at eleven thirty.', q: '他幾點吃午餐？', options: ['11:00', '11:30', '12:00'], ans: '11:30' }
+        { say: 'I have lunch at eleven thirty.', q: '他幾點吃午餐？', options: ['11:00', '11:30', '12:00', '12:30'], ans: '11:30' }
       ]
     },
     culture: {
@@ -689,20 +689,20 @@ document.addEventListener('DOMContentLoaded', () => {
       grammarTitle: 'Culture & Grammar Plus 總複習',
       grammarTip: '複習本冊四大問句與世界各地的新年文化！',
       grammar: [
-        { q: "___? I'm from Japan.", options: ['Where are you from?', 'Are you from Taiwan?', 'How do you go to Japan?'], ans: 'Where are you from?', hint: "回答國家要用 Where are you from?" },
-        { q: 'How do you go to school? ___', options: ['I go to school by scooter.', 'We go to school at seven.', 'On Wednesday.'], ans: 'I go to school by scooter.', hint: '回答交通方式。' },
-        { q: '___? No, I don’t. I go jogging.', options: ['Do you ride a bike in your free time?', 'Do you go jogging in your free time?', 'What do you do?'], ans: 'Do you ride a bike in your free time?', hint: '回答 No + 改做慢跑，所以問句不是問慢跑。' }
+        { q: "___? I'm from Japan.", options: ['Where are you from?', 'Are you from Taiwan?', 'How do you go to Japan?', 'What time do you get up?'], ans: 'Where are you from?', hint: "回答國家要用 Where are you from?" },
+        { q: 'How do you go to school? ___', options: ['I go to school by scooter.', 'We go to school at seven.', 'On Wednesday.', 'I am from Taiwan.'], ans: 'I go to school by scooter.', hint: '回答交通方式。' },
+        { q: '___? No, I don’t. I go jogging.', options: ['Do you ride a bike in your free time?', 'Do you go jogging in your free time?', 'What do you do?', 'Where do you go?'], ans: 'Do you ride a bike in your free time?', hint: '回答 No + 改做慢跑，所以問句不是問慢跑。' }
       ],
       readingTitle: 'New Years Around the World (課本 p.72–76)',
       story: "In Australia, on New Year's Eve, people watch fireworks from the Sydney Harbor Bridge. In Japan, people ring temple bells all over Japan 108 times. In Spain, people wait for the bell to ring and eat twelve grapes: one grape for each chime of the clock. In the USA, the most famous New Year's event is the ball drop in New York City's Times Square, where people count down the last ten seconds together. In Taiwan, we celebrate Lunar New Year in January or February. We clean the house, put up spring couplets, have New Year's Eve dinner, and get lucky money!",
       questions: [
-        { q: "What do people do on New Year's Eve in Japan?", options: ['They ring temple bells.', 'They get lucky money.', 'They count down the last ten seconds.'], ans: 'They ring temple bells.' },
-        { q: "What do people do on New Year's Eve in Spain?", options: ['They put up spring couplets.', 'They eat twelve grapes.', 'They watch the ball drop.'], ans: 'They eat twelve grapes.' },
-        { q: "Which is NOT true about New Year's Eve?", options: ['People in the USA count down to 12 a.m.', 'People in Taiwan celebrate Lunar New Year in January or February.', 'People in Australia go to temples to celebrate.'], ans: 'People in Australia go to temples to celebrate.' }
+        { q: "What do people do on New Year's Eve in Japan?", options: ['They ring temple bells.', 'They get lucky money.', 'They count down the last ten seconds.', 'They eat twelve grapes.'], ans: 'They ring temple bells.' },
+        { q: "What do people do on New Year's Eve in Spain?", options: ['They put up spring couplets.', 'They eat twelve grapes.', 'They watch the ball drop.', 'They ring temple bells.'], ans: 'They eat twelve grapes.' },
+        { q: "Which is NOT true about New Year's Eve?", options: ['People in the USA count down to 12 a.m.', 'People in Taiwan celebrate Lunar New Year in January or February.', 'People in Australia go to temples to celebrate.', 'People in Spain eat twelve grapes.'], ans: 'People in Australia go to temples to celebrate.' }
       ],
       listening: [
-        { say: 'In Japan, we ring temple bells 108 times.', q: '日本人跨年會敲寺廟的鐘幾次？', options: ['100次', '108次', '12次'], ans: '108次' },
-        { say: 'After dinner, we get lucky money.', q: '在台灣的除夕晚餐後會收到什麼？', options: ['壓歲錢', '葡萄', '煙火'], ans: '壓歲錢' }
+        { say: 'In Japan, we ring temple bells 108 times.', q: '日本人跨年會敲寺廟的鐘幾次？', options: ['100次', '108次', '12次', '60次'], ans: '108次' },
+        { say: 'After dinner, we get lucky money.', q: '在台灣的除夕晚餐後會收到什麼？', options: ['壓歲錢', '葡萄', '煙火', '春聯'], ans: '壓歲錢' }
       ]
     }
   };
@@ -714,7 +714,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const EMAIL_STORAGE_KEY = 'grade6_english_bound_email';
   const NAME_STORAGE_KEY = 'grade6_english_student_name';
   // 將您在 Google Apps Script 部署的「網頁應用程式網址」貼在這裡即可啟用跨裝置同步
-  const CLOUD_API_URL = '';
+  const CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycby5NfBu2dqoj3rNV9hLIp_T9_qIRQooETBagQ8uMjEPXz0yoyJp6OC9pCSjOufrHKAaFA/exec';
 
   function getActiveStorageKey() {
     const email = (localStorage.getItem(EMAIL_STORAGE_KEY) || '').trim().toLowerCase();
@@ -1211,7 +1211,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } else if (vocabMode === 'listen') {
         u.vocab.forEach((w, i) => {
           const isDone = prog.vocabListen.includes(i);
-          const others = u.vocab.filter((_, idx) => idx !== i).sort(() => 0.5 - Math.random()).slice(0, 2);
+          const others = u.vocab.filter((_, idx) => idx !== i).sort(() => 0.5 - Math.random()).slice(0, 3);
           const opts = [w.zh, ...others.map(o => o.zh)].sort(() => 0.5 - Math.random());
           const card = document.createElement('div');
           card.className = 'mb-3 p-4 rounded-2xl bg-cyan-50/70 border border-cyan-100';
