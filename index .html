@@ -1,0 +1,2188 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="小六英文樂園" />
+  <meta name="theme-color" content="#e0f2fe" />
+  <title>小六英文學習樂園 ⭐</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans TC', 'Fredoka', sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 45%, #ecfdf5 100%);
+      min-height: 100vh;
+      color: #334155;
+      overflow-x: hidden;
+    }
+    .font-cute { font-family: 'Fredoka', 'Noto Sans TC', sans-serif; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 3px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.16), 0 4px 10px -2px rgba(56, 189, 248, 0.15);
+    }
+    .btn-candy {
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08);
+    }
+    .btn-candy:hover:not(:disabled) { transform: translateY(-2px) scale(1.02); }
+    .btn-candy:active:not(:disabled) { transform: translateY(2px) scale(0.98); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08); }
+    .stage-active {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.28);
+    }
+    .flip-wrap { perspective: 1000px; }
+    .flip-inner {
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .flip-inner.is-flipped { transform: rotateY(180deg); }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back { transform: rotateY(180deg); }
+    @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 70% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+    .animate-pop { animation: popIn 0.3s ease-out forwards; }
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -12px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+    @keyframes fall { to { transform: translateY(105vh) rotate(720deg); opacity: 0; } }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="pb-24 md:pb-10">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[120] hidden px-5 py-3 rounded-full glass-card border-sky-300 text-sky-700 font-bold text-sm sm:text-base flex items-center gap-2 shadow-xl animate-pop">
+    <span id="toast-icon">⭐</span>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- Avatar Selector Modal -->
+  <div id="avatar-modal" class="fixed inset-0 z-[110] hidden bg-black/30 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-6 max-w-sm w-full text-center animate-pop">
+      <h3 class="font-black text-lg text-indigo-700 mb-3">選擇你的學習頭像</h3>
+      <div id="avatar-options" class="grid grid-cols-4 gap-3 mb-4"></div>
+      <button id="btn-close-avatar" class="px-6 py-2 rounded-full bg-indigo-500 text-white font-bold text-sm btn-candy">關閉</button>
+    </div>
+  </div>
+
+  <!-- Email Bind Modal -->
+  <div id="email-modal" class="fixed inset-0 z-[115] hidden bg-black/30 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-6 max-w-sm w-full animate-pop space-y-4">
+      <div class="text-center">
+        <div class="text-4xl mb-1">📧</div>
+        <h3 class="font-black text-lg text-indigo-700">綁定學生姓名與 Email</h3>
+        <p class="text-xs text-gray-500 font-medium mt-1">輸入姓名與 Email 後，學習進度、積點與單字書都會專屬保存，換電腦或 iPad 也能繼續使用！</p>
+      </div>
+      <div id="email-current-status" class="hidden p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700 text-center"></div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-indigo-700 mb-1">學生姓名</label>
+          <input id="student-name-input" type="text" placeholder="例如：王小明" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-indigo-200 bg-white text-sm font-bold outline-none focus:border-sky-400">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-indigo-700 mb-1">學生或家長的 Email</label>
+          <input id="email-bind-input" type="email" placeholder="例如：grade6kid@gmail.com" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-indigo-200 bg-white text-sm font-bold outline-none focus:border-sky-400">
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <button id="btn-unbind-email" class="hidden px-4 py-2 rounded-2xl bg-gray-100 text-gray-600 font-bold text-xs btn-candy">登出</button>
+        <button id="btn-cancel-email" class="flex-1 py-2 rounded-2xl bg-gray-100 text-gray-600 font-bold text-sm btn-candy">取消</button>
+        <button id="btn-confirm-email" class="flex-1 py-2 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-bold text-sm btn-candy">綁定並載入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install App Guide Modal -->
+  <div id="install-modal" class="fixed inset-0 z-[116] hidden bg-black/30 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-6 max-w-sm w-full animate-pop space-y-4">
+      <div class="text-center">
+        <div class="text-4xl mb-1">📱</div>
+        <h3 class="font-black text-lg text-indigo-700">安裝到手機或 iPad 主畫面</h3>
+        <p class="text-xs text-gray-500 font-medium mt-1">加入桌面後，點圖示就能全螢幕開啟學習！</p>
+      </div>
+      <div class="space-y-2.5 text-xs font-medium text-gray-700">
+        <div class="p-3 rounded-2xl bg-sky-50 border border-sky-100">
+          <div class="font-black text-sky-700 mb-1">🍎 iPad / iPhone（使用 Safari）</div>
+          <ol class="list-decimal list-inside space-y-1">
+            <li>用 <b>Safari</b> 開啟本網頁</li>
+            <li>點擊「<b>分享 ⬆️</b>」按鈕</li>
+            <li>選擇「<b>加入主畫面 ➕</b>」並點新增</li>
+          </ol>
+        </div>
+        <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-100">
+          <div class="font-black text-emerald-700 mb-1">🤖 Android 手機 / 平板（Chrome）</div>
+          <ol class="list-decimal list-inside space-y-1">
+            <li>用 <b>Chrome</b> 開啟本網頁</li>
+            <li>點擊右上角「<b>⋮</b>」選單</li>
+            <li>選擇「<b>加到主畫面</b>」或「<b>安裝應用程式</b>」</li>
+          </ol>
+        </div>
+      </div>
+      <button id="btn-close-install" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-bold text-sm btn-candy">我知道了 ✨</button>
+    </div>
+  </div>
+
+  <!-- Top Header (積點制，無兌換) -->
+  <header class="sticky top-0 z-40 px-3 pt-3 sm:px-6">
+    <div class="max-w-5xl mx-auto glass-card rounded-3xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button id="btn-open-avatar" class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-sky-200 to-indigo-200 flex items-center justify-center text-3xl shadow-inner btn-candy border-2 border-white" title="更換頭像">
+          <span id="user-avatar">🚀</span>
+          <span id="user-level-badge" class="absolute -bottom-1 -right-1 bg-amber-300 text-xs font-black rounded-full w-5 h-5 flex items-center justify-center border border-white text-indigo-900">1</span>
+        </button>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-black text-base sm:text-lg text-indigo-800 leading-tight">小六英文學習樂園</h1>
+            <span id="user-title" class="text-xs px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 font-bold hidden sm:inline">英文探險家</span>
+          </div>
+          <div class="flex items-center gap-2 mt-0.5 text-xs font-bold text-gray-500">
+            <span id="streak-badge" class="bg-orange-100 text-orange-600 px-2 py-0.5 rounded-full">🔥 連續 1 天</span>
+            <span class="hidden sm:inline text-indigo-400">國小六年級課本進度</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+        <div id="combo-badge" class="hidden items-center gap-1 bg-gradient-to-r from-orange-400 to-rose-500 text-white px-3 py-1 rounded-full font-black text-xs shadow-md">
+          <span>🔥</span><span id="combo-count">0</span> 連擊
+        </div>
+        <button id="btn-open-email" class="flex items-center gap-1 bg-sky-100 hover:bg-sky-200 px-3 py-1.5 rounded-full border-2 border-sky-200 font-bold text-sky-700 text-xs sm:text-sm btn-candy" title="綁定 Email 保存紀錄">
+          <span>📧</span><span id="email-badge-text">綁定 Email</span>
+        </button>
+        <button id="btn-open-install" class="flex items-center gap-1 bg-indigo-100 hover:bg-indigo-200 px-3 py-1.5 rounded-full border-2 border-indigo-200 font-bold text-indigo-700 text-xs sm:text-sm btn-candy" title="安裝到手機或 iPad 主畫面">
+          <span>📱</span><span class="hidden sm:inline">安裝 App</span>
+        </button>
+        <div class="flex items-center gap-1 bg-amber-100 px-3 py-1.5 rounded-full border-2 border-amber-200 font-black text-amber-700 text-sm">
+          <span>⭐</span><span id="stat-points">0</span> 積點
+        </div>
+        <button id="btn-speed" class="flex items-center gap-1 bg-purple-100 hover:bg-purple-200 px-3 py-1.5 rounded-full border-2 border-purple-200 font-bold text-purple-700 text-xs sm:text-sm btn-candy" title="切換英文朗讀速度">
+          <span>🔊</span><span id="speed-label">正常</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Desktop Navigation (已移除兌換分頁) -->
+  <nav class="max-w-5xl mx-auto px-3 sm:px-6 mt-4 hidden md:flex items-center gap-2">
+    <button data-tab="home" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-candy bg-indigo-500 text-white">🏫 單元練習</button>
+    <button data-tab="battle" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-candy bg-white text-indigo-700">⚔️ 單字對戰</button>
+    <button data-tab="library" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-candy bg-white text-indigo-700">📚 課本匯入區</button>
+    <button data-tab="parent" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-candy bg-white text-indigo-700">📋 學習紀錄</button>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 mt-4">
+
+    <!-- TAB: HOME (小六單元練習) -->
+    <section id="tab-home" class="space-y-4">
+      <!-- Unit Selector -->
+      <div class="glass-card rounded-3xl p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="font-black text-indigo-800 flex items-center gap-2 text-base sm:text-lg">
+            <span>📘</span> 國小六年級英文課本單元
+          </h2>
+          <span class="text-xs font-bold bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full">一次答對才能累積 ⭐ 積點</span>
+        </div>
+        <div id="unit-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- Daily 4 Stages -->
+      <div class="glass-card rounded-3xl p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 id="current-unit-title" class="font-black text-lg sm:text-xl text-indigo-700">HWG7 Starter 暖身單元</h3>
+            <p id="current-unit-subtitle" class="text-xs sm:text-sm text-gray-500 font-medium">點選下方任一關卡即可開始練習！</p>
+          </div>
+          <div class="text-right">
+            <span class="text-xs font-bold text-indigo-600">本單元通關：<span id="unit-progress-text">0/4</span></span>
+            <div class="w-36 sm:w-44 h-3 bg-indigo-100 rounded-full overflow-hidden mt-1 border border-indigo-200">
+              <div id="unit-progress-bar" class="h-full bg-gradient-to-r from-sky-400 to-indigo-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+          <button data-stage="vocab" class="stage-btn p-3 sm:p-4 rounded-2xl border-2 text-left btn-candy bg-sky-50 border-sky-200">
+            <div class="flex justify-between items-start">
+              <span class="text-2xl sm:text-3xl">🔤</span>
+              <span id="done-vocab" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-white text-sky-600">單字</span>
+            </div>
+            <div class="font-black text-sky-800 mt-2 text-sm sm:text-base">課本單字區</div>
+            <div class="text-[11px] text-sky-600 font-medium mt-0.5">翻卡・聽音・拼字</div>
+          </button>
+
+          <button data-stage="grammar" class="stage-btn p-3 sm:p-4 rounded-2xl border-2 text-left btn-candy bg-indigo-50 border-indigo-200">
+            <div class="flex justify-between items-start">
+              <span class="text-2xl sm:text-3xl">✏️</span>
+              <span id="done-grammar" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-white text-indigo-600">句型</span>
+            </div>
+            <div class="font-black text-indigo-800 mt-2 text-sm sm:text-base">句型與文法</div>
+            <div class="text-[11px] text-indigo-600 font-medium mt-0.5">選擇・重組・改錯</div>
+          </button>
+
+          <button data-stage="reading" class="stage-btn p-3 sm:p-4 rounded-2xl border-2 text-left btn-candy bg-emerald-50 border-emerald-200">
+            <div class="flex justify-between items-start">
+              <span class="text-2xl sm:text-3xl">📖</span>
+              <span id="done-reading" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-white text-emerald-600">課文</span>
+            </div>
+            <div class="font-black text-emerald-800 mt-2 text-sm sm:text-base">課文與聽力</div>
+            <div class="text-[11px] text-emerald-600 font-medium mt-0.5">閱讀・聽力挑戰</div>
+          </button>
+
+          <button data-stage="review" class="stage-btn p-3 sm:p-4 rounded-2xl border-2 text-left btn-candy bg-amber-50 border-amber-200">
+            <div class="flex justify-between items-start">
+              <span class="text-2xl sm:text-3xl">👾</span>
+              <span id="done-review" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-white text-amber-600">複習</span>
+            </div>
+            <div class="font-black text-amber-800 mt-2 text-sm sm:text-base">錯題小怪獸</div>
+            <div class="text-[11px] text-amber-600 font-medium mt-0.5">復仇複習・清空</div>
+          </button>
+        </div>
+
+        <div id="stage-content" class="pt-4 border-t-2 border-dashed border-indigo-100"></div>
+      </div>
+    </section>
+
+    <!-- TAB: BATTLE GAME (用積點兌換遊玩) -->
+    <section id="tab-battle" class="hidden space-y-4">
+      <div class="glass-card rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-black text-xl text-indigo-800 flex items-center gap-2"><span>⚔️</span> 單字對戰小遊戲</h2>
+            <p class="text-xs sm:text-sm text-gray-500 font-medium mt-0.5">每次消耗 <b>5 ⭐ 積點</b> 入場，打敗英文小怪獸就贏得勝利獎勵！</p>
+          </div>
+          <div class="px-4 py-1.5 rounded-full bg-amber-100 border-2 border-amber-300 font-black text-amber-700 text-sm">
+            目前積點：<span id="battle-points-text">0</span> ⭐
+          </div>
+        </div>
+
+        <div id="battle-lobby" class="text-center py-8 px-4 rounded-2xl bg-gradient-to-br from-sky-50 via-indigo-50 to-emerald-50 border-2 border-dashed border-indigo-200 space-y-4">
+          <div class="text-6xl animate-bounce">👾</div>
+          <div class="font-black text-lg text-indigo-900">準備好挑戰 HWG7 單字小怪獸了嗎？</div>
+          <p class="text-xs sm:text-sm text-gray-600 font-medium max-w-md mx-auto">
+            答對英文單字四選一即可發動攻擊，打敗 5 滴血的小怪獸獲得 <b>+2 ⭐ 勝利獎勵</b>！
+          </p>
+          <button id="btn-start-battle" class="px-7 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-black text-base btn-candy">
+            ⚔️ 花費 5 ⭐ 開始對戰
+          </button>
+        </div>
+
+        <div id="battle-arena" class="hidden space-y-4">
+          <div class="grid grid-cols-2 gap-3 text-center">
+            <div class="p-3 rounded-2xl bg-sky-50 border-2 border-sky-200">
+              <div class="text-3xl mb-1" id="battle-player-icon">🚀</div>
+              <div class="font-black text-xs text-sky-800">我方 HP</div>
+              <div id="battle-player-hp" class="text-base mt-1">❤️❤️❤️</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-rose-50 border-2 border-rose-200">
+              <div class="text-3xl mb-1" id="battle-enemy-icon">👹</div>
+              <div class="font-black text-xs text-rose-800">小怪獸 HP</div>
+              <div id="battle-enemy-hp" class="text-base mt-1">❤️❤️❤️❤️❤️</div>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white border-2 border-indigo-200 text-center space-y-3">
+            <div class="flex items-center justify-center gap-2">
+              <span id="battle-word-en" class="font-cute font-black text-3xl text-indigo-800">picnic</span>
+              <button id="btn-battle-speak" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold btn-candy">🔊 發音</button>
+            </div>
+            <div class="text-xs font-bold text-gray-500">選出正確的中文意思發動攻擊！</div>
+            <div id="battle-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1"></div>
+            <div id="battle-feedback" class="text-sm font-black hidden pt-1"></div>
+          </div>
+        </div>
+
+        <div id="battle-result" class="hidden text-center py-8 px-4 rounded-2xl bg-emerald-50 border-2 border-emerald-200 space-y-3">
+          <div id="battle-result-icon" class="text-5xl">🏆</div>
+          <div id="battle-result-title" class="font-black text-xl text-emerald-800">勝利！</div>
+          <div id="battle-result-desc" class="text-xs sm:text-sm font-bold text-emerald-700"></div>
+          <div class="flex justify-center gap-2 pt-2">
+            <button id="btn-battle-again" class="px-6 py-2.5 rounded-2xl bg-indigo-500 text-white font-bold text-sm btn-candy">🔄 再戰一場 (5⭐)</button>
+            <button id="btn-battle-back" class="px-5 py-2.5 rounded-2xl bg-white text-indigo-700 border-2 border-indigo-200 font-bold text-sm btn-candy">回大廳</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: TEXTBOOK LIBRARY (課本匯入區) -->
+    <section id="tab-library" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-black text-xl text-indigo-800 flex items-center gap-2">
+              <span>📚</span> 課本與教材匯入區
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-500 font-medium mt-0.5">
+              匯入 HWG7 課本與習作 PDF 或 MP3/M4A 音檔，系統會自動合併歸類到對應單元資料夾！
+            </p>
+          </div>
+          <button id="btn-toggle-import" class="px-4 py-2 rounded-2xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm btn-candy">
+            + 匯入課本檔案
+          </button>
+        </div>
+
+        <div id="import-panel" class="mb-5 p-4 rounded-2xl bg-indigo-50/80 border-2 border-dashed border-indigo-200 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-indigo-700 mb-1">1. 選擇 PDF 或音檔（可一次多選）</label>
+              <input id="library-file-input" type="file" multiple accept=".pdf,audio/*" class="w-full text-xs bg-white p-2 rounded-xl border border-indigo-200 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-indigo-100 file:text-indigo-700 hover:file:bg-indigo-200 cursor-pointer">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-indigo-700 mb-1">2. 指定資料夾名稱（留空＝自動辨識單元）</label>
+              <input id="library-folder-override" type="text" placeholder="例如：HWG7 Unit 1" class="w-full px-3.5 py-2.5 rounded-xl border border-indigo-200 bg-white text-sm outline-none focus:border-indigo-400">
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="import-preview-text" class="text-xs font-bold text-indigo-600">尚未選擇檔案（支援 PDF、MP3、M4A、WAV）</span>
+            <div class="flex gap-2">
+              <button id="btn-cancel-import" class="px-4 py-1.5 rounded-xl bg-white text-gray-500 border border-gray-200 text-xs font-bold">收起</button>
+              <button id="btn-confirm-import" class="px-5 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold btn-candy">✨ 自動辨識並匯入</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="library-folders" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+
+        <!-- My Wordbook -->
+        <div class="mt-5 p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-sky-50/80 to-indigo-50/80 border-2 border-sky-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-black text-indigo-700 text-base sm:text-lg flex items-center gap-2">
+                <span>📒</span> 我的單字書
+                <span id="wordbook-count" class="text-xs font-black px-2.5 py-0.5 rounded-full bg-white text-indigo-600 border border-indigo-200">0 個單字</span>
+              </h3>
+              <p class="text-xs text-gray-500 font-medium">收藏的重點單字會集中在這裡，隨時點發音複習！</p>
+            </div>
+            <button id="btn-toggle-wordbook" class="px-3.5 py-1.5 rounded-full bg-white text-indigo-600 text-xs font-bold border border-indigo-200 btn-candy">展開／收起</button>
+          </div>
+          <div id="wordbook-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
+
+      <div id="library-viewer" class="hidden glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-indigo-100 pb-3">
+          <div>
+            <h3 id="viewer-folder-title" class="font-black text-lg text-indigo-700">📁 課本資料夾</h3>
+            <p class="text-xs text-gray-500 font-bold mt-0.5">點擊下方檔案即可播放音檔或開啟 PDF 閱讀</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-viewer-done" class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs btn-candy">✅ 讀完積點 (+2⭐)</button>
+            <button id="btn-close-viewer" class="px-3 py-1.5 rounded-full bg-gray-100 text-gray-600 font-bold text-xs">關閉</button>
+          </div>
+        </div>
+        <div id="viewer-audio-list" class="space-y-2.5"></div>
+        <div id="viewer-pdf-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB: LEARNING RECORD (學習紀錄，純積點) -->
+    <section id="tab-parent" class="hidden space-y-5">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="glass-card rounded-3xl p-4 text-center">
+          <div class="text-xs font-bold text-gray-500">目前累積</div>
+          <div id="record-total-points" class="font-black text-2xl text-amber-600 mt-1">0 ⭐</div>
+        </div>
+        <div class="glass-card rounded-3xl p-4 text-center">
+          <div class="text-xs font-bold text-gray-500">已完成關卡數</div>
+          <div id="record-completed-stages" class="font-black text-2xl text-emerald-600 mt-1">0</div>
+        </div>
+        <div class="glass-card rounded-3xl p-4 text-center">
+          <div class="text-xs font-bold text-gray-500">待消滅錯題怪獸</div>
+          <div id="record-mistakes-count" class="font-black text-2xl text-rose-500 mt-1">0</div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-5 sm:p-6">
+        <h2 class="font-black text-xl text-indigo-800 mb-1">📋 學習紀錄與成效追蹤</h2>
+        <p class="text-xs sm:text-sm text-gray-500 font-medium mb-4">記錄各單元的練習正確率與需要加強的項目。</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-3">
+            <div>
+              <label class="block text-sm font-bold text-indigo-700 mb-1">選擇單元</label>
+              <select id="parent-week" class="w-full p-2.5 rounded-2xl border-2 border-indigo-200 bg-white font-bold text-gray-700 outline-none focus:border-sky-400">
+                <option value="Starter">Starter 暖身單元</option>
+                <option value="Unit 1">Unit 1 Where Did You Go Last Weekend?</option>
+                <option value="Unit 2">Unit 2 What Did He Do Yesterday?</option>
+                <option value="Review 1">Review 1 (R1)</option>
+                <option value="Unit 3">Unit 3 What Would You Like to Eat?</option>
+                <option value="Unit 4">Unit 4 When Is Your Birthday?</option>
+                <option value="Review 2">Review 2 (R2)</option>
+                <option value="Plus">附錄 (Word / Grammar / Phonics Plus)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block text-xs font-bold text-gray-600 mb-1">單字測驗 (%)</label><input id="score-vocab" type="number" min="0" max="100" placeholder="90" class="w-full p-2.5 rounded-2xl border-2 border-sky-200 bg-white outline-none"></div>
+              <div><label class="block text-xs font-bold text-gray-600 mb-1">句型測驗 (%)</label><input id="score-grammar" type="number" min="0" max="100" placeholder="85" class="w-full p-2.5 rounded-2xl border-2 border-indigo-200 bg-white outline-none"></div>
+              <div><label class="block text-xs font-bold text-gray-600 mb-1">閱讀正確率 (%)</label><input id="score-reading" type="number" min="0" max="100" placeholder="85" class="w-full p-2.5 rounded-2xl border-2 border-emerald-200 bg-white outline-none"></div>
+              <div><label class="block text-xs font-bold text-gray-600 mb-1">聽力正確率 (%)</label><input id="score-listening" type="number" min="0" max="100" placeholder="95" class="w-full p-2.5 rounded-2xl border-2 border-cyan-200 bg-white outline-none"></div>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-indigo-700 mb-2">需加強項目（可複選）</label>
+            <div class="grid grid-cols-2 gap-2 text-xs sm:text-sm font-medium">
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-sky-50 border border-sky-100 cursor-pointer"><input type="checkbox" class="issue-cb accent-sky-500" value="單字拼寫"> 單字拼寫</label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-sky-50 border border-sky-100 cursor-pointer"><input type="checkbox" class="issue-cb accent-sky-500" value="單字發音"> 單字發音</label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-indigo-50 border border-indigo-100 cursor-pointer"><input type="checkbox" class="issue-cb accent-indigo-500" value="句型順序"> 句型順序</label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-indigo-50 border border-indigo-100 cursor-pointer"><input type="checkbox" class="issue-cb accent-indigo-500" value="文法觀念"> 文法觀念</label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-amber-50 border border-amber-100 cursor-pointer"><input type="checkbox" class="issue-cb accent-amber-500" value="課文理解"> 課文理解</label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-amber-50 border border-amber-100 cursor-pointer"><input type="checkbox" class="issue-cb accent-amber-500" value="粗心看錯"> 粗心看錯</label>
+            </div>
+            <div class="flex gap-2 mt-4">
+              <button id="btn-save-record" class="flex-1 py-2.5 rounded-2xl bg-indigo-500 text-white font-bold btn-candy text-sm">💾 儲存紀錄</button>
+              <button id="btn-copy-record" class="flex-1 py-2.5 rounded-2xl bg-sky-500 text-white font-bold btn-candy text-sm">📋 複製紀錄</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Backup Export / Import -->
+      <div class="glass-card rounded-3xl p-5 sm:p-6">
+        <h3 class="font-black text-lg text-indigo-700 mb-1">🔄 跨裝置備份與還原（JSON）</h3>
+        <p class="text-xs sm:text-sm text-gray-500 font-medium mb-4">將積點、關卡進度與單字書匯出成檔案，換手機或 iPad 時匯入就不會重來！</p>
+        <div class="flex flex-wrap gap-3">
+          <button id="btn-export-json" class="flex-1 min-w-[160px] py-2.5 px-4 rounded-2xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold btn-candy text-sm">📤 匯出備份檔 (.json)</button>
+          <label class="flex-1 min-w-[160px] py-2.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold btn-candy text-sm text-center cursor-pointer">
+            📥 匯入備份檔 (.json)
+            <input id="input-import-json" type="file" accept=".json,application/json" class="hidden">
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 px-3" style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom));">
+    <div class="glass-card rounded-3xl flex justify-around py-2 px-1">
+      <button data-tab="home" class="nav-m-btn flex flex-col items-center px-3 py-1 rounded-2xl text-indigo-600 font-bold text-[11px]"><span class="text-lg">🏫</span>練習</button>
+      <button data-tab="battle" class="nav-m-btn flex flex-col items-center px-3 py-1 rounded-2xl text-gray-500 font-bold text-[11px]"><span class="text-lg">⚔️</span>對戰</button>
+      <button data-tab="library" class="nav-m-btn flex flex-col items-center px-3 py-1 rounded-2xl text-gray-500 font-bold text-[11px]"><span class="text-lg">📚</span>課本</button>
+      <button data-tab="parent" class="nav-m-btn flex flex-col items-center px-3 py-1 rounded-2xl text-gray-500 font-bold text-[11px]"><span class="text-lg">📋</span>紀錄</button>
+    </div>
+  </nav>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // ==================== 小六課本預設單元架構（Here We Go 7 完整真實內容） ====================
+  const UNITS = {
+    starter: {
+      label: 'Starter',
+      title: 'HWG7 Starter 暖身單元',
+      subtitle: '對應：課本 p.1–6 / 習作 p.1–4（野餐故事、-er/-or 發音、食物與所有格）',
+      vocab: [
+        { en: 'picnic', zh: '野餐', ex: "It's sunny outside. Let's have a picnic.", icon: '🧺' },
+        { en: 'beef', zh: '牛肉', ex: 'Would you like some beef sandwiches?', icon: '🥩' },
+        { en: 'cheeseburger', zh: '起司漢堡 (-er)', ex: "I'd like some cheeseburgers.", icon: '🍔' },
+        { en: 'soda', zh: '汽水', ex: 'Whose soda is that on the chair?', icon: '🥤' },
+        { en: 'river', zh: '河流 (-er)', ex: 'The sailor likes to sail on the river.', icon: '🌊' },
+        { en: 'summer', zh: '夏天 (-er)', ex: "It's summer.", icon: '☀️' },
+        { en: 'teacher', zh: '老師 (-er)', ex: 'She is my English teacher.', icon: '👩‍🏫' },
+        { en: 'actor', zh: '演員 (-or)', ex: 'He is a famous actor.', icon: '🎭' },
+        { en: 'doctor', zh: '醫生 (-or)', ex: 'The doctor likes to eat a cheeseburger.', icon: '👨‍⚕️' },
+        { en: 'sailor', zh: '水手 (-or)', ex: 'The sailor sails on the river.', icon: '⛵' },
+        { en: 'tailor', zh: '裁縫師 (-or)', ex: 'The tailor makes nice clothes.', icon: '🧵' }
+      ],
+      grammarTitle: 'Starter: Would you like...? / Whose ... is that?',
+      grammarTip: '詢問對方想吃什麼用 Would you like some...?；詢問物品是誰的用 Whose ... is that?',
+      grammar: [
+        { q: 'Would you like some beef sandwiches? ___, please.', options: ['Yes', 'No', 'It', 'They'], ans: 'Yes', hint: '搭配 please 通常表示肯定回答 Yes, please.' },
+        { q: '___ soda is that on the chair? It is my soda.', options: ['Whose', 'Who', 'Where', 'What'], ans: 'Whose', hint: '詢問「誰的」物品要用 Whose。' },
+        { q: "What would you like for dinner? I'd like some ___.", options: ['salad', 'fever', 'headache', 'soda'], ans: 'salad', hint: '晚餐想吃的食物是 salad。' },
+        { q: '___ you have a fever? Yes, I do. I feel bad.', options: ['Do', 'Does', 'Are', 'Is'], ans: 'Do', hint: '主詞是 you，助動詞用 Do。' }
+      ],
+      readingTitle: 'Starter Story: Let’s Have a Picnic!',
+      story: "It's sunny outside. Let's have a picnic! Good idea! Would you like some beef sandwiches? Yes, please. I'd like some cheeseburgers. Whose soda is that on the chair? It's my soda. Watch out!",
+      questions: [
+        { q: 'How is the weather outside?', options: ['Rainy', 'Sunny', 'Cloudy', 'Windy'], ans: 'Sunny' },
+        { q: 'What food does the girl ask about?', options: ['Beef sandwiches', 'Pizza', 'Noodles', 'Salad'], ans: 'Beef sandwiches' },
+        { q: 'Where is the soda?', options: ['On the table', 'On the chair', 'In the bag', 'Under the tree'], ans: 'On the chair' }
+      ],
+      listening: [
+        { say: 'Would you like some beef sandwiches?', q: 'What food does the speaker ask about?', options: ['Beef sandwiches', 'Cheeseburgers', 'Soda', 'Salad'], ans: 'Beef sandwiches' },
+        { say: 'Whose soda is that on the chair?', q: 'What is on the chair?', options: ['Juice', 'Soda', 'Soup', 'Milk'], ans: 'Soda' }
+      ]
+    },
+    u1: {
+      label: 'U1',
+      title: 'HWG7 Unit 1: Where Are You From?',
+      subtitle: '對應：課本 p.7–20 / 習作 p.5–10（國家、ir/ur 發音與泰姬瑪哈陵）',
+      vocab: [
+        { en: 'Australia', zh: '澳大利亞', ex: 'Ella is from Australia.', icon: '🇦🇺' },
+        { en: 'India', zh: '印度', ex: 'We are in India.', icon: '🇮🇳' },
+        { en: 'Japan', zh: '日本', ex: 'Tracy is from Japan.', icon: '🇯🇵' },
+        { en: 'Singapore', zh: '新加坡', ex: 'Fred is from Singapore.', icon: '🇸🇬' },
+        { en: 'Spain', zh: '西班牙', ex: 'Diego is from Spain.', icon: '🇪🇸' },
+        { en: 'Taiwan', zh: '臺灣', ex: "I'm from Taiwan.", icon: '🇹🇼' },
+        { en: 'the UK', zh: '英國', ex: "He's from the UK.", icon: '🇬🇧' },
+        { en: 'the USA', zh: '美國', ex: "She's from the USA.", icon: '🇺🇸' },
+        { en: 'bird', zh: '鳥 (ir)', ex: 'The birds are chirping.', icon: '🐦' },
+        { en: 'circle', zh: '圓形 (ir)', ex: 'Draw a circle on the paper.', icon: '⭕' },
+        { en: 'shirt', zh: '襯衫 (ir)', ex: 'His shirt is blue.', icon: '👕' },
+        { en: 'curry', zh: '咖哩 (ur)', ex: 'They are having some curry and rice.', icon: '🍛' },
+        { en: 'nurse', zh: '護理師 (ur)', ex: 'The nurse is very kind.', icon: '👩‍⚕️' },
+        { en: 'purple', zh: '紫色 (ur)', ex: 'I like purple flowers.', icon: '🟣' },
+        { en: 'Thursday', zh: '星期四 (ur)', ex: "It's Thursday today.", icon: '📅' }
+      ],
+      grammarTitle: 'Unit 1: Where are you from? / Is she from...?',
+      grammarTip: '詢問國籍用 Where + be動詞 + 主詞 + from?；國家字首大寫（the UK / the USA 要加 the）！',
+      grammar: [
+        { q: '___ are you from? I am from Taiwan.', options: ['Where', 'What', 'Who', 'How'], ans: 'Where', hint: '詢問「來自哪裡」要用 Where。' },
+        { q: 'Where ___ Jill and Lucy from?', options: ['are', 'is', 'am', 'be'], ans: 'are', hint: '兩個人是複數，be動詞用 are。' },
+        { q: 'Is she from India? Yes, ___.', options: ['she is', 'she isn’t', 'he is', 'they are'], ans: 'she is', hint: '肯定簡答用 Yes, she is.' },
+        { q: '___ Mike from Singapore? No, he isn’t.', options: ['Is', 'Are', 'Does', 'Do'], ans: 'Is', hint: 'Mike 是單數，搭配 Is。' },
+        { q: 'I ___ from India, and Danny ___ from Singapore.', options: ['am, is', 'am, are', 'are, is', 'is, am'], ans: 'am, is', hint: 'I 配 am，Danny 配 is。' }
+      ],
+      readingTitle: 'Abu and Friends in India (課本 p.20)',
+      story: 'Abu and his friends are in India. First, they go to the Taj Mahal. They meet a man from the UK and a woman from the USA. Next, they go to a market. Then, they try some nice curry and tea. Finally, they go to a shop and see many saris there. Abu looks beautiful in a sari. Everyone has a great time there.',
+      questions: [
+        { q: 'Where do Abu and his friends go first?', options: ['A market', 'The Taj Mahal', 'A sari shop', 'A school'], ans: 'The Taj Mahal' },
+        { q: 'Where is the woman from?', options: ['The UK', 'The USA', 'India', 'Japan'], ans: 'The USA' },
+        { q: 'What nice food and drink do they try at the market?', options: ['Curry and tea', 'Cake and ice cream', 'Salad and soup', 'Pizza and soda'], ans: 'Curry and tea' },
+        { q: 'Who looks beautiful in a sari?', options: ['Abu', 'Rocky', 'Mia', 'Amber'], ans: 'Abu' }
+      ],
+      listening: [
+        { say: 'She is from the UK.', q: 'Where is she from?', options: ['The UK', 'The USA', 'Australia', 'India'], ans: 'The UK' },
+        { say: 'They are having some curry and rice.', q: 'What are they eating?', options: ['Curry and rice', 'Sandwiches', 'Noodles', 'Hamburgers'], ans: 'Curry and rice' }
+      ]
+    },
+    u2: {
+      label: 'U2',
+      title: 'HWG7 Unit 2: How Do You Go to School?',
+      subtitle: '對應：課本 p.21–34 / 習作 p.11–16（交通方式、ar/or 發音與埃及之旅）',
+      vocab: [
+        { en: 'by bike', zh: '騎腳踏車', ex: 'I go to school by bike.', icon: '🚲' },
+        { en: 'by bus', zh: '搭公車', ex: 'They go to school by bus.', icon: '🚌' },
+        { en: 'by car', zh: '搭汽車', ex: 'We go to the zoo by car.', icon: '🚗' },
+        { en: 'by metro', zh: '搭捷運 (MRT)', ex: 'She goes to school by metro.', icon: '🚇' },
+        { en: 'by scooter', zh: '騎機車', ex: 'He goes home by scooter.', icon: '🛵' },
+        { en: 'by taxi', zh: '搭計程車', ex: 'They go to the hospital by taxi.', icon: '🚕' },
+        { en: 'by train', zh: '搭火車', ex: 'We go to the museum by train.', icon: '🚆' },
+        { en: 'on foot', zh: '走路', ex: 'I go to school on foot.', icon: '🚶' },
+        { en: 'dark', zh: '暗的 (ar)', ex: 'Wow, it is dark!', icon: '🌑' },
+        { en: 'farm', zh: '農場 (ar)', ex: 'A man has a farm and a horse.', icon: '🌾' },
+        { en: 'park', zh: '公園 (ar)', ex: 'He rides his horse at the park.', icon: '🌳' },
+        { en: 'shark', zh: '鯊魚 (ar)', ex: 'A shark swims in the sea.', icon: '🦈' },
+        { en: 'corn', zh: '玉米 (or)', ex: 'He picks corn at the farm.', icon: '🌽' },
+        { en: 'fork', zh: '叉子 (or)', ex: 'We eat with a fork.', icon: '🍴' },
+        { en: 'horse', zh: '馬 (or)', ex: 'He rides a horse.', icon: '🐴' }
+      ],
+      grammarTitle: 'Unit 2: How do you go to school? / Does he go...?',
+      grammarTip: '搭乘交通工具用 by + 工具（不加 a/the）；只有走路用 on foot！第三人稱單數動詞 go → goes。',
+      grammar: [
+        { q: '___ do you go to school? By bus.', options: ['How', 'What', 'Where', 'When'], ans: 'How', hint: '詢問交通方式用 How。' },
+        { q: 'Patrick goes to school ___ foot.', options: ['on', 'by', 'from', 'at'], ans: 'on', hint: '走路固定用 on foot！' },
+        { q: 'My brother ___ to school by train.', options: ['goes', 'go', 'going', 'to go'], ans: 'goes', hint: 'My brother 是三單，go 要加 es。' },
+        { q: '___ Amy go to school on foot? No, she doesn’t.', options: ['Does', 'Do', 'Is', 'Are'], ans: 'Does', hint: 'Amy 是單數第三人稱，助動詞用 Does。' },
+        { q: 'Mom and Dad ___ to the zoo by MRT.', options: ['go', 'goes', 'going', 'went'], ans: 'go', hint: 'Mom and Dad 是複數，用原形動詞 go。' }
+      ],
+      readingTitle: 'Mia and Amber in Egypt (課本 p.34)',
+      story: "Mia is in Egypt with Amber now. It's sunny today. They buy some souvenirs, and then they go to the museum. Mia and Amber go there by bus and meet a student. The ways they go to school are different. Mia rides a bike to school, but the boy rides a camel. That's so cool!",
+      questions: [
+        { q: 'How is the weather in Egypt today?', options: ['Sunny', 'Rainy', 'Windy', 'Snowy'], ans: 'Sunny' },
+        { q: 'How do Mia and Amber go to the museum?', options: ['By bus', 'By train', 'On foot', 'By bike'], ans: 'By bus' },
+        { q: 'How does the boy in Egypt go to school?', options: ['He rides a bike', 'He rides a camel', 'He goes by car', 'He goes by bus'], ans: 'He rides a camel' }
+      ],
+      listening: [
+        { say: 'He goes to school by scooter.', q: 'How does he go to school?', options: ['By scooter', 'By train', 'On foot', 'By bus'], ans: 'By scooter' },
+        { say: 'We go to the museum by train.', q: 'How do they go to the museum?', options: ['By train', 'By metro', 'By taxi', 'By bike'], ans: 'By train' }
+      ]
+    },
+    r1: {
+      label: 'R1',
+      title: 'HWG7 Review 1 (R1)',
+      subtitle: '對應：課本 p.35–38 / 習作 p.17–20（U1–U2 綜合複習與高雄介紹）',
+      vocab: [
+        { en: 'hometown', zh: '故鄉', ex: 'Kaohsiung is my hometown.', icon: '🏙️' },
+        { en: 'famous', zh: '著名的', ex: 'Sizihwan Bay is famous for its sunset.', icon: '🌟' },
+        { en: 'sunset', zh: '夕陽', ex: 'We watch the sunset by the sea.', icon: '🌇' },
+        { en: 'light rail', zh: '輕軌', ex: 'I can go there by light rail.', icon: '🚊' },
+        { en: 'airport', zh: '機場', ex: 'First, she goes to the airport.', icon: '✈️' }
+      ],
+      grammarTitle: 'Review 1 綜合文法測驗',
+      grammarTip: '綜合複習 be動詞（Where are you from?）與助動詞（How do/does ... go?）。',
+      grammar: [
+        { q: 'Where ___ Jill and Lucy from?', options: ['are', 'is', 'am', 'be'], ans: 'are', hint: '兩個人是複數，用 are。' },
+        { q: '___ Anna go to the library by bike?', options: ['Does', 'Do', 'Is', 'Are'], ans: 'Does', hint: 'Anna 是單數第三人稱，用 Does。' },
+        { q: 'Patrick goes to school ___ foot.', options: ['on', 'by', 'from', 'in'], ans: 'on', hint: 'on foot 固定用法。' },
+        { q: '___ Mike from Singapore? No, he ___.', options: ['Is, isn’t', 'Is, is', 'Does, doesn’t', 'Are, aren’t'], ans: 'Is, isn’t', hint: 'No 後面要配否定 isn’t。' }
+      ],
+      readingTitle: 'My Hometown: Kaohsiung (課本 p.36)',
+      story: "Hi, I'm Annie. I'm from Taiwan. I live in Kaohsiung. It's my hometown. I can go to Shoushan Zoo by metro and bus. There are many cute animals in the zoo. Sizihwan Bay is famous for its sunset. I can go there by metro, by light rail, or by scooter. There are many other places worth visiting in my hometown. I love my hometown.",
+      questions: [
+        { q: 'Where does Annie live?', options: ['Taipei', 'Kaohsiung', 'Tainan', 'Taichung'], ans: 'Kaohsiung' },
+        { q: 'How can Annie go to Shoushan Zoo?', options: ['By metro and bus', 'By train and bike', 'On foot', 'By taxi'], ans: 'By metro and bus' },
+        { q: 'What is Sizihwan Bay famous for?', options: ['Hot springs', 'Its sunset', 'Night view', 'Tall buildings'], ans: 'Its sunset' }
+      ],
+      listening: [
+        { say: 'Sizihwan Bay is famous for its sunset.', q: 'What is Sizihwan Bay famous for?', options: ['Its sunset', 'The zoo', 'Hot springs', 'Night market'], ans: 'Its sunset' }
+      ]
+    },
+    u3: {
+      label: 'U3',
+      title: 'HWG7 Unit 3: What Do You Do in Your Free Time?',
+      subtitle: '對應：課本 p.39–52 / 習作 p.21–26（休閒活動、oi/oy 發音與維也納音樂之旅）',
+      vocab: [
+        { en: 'go jogging', zh: '慢跑', ex: 'I go jogging in my free time.', icon: '🏃' },
+        { en: 'listen to music', zh: '聽音樂', ex: 'She listens to music in her free time.', icon: '🎧' },
+        { en: 'play baseball', zh: '打棒球', ex: 'He plays baseball in his free time.', icon: '⚾' },
+        { en: 'play basketball', zh: '打籃球', ex: 'They play basketball in their free time.', icon: '🏀' },
+        { en: 'ride a bike', zh: '騎腳踏車', ex: 'Kelly rides a bike in her free time.', icon: '🚴' },
+        { en: 'study English', zh: '研讀英語', ex: 'Roy studies English in his free time.', icon: '📚' },
+        { en: 'surf the Internet', zh: '上網', ex: 'I surf the Internet in my free time.', icon: '💻' },
+        { en: 'watch TV', zh: '看電視', ex: 'She watches TV in her free time.', icon: '📺' },
+        { en: 'coin', zh: '硬幣 (oi)', ex: 'The boy has some coins.', icon: '🪙' },
+        { en: 'toy', zh: '玩具 (oy)', ex: 'He puts them in his toy.', icon: '🧸' },
+        { en: 'joy', zh: '喜悅 (oy)', ex: 'Music brings us joy.', icon: '😊' }
+      ],
+      grammarTitle: 'Unit 3: What do / does ... do in free time?',
+      grammarTip: '主詞是 he / she 時，動詞要變化：watch → watches, go → goes, study → studies, play → plays。',
+      grammar: [
+        { q: 'What ___ Ken do in his free time? He surfs the Internet.', options: ['does', 'do', 'is', 'are'], ans: 'does', hint: 'Ken 是單數第三人稱，助動詞用 does。' },
+        { q: 'She ___ TV in her free time.', options: ['watches', 'watch', 'watching', 'to watch'], ans: 'watches', hint: 'ch 結尾加 es。' },
+        { q: 'My brother ___ English in his free time.', options: ['studies', 'studys', 'study', 'studying'], ans: 'studies', hint: '子音 + y 去 y 加 ies！' },
+        { q: 'Do they play basketball in their free time? Yes, they ___.', options: ['do', 'does', 'are', 'is'], ans: 'do', hint: 'Do 問就用 do 答！' }
+      ],
+      readingTitle: 'Abu and Friends in Vienna (課本 p.52)',
+      story: "Abu and his friends are in Vienna, the city of music. First, they go to an opera house. Then, they meet Mozart and Beethoven. They talk about their free time activities. Mozart writes music, and Beethoven plays the piano. Teddy watches TV, and Rocky plays baseball. Finally, Abu turns into a TV. It's amazing!",
+      questions: [
+        { q: 'What is Vienna known as?', options: ['The city of math.', 'The city of music.', 'The city of sports.', 'The city of art.'], ans: 'The city of music.' },
+        { q: 'What does Beethoven do in his free time?', options: ['He writes music.', 'He plays the piano.', 'He watches TV.', 'He plays baseball.'], ans: 'He plays the piano.' },
+        { q: 'What does Rocky do in his free time?', options: ['He plays baseball.', 'He listens to music.', 'He rides a bike.', 'He goes jogging.'], ans: 'He plays baseball.' }
+      ],
+      listening: [
+        { say: 'He surfs the Internet in his free time.', q: 'What does he do in his free time?', options: ['He surfs the Internet.', 'He plays basketball.', 'He goes jogging.', 'He watches TV.'], ans: 'He surfs the Internet.' },
+        { say: 'She studies English in her free time.', q: 'What does she do in her free time?', options: ['She studies English.', 'She watches TV.', 'She listens to music.', 'She rides a bike.'], ans: 'She studies English.' }
+      ]
+    },
+    u4: {
+      label: 'U4',
+      title: 'HWG7 Unit 4: What Time Do You Get Up?',
+      subtitle: '對應：課本 p.53–66 / 習作 p.27–32（日常作息、ou/ow 發音與北極圈小精靈）',
+      vocab: [
+        { en: 'get up', zh: '起床', ex: 'I get up at six thirty.', icon: '⏰' },
+        { en: 'go to school', zh: '上學', ex: 'We go to school at eight.', icon: '🏫' },
+        { en: 'have lunch', zh: '吃午餐', ex: 'He has lunch at twelve.', icon: '🍱' },
+        { en: 'go home', zh: '回家', ex: 'We go home at three.', icon: '🏠' },
+        { en: 'do my homework', zh: '做我的功課', ex: 'Tina does her homework at four thirty.', icon: '📝' },
+        { en: 'take a shower', zh: '淋浴', ex: 'I take a shower at seven thirty.', icon: '🚿' },
+        { en: 'go to bed', zh: '上床睡覺', ex: 'My brother goes to bed at nine.', icon: '🛏️' },
+        { en: 'cloud', zh: '雲 (ou)', ex: 'I see a white cloud.', icon: '☁️' },
+        { en: 'house', zh: '房子 (ou)', ex: 'This is a nice house.', icon: '🏡' },
+        { en: 'clown', zh: '小丑 (ow)', ex: 'Shout out to the clown!', icon: '🤡' },
+        { en: 'owl', zh: '貓頭鷹 (ow)', ex: 'The owl is in the tree.', icon: '🦉' }
+      ],
+      grammarTitle: 'Unit 4: What time do / does ...?',
+      grammarTip: '問幾點用 What time；回答時間前面要加介系詞 at（例：at 7:30）。',
+      grammar: [
+        { q: 'What time ___ the students go home?', options: ['do', 'does', 'are', 'is'], ans: 'do', hint: 'students 是複數，助動詞用 do。' },
+        { q: 'The boy ___ up ___ 9:30 on weekends.', options: ['gets, at', 'get, at', 'gets, on', 'get, in'], ans: 'gets, at', hint: '三單用 gets，明確時間用 at。' },
+        { q: 'What time ___ Jay have lunch? At 11:40.', options: ['does', 'do', 'is', 'are'], ans: 'does', hint: 'Jay 是單數第三人稱，用 does。' },
+        { q: 'He ___ his homework at school.', options: ['does', 'do', 'is', 'are'], ans: 'does', hint: 'He 三單，do → does。' }
+      ],
+      readingTitle: "Joy's Favorite Day (課本 p.66)",
+      story: "Hi, I'm Joy. Friday is my favorite day! I get up at eight and have breakfast in the yard. After breakfast, I usually make a snowman. Then, I go to school at ten. School is fun! I wrap gifts at two o'clock. At five, I go home and have dinner at six thirty. I go to bed at nine thirty. What a busy day!",
+      questions: [
+        { q: 'What time does Joy get up?', options: ['At seven o’clock.', 'At eight o’clock.', 'At ten o’clock.', 'At six o’clock.'], ans: 'At eight o’clock.' },
+        { q: 'What does Joy do at two o’clock p.m.?', options: ['She makes a snowman.', 'She wraps gifts.', 'She has dinner.', 'She goes to bed.'], ans: 'She wraps gifts.' },
+        { q: 'What time does Joy go to bed?', options: ['At six thirty.', 'At nine thirty.', 'At ten thirty.', 'At eight thirty.'], ans: 'At nine thirty.' }
+      ],
+      listening: [
+        { say: 'She does her homework at eight fifteen.', q: 'What time does she do her homework?', options: ['At 8:15.', 'At 8:30.', 'At 8:50.', 'At 7:15.'], ans: 'At 8:15.' },
+        { say: 'He takes a shower at seven fifty.', q: 'What time does he take a shower?', options: ['At 7:15.', 'At 7:30.', 'At 7:50.', 'At 8:50.'], ans: 'At 7:50.' }
+      ]
+    },
+    r2: {
+      label: 'R2',
+      title: 'HWG7 Review 2 (R2)',
+      subtitle: '對應：課本 p.67–70 / 習作 p.33–36（U3–U4 綜合複習）',
+      vocab: [
+        { en: 'comics', zh: '漫畫', ex: 'My friends and I read comics together.', icon: '📖' },
+        { en: 'on weekends', zh: '在週末', ex: 'I get up at 8:30 on weekends.', icon: '📅' },
+        { en: 'sometimes', zh: '有時', ex: 'Sometimes, I go to the museum.', icon: '⏰' }
+      ],
+      grammarTitle: 'Review 2 綜合文法測驗',
+      grammarTip: '區分 What（做什麼）與 What time（幾點），以及時間介系詞 at。',
+      grammar: [
+        { q: 'My brother ___ math in his free time.', options: ['studies', 'study', 'studying', 'studys'], ans: 'studies', hint: 'my brother 是三單，study → studies。' },
+        { q: 'What does Vicky do in ___ free time?', options: ['her', 'his', 'your', 'my'], ans: 'her', hint: 'Vicky 是女生，所有格用 her。' },
+        { q: '___ does your English teacher do in his free time? He rides a bike.', options: ['What', 'How', 'What time', 'Where'], ans: 'What', hint: '回答活動內容要用 What。' }
+      ],
+      readingTitle: 'Elisa & Tiffany (習作 p.36)',
+      story: "Hello, I'm Elisa. I get up at 8:30 on weekends. Then I play basketball with my sister in the park. Sometimes, I go to the museum in my free time. My friends and I read comics together on Friday night. Hi, I'm Tiffany. I get up at 9:00 on weekends. I ride a bike and play basketball with my mom and dad in my free time. I like sports and I love comics, too.",
+      questions: [
+        { q: 'Do Elisa and Tiffany both get up at 9:00 on weekends?', options: ['Yes, both at 9:00', 'No, Elisa gets up at 8:30', 'No, Tiffany gets up at 8:30', 'No, both at 7:00'], ans: 'No, Elisa gets up at 8:30' },
+        { q: 'Who rides a bike in her free time?', options: ['Elisa', 'Tiffany', 'Elisa’s sister', 'Tiffany’s mom'], ans: 'Tiffany' },
+        { q: 'What do Elisa and Tiffany both love?', options: ['Comics and basketball', 'Swimming', 'Cooking', 'Watching TV'], ans: 'Comics and basketball' }
+      ],
+      listening: [
+        { say: 'I have lunch at eleven thirty.', q: 'What time does he have lunch?', options: ['11:00', '11:30', '12:00', '12:30'], ans: '11:30' }
+      ]
+    },
+    culture: {
+      label: 'Culture',
+      title: 'HWG7 Culture: New Years Around the World',
+      subtitle: '對應：課本 p.71–77（澳、日、西、美、台新年文化）',
+      vocab: [
+        { en: 'fireworks', zh: '煙火', ex: 'In Australia, we watch fireworks from the bridge.', icon: '🎆' },
+        { en: 'temple', zh: '寺廟', ex: 'In Japan, we ring temple bells 108 times.', icon: '⛩️' },
+        { en: 'celebrate', zh: '慶祝', ex: 'We celebrate Lunar New Year with family.', icon: '🎉' },
+        { en: 'count down', zh: '倒數', ex: 'We count down the last ten seconds together.', icon: '🔟' },
+        { en: 'spring couplet', zh: '春聯', ex: 'We put up spring couplets in Taiwan.', icon: '🧧' },
+        { en: 'lucky money', zh: '壓歲錢', ex: 'After dinner, we get lucky money.', icon: '💰' }
+      ],
+      grammarTitle: 'Culture & Grammar Plus 總複習',
+      grammarTip: '複習本冊四大問句與世界各地的新年文化！',
+      grammar: [
+        { q: "___? I'm from Japan.", options: ['Where are you from?', 'Are you from Taiwan?', 'How do you go to Japan?', 'What time do you get up?'], ans: 'Where are you from?', hint: "回答國家要用 Where are you from?" },
+        { q: 'How do you go to school? ___', options: ['I go to school by scooter.', 'We go to school at seven.', 'On Wednesday.', 'I am from Taiwan.'], ans: 'I go to school by scooter.', hint: '回答交通方式。' },
+        { q: '___? No, I don’t. I go jogging.', options: ['Do you ride a bike in your free time?', 'Do you go jogging in your free time?', 'What do you do?', 'Where do you go?'], ans: 'Do you ride a bike in your free time?', hint: '回答 No + 改做慢跑，所以問句不是問慢跑。' }
+      ],
+      readingTitle: 'New Years Around the World (課本 p.72–76)',
+      story: "In Australia, on New Year's Eve, people watch fireworks from the Sydney Harbor Bridge. In Japan, people ring temple bells all over Japan 108 times. In Spain, people wait for the bell to ring and eat twelve grapes: one grape for each chime of the clock. In the USA, the most famous New Year's event is the ball drop in New York City's Times Square, where people count down the last ten seconds together. In Taiwan, we celebrate Lunar New Year in January or February. We clean the house, put up spring couplets, have New Year's Eve dinner, and get lucky money!",
+      questions: [
+        { q: "What do people do on New Year's Eve in Japan?", options: ['They ring temple bells.', 'They get lucky money.', 'They count down the last ten seconds.', 'They eat twelve grapes.'], ans: 'They ring temple bells.' },
+        { q: "What do people do on New Year's Eve in Spain?", options: ['They put up spring couplets.', 'They eat twelve grapes.', 'They watch the ball drop.', 'They ring temple bells.'], ans: 'They eat twelve grapes.' },
+        { q: "Which is NOT true about New Year's Eve?", options: ['People in the USA count down to 12 a.m.', 'People in Taiwan celebrate Lunar New Year in January or February.', 'People in Australia go to temples to celebrate.', 'People in Spain eat twelve grapes.'], ans: 'People in Australia go to temples to celebrate.' }
+      ],
+      listening: [
+        { say: 'In Japan, we ring temple bells 108 times.', q: 'How many times do people ring temple bells in Japan?', options: ['100 times', '108 times', '12 times', '60 times'], ans: '108 times' },
+        { say: 'After dinner, we get lucky money.', q: 'What do people get after dinner in Taiwan?', options: ['Lucky money', 'Grapes', 'Fireworks', 'Spring couplets'], ans: 'Lucky money' }
+      ]
+    }
+  };
+
+  const AVATARS = ['🚀', '🦉', '🦊', '🐼', '🐯', '🦁', '🐬', '⭐'];
+
+  // ==================== STATE（獨立儲存空間，不與原本 App 衝突） ====================
+  const STORAGE_KEY = 'grade6_english_points_v1';
+  const EMAIL_STORAGE_KEY = 'grade6_english_bound_email';
+  const NAME_STORAGE_KEY = 'grade6_english_student_name';
+  // 將您在 Google Apps Script 部署的「網頁應用程式網址」貼在這裡即可啟用跨裝置同步
+  const CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycby5NfBu2dqoj3rNV9hLIp_T9_qIRQooETBagQ8uMjEPXz0yoyJp6OC9pCSjOufrHKAaFA/exec';
+
+  function getActiveStorageKey() {
+    const email = (localStorage.getItem(EMAIL_STORAGE_KEY) || '').trim().toLowerCase();
+    return email ? `${STORAGE_KEY}__${email}` : STORAGE_KEY;
+  }
+
+  function createDefaultState() {
+    return {
+      studentName: '',
+      avatar: '🚀',
+      points: 0,
+      streak: 1,
+      completed: {},
+      stageProgress: {},
+      stageWrong: {},
+      mistakes: [],
+      parentRecords: {},
+      libraryRewarded: {},
+      wordbook: []
+    };
+  }
+
+  function loadState(customKey = null) {
+    try {
+      const raw = localStorage.getItem(customKey || getActiveStorageKey());
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          ...createDefaultState(),
+          ...parsed,
+          avatar: parsed.avatar || '🚀',
+          points: typeof parsed.points === 'number' ? parsed.points : 0,
+          streak: parsed.streak || 1,
+          completed: parsed.completed || {},
+          stageProgress: parsed.stageProgress || {},
+          stageWrong: parsed.stageWrong || {},
+          mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
+          parentRecords: parsed.parentRecords || {},
+          libraryRewarded: parsed.libraryRewarded || {},
+          wordbook: Array.isArray(parsed.wordbook) ? parsed.wordbook : []
+        };
+      }
+    } catch (e) {}
+    return createDefaultState();
+  }
+
+  let state = loadState();
+  let boundEmail = (localStorage.getItem(EMAIL_STORAGE_KEY) || '').trim().toLowerCase();
+  let studentName = (localStorage.getItem(NAME_STORAGE_KEY) || state.studentName || '').trim();
+  let currentUnit = 'starter';
+  let currentStage = 'vocab';
+  let vocabMode = 'cards';
+  let slowSpeech = false;
+  let comboCount = 0;
+  let syncTimer = null;
+
+  async function syncToCloud() {
+    if (!CLOUD_API_URL || !boundEmail) return;
+    try {
+      await fetch(CLOUD_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ email: boundEmail, name: studentName, points: state.points, state })
+      });
+    } catch (e) {}
+  }
+
+  async function loadFromCloud(email) {
+    if (!CLOUD_API_URL || !email) return null;
+    try {
+      const res = await fetch(`${CLOUD_API_URL}?email=${encodeURIComponent(email)}`);
+      const data = await res.json();
+      if (data && data.ok && data.found && data.state) {
+        return { name: data.name || '', state: JSON.parse(data.state) };
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(getActiveStorageKey(), JSON.stringify(state));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+    updateHeader();
+    if (CLOUD_API_URL && boundEmail) {
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(syncToCloud, 800);
+    }
+  }
+
+  function getUnitProg(unit = currentUnit) {
+    if (!state.stageProgress[unit]) {
+      state.stageProgress[unit] = { vocabCards: [], vocabListen: [], vocabQuiz: [], vocabSpell: [], grammar: [], reading: [], listening: [] };
+    }
+    if (!Array.isArray(state.stageProgress[unit].vocabQuiz)) {
+      state.stageProgress[unit].vocabQuiz = [];
+    }
+    return state.stageProgress[unit];
+  }
+
+  function getUnitWrong(unit = currentUnit) {
+    if (!state.stageWrong) state.stageWrong = {};
+    if (!state.stageWrong[unit]) {
+      state.stageWrong[unit] = { vocab: [], grammar: [], reading: [] };
+    }
+    return state.stageWrong[unit];
+  }
+
+  let toastTimer = null;
+  function showToast(msg, icon = '⭐') {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-icon').textContent = icon;
+    document.getElementById('toast-msg').textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+  }
+
+  let audioCtx = null;
+  function playTone(type = 'click') {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      const now = audioCtx.currentTime;
+      if (type === 'correct') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.08);
+        osc.frequency.setValueAtTime(783.99, now + 0.16);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      } else if (type === 'wrong') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.setValueAtTime(180, now + 0.1);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } else {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(580, now);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        osc.start(now);
+        osc.stop(now + 0.07);
+      }
+    } catch (e) {}
+  }
+
+  let activeSpeakBtn = null;
+  let activeSpeakStopBtn = null;
+  let activeSpeakDefaultText = '';
+
+  function resetSpeakUI() {
+    if (activeSpeakBtn) activeSpeakBtn.textContent = activeSpeakDefaultText || '🔊 朗讀全文';
+    if (activeSpeakStopBtn) activeSpeakStopBtn.classList.add('hidden');
+    activeSpeakBtn = null;
+    activeSpeakStopBtn = null;
+    activeSpeakDefaultText = '';
+  }
+
+  function stopSpeech() {
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    resetSpeakUI();
+  }
+
+  function speak(text) {
+    if (!('speechSynthesis' in window)) return showToast('您的瀏覽器不支援語音朗讀喔！', '⚠️');
+    try {
+      stopSpeech();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = slowSpeech ? 0.65 : 0.92;
+      utter.pitch = 1.05;
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-us')) || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+      if (enVoice) utter.voice = enVoice;
+      window.speechSynthesis.speak(utter);
+    } catch (e) {
+      showToast('播放語音失敗，請確認裝置音量已開啟', '🔇');
+    }
+  }
+
+  function toggleSpeakWithPause(text, btn, stopBtn, defaultLabel) {
+    if (!('speechSynthesis' in window)) return showToast('您的瀏覽器不支援語音朗讀喔！', '⚠️');
+    const synth = window.speechSynthesis;
+    if (activeSpeakBtn === btn && (synth.speaking || synth.paused)) {
+      if (synth.paused) {
+        synth.resume();
+        btn.textContent = '⏸️ 暫停朗讀';
+      } else {
+        synth.pause();
+        btn.textContent = '▶️ 繼續朗讀';
+      }
+      return;
+    }
+    stopSpeech();
+    activeSpeakBtn = btn;
+    activeSpeakStopBtn = stopBtn || null;
+    activeSpeakDefaultText = defaultLabel;
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-US';
+    utter.rate = slowSpeech ? 0.65 : 0.92;
+    utter.pitch = 1.05;
+    const voices = synth.getVoices();
+    const enVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-us')) || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+    if (enVoice) utter.voice = enVoice;
+    utter.onend = () => { if (activeSpeakBtn === btn) resetSpeakUI(); };
+    utter.onerror = () => { if (activeSpeakBtn === btn) resetSpeakUI(); };
+    btn.textContent = '⏸️ 暫停朗讀';
+    if (stopBtn) stopBtn.classList.remove('hidden');
+    try { synth.speak(utter); } catch (e) { resetSpeakUI(); }
+  }
+
+  function updateCombo(ok) {
+    const b = document.getElementById('combo-badge');
+    if (ok) {
+      comboCount++;
+      if (comboCount >= 2) {
+        document.getElementById('combo-count').textContent = comboCount;
+        b.classList.remove('hidden'); b.classList.add('flex');
+      }
+    } else {
+      comboCount = 0;
+      b.classList.add('hidden'); b.classList.remove('flex');
+    }
+  }
+
+  function addPoints(pts) {
+    state.points += pts;
+    launchConfetti();
+    saveState();
+  }
+
+  function updateHeader() {
+    document.getElementById('user-avatar').textContent = state.avatar;
+    document.getElementById('stat-points').textContent = state.points;
+    document.getElementById('streak-badge').textContent = `🔥 連續 ${state.streak} 天`;
+    const lvl = Math.floor(state.points / 50) + 1;
+    document.getElementById('user-level-badge').textContent = lvl;
+    const titles = ['英文探險家', '單字小達人', '句型領航員', '閱讀之星', '小六英文王者'];
+    document.getElementById('user-title').textContent = titles[Math.min(titles.length - 1, lvl - 1)];
+
+    const emailBadge = document.getElementById('email-badge-text');
+    if (emailBadge) {
+      if (boundEmail) {
+        const display = studentName || boundEmail.split('@')[0];
+        emailBadge.textContent = display.length > 10 ? display.slice(0, 10) + '…' : display;
+      } else {
+        emailBadge.textContent = '登入 / 綁定';
+      }
+    }
+
+    const rPts = document.getElementById('record-total-points');
+    const rMis = document.getElementById('record-mistakes-count');
+    const rDone = document.getElementById('record-completed-stages');
+    const bPts = document.getElementById('battle-points-text');
+    if (rPts) rPts.textContent = `${state.points} ⭐`;
+    if (bPts) bPts.textContent = state.points;
+    if (rMis) rMis.textContent = state.mistakes.length;
+    if (rDone) {
+      let totalDone = 0;
+      Object.values(state.completed).forEach(obj => {
+        totalDone += ['vocab', 'grammar', 'reading', 'review'].filter(k => obj && obj[k]).length;
+      });
+      rDone.textContent = totalDone;
+    }
+  }
+
+  // ==================== NAVIGATION ====================
+  function switchTab(tab) {
+    stopSpeech();
+    ['home', 'battle', 'library', 'parent'].forEach(id => {
+      const el = document.getElementById(`tab-${id}`);
+      if (el) el.classList.toggle('hidden', id !== tab);
+    });
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      const isAct = btn.dataset.tab === tab;
+      btn.className = `nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-candy ${isAct ? 'bg-indigo-500 text-white' : 'bg-white text-indigo-700'}`;
+    });
+    document.querySelectorAll('.nav-m-btn').forEach(btn => {
+      const isAct = btn.dataset.tab === tab;
+      btn.className = `nav-m-btn flex flex-col items-center px-3 py-1 rounded-2xl font-bold text-[11px] ${isAct ? 'text-indigo-600' : 'text-gray-500'}`;
+    });
+    if (tab === 'battle') updateHeader();
+    if (tab === 'library') renderLibrary();
+    if (tab === 'parent') updateHeader();
+  }
+
+  function renderUnitTabs() {
+    const wrap = document.getElementById('unit-tabs');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    Object.keys(UNITS).forEach(key => {
+      const u = UNITS[key];
+      const doneObj = state.completed[key] || {};
+      const doneCount = ['vocab', 'grammar', 'reading', 'review'].filter(s => doneObj[s]).length;
+      const isAct = key === currentUnit;
+      const btn = document.createElement('button');
+      btn.className = `shrink-0 px-4 py-2 rounded-2xl font-bold text-xs sm:text-sm btn-candy border-2 ${isAct ? 'bg-gradient-to-r from-sky-500 to-indigo-500 text-white border-white shadow-md' : 'bg-white text-indigo-700 border-indigo-100'}`;
+      btn.innerHTML = `${u.label} ${doneCount === 4 ? '✅' : `<span class="opacity-80">(${doneCount}/4)</span>`}`;
+      btn.addEventListener('click', () => {
+        playTone('click');
+        currentUnit = key;
+        renderUnitTabs();
+        updateUnitUI();
+        renderStage();
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function updateUnitUI() {
+    const u = UNITS[currentUnit];
+    document.getElementById('current-unit-title').textContent = u.title;
+    document.getElementById('current-unit-subtitle').textContent = u.subtitle;
+    const doneObj = state.completed[currentUnit] || {};
+    const doneCount = ['vocab', 'grammar', 'reading', 'review'].filter(s => doneObj[s]).length;
+    document.getElementById('unit-progress-text').textContent = `${doneCount}/4`;
+    document.getElementById('unit-progress-bar').style.width = `${(doneCount / 4) * 100}%`;
+
+    const badgeDefaults = { vocab: '單字', grammar: '句型', reading: '課文', review: '複習' };
+    ['vocab', 'grammar', 'reading', 'review'].forEach(st => {
+      const b = document.getElementById(`done-${st}`);
+      if (!b) return;
+      if (doneObj[st]) {
+        b.textContent = '✅ 已通關';
+        b.className = 'text-[11px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+      } else {
+        b.textContent = badgeDefaults[st];
+        const colorMap = { vocab: 'text-sky-600', grammar: 'text-indigo-600', reading: 'text-emerald-600', review: 'text-amber-600' };
+        b.className = `text-[11px] font-black px-2 py-0.5 rounded-full bg-white ${colorMap[st]}`;
+      }
+    });
+
+    document.querySelectorAll('.stage-btn').forEach(btn => {
+      btn.classList.toggle('stage-active', btn.dataset.stage === currentStage);
+    });
+  }
+
+  function getStageProgressCounts(unit, stage) {
+    const u = UNITS[unit];
+    const prog = getUnitProg(unit);
+    if (stage === 'vocab') {
+      const total = u.vocab.length * 3;
+      const done = prog.vocabCards.length + prog.vocabListen.length + prog.vocabQuiz.length;
+      return { done, total, label: `翻卡 ${prog.vocabCards.length}/${u.vocab.length}・聽音 ${prog.vocabListen.length}/${u.vocab.length}・測驗 ${prog.vocabQuiz.length}/${u.vocab.length}` };
+    }
+    if (stage === 'grammar') {
+      return { done: prog.grammar.length, total: u.grammar.length, label: `已完成 ${prog.grammar.length} / ${u.grammar.length} 題句型` };
+    }
+    if (stage === 'reading') {
+      const rTotal = u.questions.length;
+      const lTotal = u.listening ? u.listening.length : 0;
+      return { done: prog.reading.length + prog.listening.length, total: rTotal + lTotal, label: `閱讀 ${prog.reading.length}/${rTotal}・聽力 ${prog.listening.length}/${lTotal}` };
+    }
+    if (stage === 'review') {
+      const count = state.mistakes.length;
+      return { done: count === 0 ? 1 : 0, total: 1, label: count === 0 ? '錯題小怪獸已全部清空！' : `剩餘 ${count} 隻錯題小怪獸` };
+    }
+    return { done: 0, total: 0, label: '' };
+  }
+
+  function recordProgress(progKey, idx) {
+    const prog = getUnitProg(currentUnit);
+    if (!prog[progKey].includes(idx)) {
+      prog[progKey].push(idx);
+      saveState();
+    }
+    const stageMap = {
+      vocabCards: 'vocab', vocabListen: 'vocab', vocabQuiz: 'vocab',
+      grammar: 'grammar', reading: 'reading', listening: 'reading'
+    };
+    const st = stageMap[progKey];
+    if (st) {
+      const info = getStageProgressCounts(currentUnit, st);
+      const txtEl = document.getElementById('stage-auto-text');
+      const barEl = document.getElementById('stage-auto-bar');
+      if (txtEl && st === currentStage) txtEl.textContent = info.label;
+      if (barEl && st === currentStage) {
+        barEl.style.width = `${info.total > 0 ? Math.min(100, Math.round((info.done / info.total) * 100)) : 0}%`;
+      }
+      checkAutoComplete(st);
+    }
+  }
+
+  function checkAutoComplete(stage) {
+    if (!state.completed[currentUnit]) state.completed[currentUnit] = {};
+    if (state.completed[currentUnit][stage]) return;
+    const info = getStageProgressCounts(currentUnit, stage);
+    if (info.total > 0 && info.done >= info.total) {
+      state.completed[currentUnit][stage] = true;
+      const wrongObj = getUnitWrong(currentUnit);
+      const hasWrong = stage !== 'review' && wrongObj[stage] && wrongObj[stage].length > 0;
+      if (!hasWrong) {
+        addPoints(5);
+        showToast('🎉 關卡全對自動通關！獲得 +5 積點 ⭐', '🏆');
+      } else {
+        saveState();
+        showToast('✅ 關卡已完成！（曾有答錯紀錄，不加過關積點）', '✨');
+      }
+      renderUnitTabs();
+      updateUnitUI();
+    }
+  }
+
+  function renderProgressHeader(color) {
+    const info = getStageProgressCounts(currentUnit, currentStage);
+    const pct = info.total > 0 ? Math.min(100, Math.round((info.done / info.total) * 100)) : 0;
+    const done = state.completed[currentUnit] && state.completed[currentUnit][currentStage];
+    const bgMap = { sky: 'bg-sky-50 border-sky-100 text-sky-700', indigo: 'bg-indigo-50 border-indigo-100 text-indigo-700', emerald: 'bg-emerald-50 border-emerald-100 text-emerald-700', amber: 'bg-amber-50 border-amber-100 text-amber-700' };
+    return `
+      <div class="mb-4 p-3 rounded-2xl border ${bgMap[color] || bgMap.sky}">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold mb-1.5">
+          <span id="stage-auto-text">${info.label}</span>
+          <span class="px-2 py-0.5 rounded-full ${done ? 'bg-emerald-100 text-emerald-700' : 'bg-white text-gray-500'}">${done ? '✅ 已自動通關' : '答完所有題目自動過關'}</span>
+        </div>
+        <div class="w-full h-2.5 bg-white rounded-full overflow-hidden">
+          <div id="stage-auto-bar" class="h-full bg-gradient-to-r from-sky-400 to-indigo-500 rounded-full transition-all duration-500" style="width:${pct}%"></div>
+        </div>
+      </div>`;
+  }
+
+  function renderEmptyUnitNotice(box, label) {
+    box.innerHTML += `
+      <div class="text-center py-10 px-4 rounded-2xl bg-sky-50/70 border-2 border-dashed border-sky-200">
+        <div class="text-4xl mb-2">📚</div>
+        <div class="font-black text-indigo-800">${label}尚未匯入課本內容</div>
+        <p class="text-xs text-gray-500 font-medium mt-1">請將小六課本的文字、PDF 或音檔提供給我，我會立刻幫您整理進這個單元喔！</p>
+      </div>`;
+  }
+
+  function renderStage() {
+    stopSpeech();
+    const box = document.getElementById('stage-content');
+    box.innerHTML = '';
+    const u = UNITS[currentUnit];
+    const prog = getUnitProg(currentUnit);
+
+    if (currentStage === 'vocab') {
+      box.innerHTML = `<h4 class="font-black text-sky-700 text-base sm:text-lg mb-2">🔤 課本單字區（${u.vocab.length} 個單字）</h4>${renderProgressHeader('sky')}`;
+      if (u.vocab.length === 0) return renderEmptyUnitNotice(box, u.label);
+
+      const modeRow = document.createElement('div');
+      modeRow.className = 'flex flex-wrap gap-2 mb-4';
+      [
+        { id: 'cards', label: `🃏 翻翻卡 (${prog.vocabCards.length}/${u.vocab.length})`, activeCls: 'bg-sky-500 text-white' },
+        { id: 'listen', label: `🎧 聽音辨字 (${prog.vocabListen.length}/${u.vocab.length})`, activeCls: 'bg-cyan-500 text-white' },
+        { id: 'quiz', label: `📝 單字測驗 (${prog.vocabQuiz.length}/${u.vocab.length})`, activeCls: 'bg-emerald-500 text-white' },
+        { id: 'spell', label: `🔥 拼字挑戰 (${prog.vocabSpell.length}/${u.vocab.length})・不計過關`, activeCls: 'bg-indigo-500 text-white' }
+      ].forEach(m => {
+        const b = document.createElement('button');
+        b.className = `px-3.5 py-1.5 rounded-full text-xs font-bold btn-candy ${vocabMode === m.id ? m.activeCls : 'bg-gray-100 text-gray-600'}`;
+        b.textContent = m.label;
+        b.addEventListener('click', () => { vocabMode = m.id; renderStage(); });
+        modeRow.appendChild(b);
+      });
+      box.appendChild(modeRow);
+
+      if (vocabMode === 'cards') {
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3';
+        u.vocab.forEach((w, i) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'flip-wrap h-36 cursor-pointer';
+          wrap.innerHTML = `
+            <div class="flip-inner">
+              <div class="flip-front rounded-2xl bg-gradient-to-br from-sky-50 to-indigo-50 border-2 ${prog.vocabCards.includes(i) ? 'border-emerald-300' : 'border-sky-200'} p-3 flex flex-col items-center justify-center">
+                <div class="text-3xl mb-1">${w.icon || '📘'}</div>
+                <div class="font-cute font-bold text-xl text-indigo-800">${w.en}</div>
+                <button class="btn-say mt-2 px-3 py-1 rounded-full bg-white text-sky-600 text-xs font-bold shadow-sm border border-sky-100">🔊 發音</button>
+              </div>
+              <div class="flip-back rounded-2xl bg-gradient-to-br from-amber-50 to-sky-50 border-2 border-amber-200 p-3 flex flex-col items-center justify-center text-center">
+                <div class="font-black text-lg text-indigo-700">${w.zh}</div>
+                <div class="text-[11px] text-gray-600 mt-1 font-medium">${w.ex || ''}</div>
+                <button class="btn-say-ex mt-2 px-3 py-1 rounded-full bg-white text-indigo-600 text-xs font-bold shadow-sm">🔊 聽例句</button>
+              </div>
+            </div>`;
+          wrap.addEventListener('click', (e) => {
+            if (e.target.closest('button')) return;
+            wrap.querySelector('.flip-inner').classList.toggle('is-flipped');
+            recordProgress('vocabCards', i);
+          });
+          wrap.querySelector('.btn-say').addEventListener('click', (e) => { e.stopPropagation(); speak(w.en); });
+          wrap.querySelector('.btn-say-ex').addEventListener('click', (e) => { e.stopPropagation(); if (w.ex) speak(w.ex); });
+          grid.appendChild(wrap);
+        });
+        box.appendChild(grid);
+      } else if (vocabMode === 'listen') {
+        u.vocab.forEach((w, i) => {
+          const isDone = prog.vocabListen.includes(i);
+          const others = u.vocab.filter((_, idx) => idx !== i).sort(() => 0.5 - Math.random()).slice(0, 3);
+          const opts = [w.zh, ...others.map(o => o.zh)].sort(() => 0.5 - Math.random());
+          const card = document.createElement('div');
+          card.className = 'mb-3 p-4 rounded-2xl bg-cyan-50/70 border border-cyan-100';
+          card.innerHTML = `<div class="flex items-center justify-between gap-2 mb-2"><span class="font-bold text-sm text-cyan-800">聽音辨字第 ${i + 1} 題 ${isDone ? '✅' : ''}</span><button class="btn-play-word px-3 py-1 rounded-full bg-cyan-500 text-white text-xs font-bold btn-candy">🔊 播放單字</button></div><div class="opt-wrap flex flex-wrap gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
+          card.querySelector('.btn-play-word').addEventListener('click', () => speak(w.en));
+          const optWrap = card.querySelector('.opt-wrap');
+          const fb = card.querySelector('.fb');
+          opts.forEach(opt => {
+            const ob = document.createElement('button');
+            ob.className = 'px-4 py-1.5 rounded-xl bg-white border border-cyan-200 text-sm font-bold text-gray-700 btn-candy';
+            ob.textContent = opt;
+            ob.addEventListener('click', () => handleMCQ(opt === w.zh, ob, fb, 'vocabListen', i, 'vocab', `${w.en} (${w.zh})`, w.zh, '聽音辨字'));
+            optWrap.appendChild(ob);
+          });
+          box.appendChild(card);
+        });
+      } else if (vocabMode === 'quiz') {
+        u.vocab.forEach((w, i) => {
+          const isDone = prog.vocabQuiz.includes(i);
+          const others = u.vocab.filter((_, idx) => idx !== i).sort(() => 0.5 - Math.random()).slice(0, 3);
+          const opts = [w.zh, ...others.map(o => o.zh)].sort(() => 0.5 - Math.random());
+          const card = document.createElement('div');
+          card.className = 'mb-3 p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200';
+          card.innerHTML = `<div class="flex items-center justify-between gap-2 mb-2"><span class="font-bold text-sm text-emerald-800">${w.icon || '📘'} ${i + 1}. <span class="font-cute text-base text-indigo-800">${w.en}</span> 的中文意思是？ ${isDone ? '✅' : ''}</span><button class="btn-play-word px-3 py-1 rounded-full bg-emerald-500 text-white text-xs font-bold btn-candy">🔊 發音</button></div><div class="opt-wrap flex flex-wrap gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
+          card.querySelector('.btn-play-word').addEventListener('click', () => speak(w.en));
+          const optWrap = card.querySelector('.opt-wrap');
+          const fb = card.querySelector('.fb');
+          opts.forEach(opt => {
+            const ob = document.createElement('button');
+            ob.className = 'px-4 py-1.5 rounded-xl bg-white border border-emerald-200 text-sm font-bold text-gray-700 btn-candy';
+            ob.textContent = opt;
+            ob.addEventListener('click', () => handleMCQ(opt === w.zh, ob, fb, 'vocabQuiz', i, 'vocab', `單字測驗：${w.en}`, w.zh, '看英文選中文意思'));
+            optWrap.appendChild(ob);
+          });
+          box.appendChild(card);
+        });
+      } else {
+        const challengeTip = document.createElement('div');
+        challengeTip.className = 'mb-3 p-3 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-700';
+        challengeTip.textContent = '🔥 拼字挑戰為自由練習區，不列入單字區過關條件，一次拼對依然可以獲得 +1 ⭐ 積點！';
+        box.appendChild(challengeTip);
+        u.vocab.forEach((w, i) => {
+          const isDone = prog.vocabSpell.includes(i);
+          const card = document.createElement('div');
+          card.className = 'mb-3 p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-bold text-sm text-indigo-800">${w.icon || '📘'} ${w.zh}（${w.en.length} 個字母）${isDone ? '✅' : ''}</span>
+              <button class="btn-play-word px-3 py-1 rounded-full bg-indigo-500 text-white text-xs font-bold btn-candy">🔊 聽提示</button>
+            </div>
+            <div class="flex gap-2">
+              <input type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="輸入英文單字..." class="spell-input flex-1 px-3.5 py-2 rounded-xl border-2 border-indigo-200 bg-white text-sm font-bold outline-none focus:border-sky-400">
+              <button class="btn-check-spell px-4 py-2 rounded-xl bg-sky-500 text-white text-xs font-bold btn-candy">送出</button>
+            </div>
+            <div class="fb text-xs font-bold mt-2 hidden"></div>`;
+          card.querySelector('.btn-play-word').addEventListener('click', () => speak(w.en));
+          const input = card.querySelector('.spell-input');
+          const fb = card.querySelector('.fb');
+          card.querySelector('.btn-check-spell').addEventListener('click', () => {
+            const val = input.value.trim().toLowerCase();
+            if (!val) return;
+            const wrongArr = getUnitWrong(currentUnit).vocab;
+            const wrongKey = `vocabSpell_${i}`;
+            const alreadyDone = prog.vocabSpell.includes(i);
+            const everWrong = wrongArr.includes(wrongKey);
+            fb.classList.remove('hidden');
+            if (val === w.en.toLowerCase()) {
+              playTone('correct'); updateCombo(true);
+              if (!alreadyDone && !everWrong) {
+                state.points += 1; saveState();
+                fb.textContent = `🎉 拼對了！「${w.en}」 +1 ⭐`;
+                fb.className = 'fb text-xs font-bold mt-2 text-emerald-600';
+              } else if (everWrong) {
+                fb.textContent = '✅ 拼對了！（此題曾答錯，不加積點喔）';
+                fb.className = 'fb text-xs font-bold mt-2 text-amber-600';
+              } else {
+                fb.textContent = '✅ 拼對了！';
+                fb.className = 'fb text-xs font-bold mt-2 text-emerald-600';
+              }
+              recordProgress('vocabSpell', i);
+            } else {
+              playTone('wrong'); updateCombo(false);
+              if (!wrongArr.includes(wrongKey)) wrongArr.push(wrongKey);
+              const qText = `拼字填空：${w.zh}`;
+              if (!state.mistakes.some(m => m.q === qText)) {
+                state.mistakes.push({ q: qText, ans: w.en, hint: `開頭字母是 "${w.en[0]}"` });
+              }
+              saveState();
+              fb.textContent = `再試一次喔！開頭字母是 "${w.en[0]}"（已加入錯題小怪獸）`;
+              fb.className = 'fb text-xs font-bold mt-2 text-rose-500';
+            }
+          });
+          box.appendChild(card);
+        });
+      }
+    } else if (currentStage === 'grammar') {
+      box.innerHTML = `<h4 class="font-black text-indigo-700 text-base sm:text-lg mb-2">✏️ ${u.grammarTitle}</h4><p class="text-xs text-indigo-500 font-bold mb-3">💡 小提醒：${u.grammarTip}</p>${renderProgressHeader('indigo')}`;
+      if (u.grammar.length === 0) return renderEmptyUnitNotice(box, u.label);
+
+      u.grammar.forEach((g, i) => {
+        const isDone = prog.grammar.includes(i);
+        const card = document.createElement('div');
+        card.className = 'mb-3 p-4 rounded-2xl bg-indigo-50/60 border border-indigo-100';
+        if (g.type === 'order') {
+          let chosen = [];
+          card.innerHTML = `<div class="font-bold text-sm text-indigo-800 mb-2">${i + 1}. ${g.q} ${isDone ? '✅' : ''}</div><div class="chosen-area min-h-[38px] p-2 mb-2 rounded-xl bg-white border-2 border-dashed border-indigo-200 flex flex-wrap gap-1.5 text-sm font-bold text-indigo-700"></div><div class="word-bank flex flex-wrap gap-2 mb-2"></div><div class="flex gap-2"><button class="btn-check-order px-4 py-1.5 rounded-xl bg-indigo-500 text-white text-xs font-bold btn-candy">確認句子</button><button class="btn-reset-order px-3 py-1.5 rounded-xl bg-gray-100 text-gray-600 text-xs font-bold">重排</button></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
+          const chosenArea = card.querySelector('.chosen-area');
+          const bank = card.querySelector('.word-bank');
+          const fb = card.querySelector('.fb');
+          const renderOrder = () => {
+            chosenArea.innerHTML = chosen.map(w => `<span class="px-2.5 py-1 rounded-lg bg-indigo-100">${w}</span>`).join('');
+            bank.innerHTML = '';
+            g.words.forEach(w => {
+              const b = document.createElement('button');
+              b.className = `px-3 py-1 rounded-xl border text-xs font-bold btn-candy ${chosen.includes(w) ? 'bg-gray-100 text-gray-300 border-gray-100' : 'bg-white text-indigo-700 border-indigo-200'}`;
+              b.textContent = w;
+              b.disabled = chosen.includes(w);
+              b.addEventListener('click', () => { chosen.push(w); renderOrder(); });
+              bank.appendChild(b);
+            });
+          };
+          renderOrder();
+          card.querySelector('.btn-reset-order').addEventListener('click', () => { chosen = []; renderOrder(); });
+          card.querySelector('.btn-check-order').addEventListener('click', () => {
+            const sentence = chosen.join(' ');
+            const wrongArr = getUnitWrong(currentUnit).grammar;
+            const wrongKey = `grammar_${i}`;
+            const alreadyDone = prog.grammar.includes(i);
+            const everWrong = wrongArr.includes(wrongKey);
+            fb.classList.remove('hidden');
+            if (sentence === g.ans) {
+              playTone('correct'); updateCombo(true);
+              if (!alreadyDone && !everWrong) {
+                state.points += 2; saveState();
+                fb.textContent = '🎉 句型完全正確！+2 ⭐';
+                fb.className = 'fb text-xs font-bold mt-2 text-emerald-600';
+              } else if (everWrong) {
+                fb.textContent = '✅ 句型正確！（此題曾答錯，不加積點喔）';
+                fb.className = 'fb text-xs font-bold mt-2 text-amber-600';
+              } else {
+                fb.textContent = '✅ 句型正確！';
+                fb.className = 'fb text-xs font-bold mt-2 text-emerald-600';
+              }
+              recordProgress('grammar', i);
+            } else {
+              playTone('wrong'); updateCombo(false);
+              if (!wrongArr.includes(wrongKey)) wrongArr.push(wrongKey);
+              if (!state.mistakes.some(m => m.q === g.q)) {
+                state.mistakes.push({ q: g.q, ans: g.ans, hint: g.hint });
+              }
+              saveState();
+              fb.textContent = `再檢查一下順序喔！提示：${g.hint}`;
+              fb.className = 'fb text-xs font-bold mt-2 text-rose-500';
+            }
+          });
+        } else {
+          card.innerHTML = `<div class="font-bold text-sm text-indigo-800 mb-2">${i + 1}. ${g.q} ${isDone ? '✅' : ''}</div><div class="opt-wrap flex flex-wrap gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
+          const optWrap = card.querySelector('.opt-wrap');
+          const fb = card.querySelector('.fb');
+          g.options.forEach(opt => {
+            const ob = document.createElement('button');
+            ob.className = 'px-4 py-1.5 rounded-xl bg-white border border-indigo-200 text-sm font-bold text-gray-700 btn-candy';
+            ob.textContent = opt;
+            ob.addEventListener('click', () => handleMCQ(opt === g.ans, ob, fb, 'grammar', i, 'grammar', g.q, g.ans, g.hint));
+            optWrap.appendChild(ob);
+          });
+        }
+        box.appendChild(card);
+      });
+    } else if (currentStage === 'reading') {
+      box.innerHTML = `<h4 class="font-black text-emerald-700 text-base sm:text-lg mb-2">📖 ${u.readingTitle}</h4>${renderProgressHeader('emerald')}`;
+      if (!u.story) return renderEmptyUnitNotice(box, u.label);
+
+      const header = document.createElement('div');
+      header.className = 'flex items-center justify-end gap-2 mb-2';
+      header.innerHTML = `<button id="btn-read-story" class="px-3.5 py-1.5 rounded-full bg-emerald-500 text-white text-xs font-bold btn-candy">🔊 朗讀課文</button><button id="btn-stop-story" class="hidden px-3 py-1.5 rounded-full bg-rose-100 text-rose-600 text-xs font-bold btn-candy">⏹️ 停止</button>`;
+      box.appendChild(header);
+      const readBtn = header.querySelector('#btn-read-story');
+      const stopBtn = header.querySelector('#btn-stop-story');
+      readBtn.addEventListener('click', () => toggleSpeakWithPause(u.story, readBtn, stopBtn, '🔊 朗讀課文'));
+      stopBtn.addEventListener('click', () => stopSpeech());
+
+      const storyBox = document.createElement('div');
+      storyBox.className = 'p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-sm sm:text-base leading-relaxed font-medium text-gray-700 mb-4';
+      storyBox.textContent = u.story;
+      box.appendChild(storyBox);
+
+      u.questions.forEach((rq, i) => {
+        const isDone = prog.reading.includes(i);
+        const card = document.createElement('div');
+        card.className = 'mb-3 p-4 rounded-2xl bg-white border border-emerald-100 shadow-sm';
+        card.innerHTML = `<div class="font-bold text-sm text-gray-800 mb-2">${i + 1}. ${rq.q} ${isDone ? '✅' : ''}</div><div class="opt-wrap flex flex-wrap gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
+        const optWrap = card.querySelector('.opt-wrap');
+        const fb = card.querySelector('.fb');
+        rq.options.forEach(opt => {
+          const ob = document.createElement('button');
+          ob.className = 'px-4 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-bold text-emerald-800 btn-candy';
+          ob.textContent = opt;
+          ob.addEventListener('click', () => handleMCQ(opt === rq.ans, ob, fb, 'reading', i, 'reading', rq.q, rq.ans, '再讀一次課文找關鍵字喔！'));
+          optWrap.appendChild(ob);
+        });
+        box.appendChild(card);
+      });
+
+      if (u.listening && u.listening.length > 0) {
+        const lh = document.createElement('h5');
+        lh.className = 'font-black text-cyan-700 text-sm mt-5 mb-2';
+        lh.textContent = `🎧 聽力挑戰（共 ${u.listening.length} 題）`;
+        box.appendChild(lh);
+        u.listening.forEach((lq, i) => {
+          const isDone = prog.listening.includes(i);
+          const card = document.createElement('div');
+          card.className = 'mb-3 p-4 rounded-2xl bg-cyan-50/60 border border-cyan-100';
+          card.innerHTML = `<div class="flex items-center justify-between gap-2 mb-2"><span class="font-bold text-sm text-cyan-800">${i + 1}. ${lq.q} ${isDone ? '✅' : ''}</span><button class="btn-play-lq px-3 py-1 rounded-full bg-cyan-500 text-white text-xs font-bold btn-candy">🔊 播放</button></div><div class="opt-wrap flex flex-wrap gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
+          card.querySelector('.btn-play-lq').addEventListener('click', () => speak(lq.say));
+          const optWrap = card.querySelector('.opt-wrap');
+          const fb = card.querySelector('.fb');
+          lq.options.forEach(opt => {
+            const ob = document.createElement('button');
+            ob.className = 'px-4 py-1.5 rounded-xl bg-white border border-cyan-200 text-xs sm:text-sm font-bold text-gray-700 btn-candy';
+            ob.textContent = opt;
+            ob.addEventListener('click', () => handleMCQ(opt === lq.ans, ob, fb, 'listening', i, 'reading', lq.q, lq.ans, '再聽一次看看喔！'));
+            optWrap.appendChild(ob);
+          });
+          box.appendChild(card);
+        });
+      }
+    } else if (currentStage === 'review') {
+      box.innerHTML = `<h4 class="font-black text-amber-700 text-base sm:text-lg mb-2">👾 錯題小怪獸復仇區</h4>${renderProgressHeader('amber')}`;
+      if (state.mistakes.length === 0) {
+        box.innerHTML += `<div class="text-center py-8 rounded-2xl bg-emerald-50 border border-emerald-200"><div class="text-4xl mb-2">🎉</div><div class="font-black text-emerald-700">目前 0 隻錯題小怪獸！</div><div class="text-xs text-emerald-600 mt-1">保持全對就能自動通關喔～</div></div>`;
+        checkAutoComplete('review');
+      } else {
+        state.mistakes.forEach((m, idx) => {
+          const card = document.createElement('div');
+          card.className = 'mb-3 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-3';
+          card.innerHTML = `<div><div class="font-bold text-sm text-amber-900">👾 ${m.q}</div><div class="text-xs font-bold text-amber-700 mt-1">提示：${m.hint || ''} ｜ 正確答案：${m.ans}</div></div><button class="btn-defeat px-4 py-1.5 rounded-xl bg-emerald-500 text-white text-xs font-bold btn-candy">✅ 我學會了 (+1⭐)</button>`;
+          card.querySelector('.btn-defeat').addEventListener('click', () => {
+            state.mistakes.splice(idx, 1);
+            state.points += 1;
+            saveState();
+            playTone('correct');
+            showToast('打敗一隻錯題小怪獸！+1 ⭐', '⚔️');
+            checkAutoComplete('review');
+            renderStage();
+          });
+          box.appendChild(card);
+        });
+      }
+    }
+  }
+
+  function handleMCQ(isCorrect, btnEl, fbEl, progKey, idx, stageName, qText, ansText, hintText) {
+    const wrongArr = getUnitWrong(currentUnit)[stageName];
+    const wrongKey = `${progKey}_${idx}`;
+    const alreadyDone = getUnitProg(currentUnit)[progKey].includes(idx);
+    const everWrong = wrongArr.includes(wrongKey);
+    fbEl.classList.remove('hidden');
+
+    if (isCorrect) {
+      playTone('correct'); updateCombo(true);
+      btnEl.classList.add('bg-emerald-100', 'border-emerald-400', 'text-emerald-700');
+      if (!alreadyDone && !everWrong) {
+        state.points += 1; saveState();
+        fbEl.textContent = '🎉 答對了！+1 ⭐';
+        fbEl.className = 'fb text-xs font-bold mt-2 text-emerald-600';
+      } else if (everWrong) {
+        fbEl.textContent = '✅ 答對了！（此題曾答錯，不加積點喔）';
+        fbEl.className = 'fb text-xs font-bold mt-2 text-amber-600';
+      } else {
+        fbEl.textContent = '✅ 答對了！';
+        fbEl.className = 'fb text-xs font-bold mt-2 text-emerald-600';
+      }
+      recordProgress(progKey, idx);
+    } else {
+      playTone('wrong'); updateCombo(false);
+      btnEl.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-600');
+      if (!wrongArr.includes(wrongKey)) wrongArr.push(wrongKey);
+      if (!state.mistakes.some(m => m.q === qText)) {
+        state.mistakes.push({ q: qText, ans: ansText, hint: hintText });
+      }
+      saveState();
+      fbEl.textContent = `再試一次喔！提示：${hintText}`;
+      fbEl.className = 'fb text-xs font-bold mt-2 text-rose-500';
+    }
+  }
+
+  function launchConfetti() {
+    const colors = ['#38bdf8', '#818cf8', '#34d399', '#fbbf24', '#fb7185'];
+    for (let i = 0; i < 24; i++) {
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.style.left = `${Math.random() * 100}vw`;
+      el.style.backgroundColor = colors[i % colors.length];
+      el.style.animationDuration = `${1.4 + Math.random() * 1.4}s`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2900);
+    }
+  }
+
+  // ==================== TEXTBOOK LIBRARY (IndexedDB) ====================
+  const LIB_DB_NAME = 'grade6_textbook_library_db';
+  const LIB_STORE_NAME = 'files';
+  let activeFolderName = null;
+  let activeBlobUrls = [];
+
+  function openLibDb() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(LIB_DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(LIB_STORE_NAME)) {
+          db.createObjectStore(LIB_STORE_NAME, { keyPath: 'id' });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function saveLibFile(record) {
+    const db = await openLibDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(LIB_STORE_NAME, 'readwrite');
+      tx.objectStore(LIB_STORE_NAME).put(record);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  async function getAllLibFiles() {
+    const db = await openLibDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(LIB_STORE_NAME, 'readonly');
+      const req = tx.objectStore(LIB_STORE_NAME).getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function deleteLibFile(id) {
+    const db = await openLibDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(LIB_STORE_NAME, 'readwrite');
+      tx.objectStore(LIB_STORE_NAME).delete(id);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  function detectFolderName(fileName) {
+    // 優先智慧辨識 HWG9（六年級）與 HWG7 課本／習作的單元名稱，自動合併到同一單元資料夾
+    const match = fileName.match(/HWG(\d+)/i);
+    if (match) {
+      const book = `HWG${match[1]}`;
+      if (/Starter/i.test(fileName)) return `${book} Starter 暖身單元`;
+      if (/_U1_/i.test(fileName)) return `${book} Unit 1`;
+      if (/_U2_/i.test(fileName)) return `${book} Unit 2`;
+      if (/_R1_/i.test(fileName)) return `${book} Review 1 (R1)`;
+      if (/_U3_/i.test(fileName)) return `${book} Unit 3`;
+      if (/_U4_/i.test(fileName)) return `${book} Unit 4`;
+      if (/_R2_/i.test(fileName)) return `${book} Review 2 (R2)`;
+      if (/Culture/i.test(fileName)) return `${book} Culture & Reading`;
+      if (/附錄/.test(fileName)) return `${book} 附錄`;
+      if (/\(全\)/.test(fileName)) return `${book} 全冊（課本與習作）`;
+      return `${book} 其他教材`;
+    }
+    let base = fileName.replace(/\.[^/.]+$/, '');
+    base = base.replace(/[_-]+/g, ' ');
+    base = base.replace(/\b(chapter|ch|track|part|vol|book|cd)\s*\d+\b/gi, '');
+    base = base.replace(/^\d+\s*/, '');
+    base = base.replace(/\s+/g, ' ').trim();
+    return base || '未分類課本';
+  }
+
+  function revokeActiveBlobUrls() {
+    activeBlobUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} });
+    activeBlobUrls = [];
+  }
+
+  function renderWordbook() {
+    const listEl = document.getElementById('wordbook-list');
+    const countEl = document.getElementById('wordbook-count');
+    if (!listEl || !countEl) return;
+    countEl.textContent = `${state.wordbook.length} 個單字`;
+    if (state.wordbook.length === 0) {
+      listEl.innerHTML = `<div class="sm:col-span-2 text-center py-4 text-xs font-bold text-indigo-400">目前單字書還是空的！等您匯入小六課本後，這裡就會顯示收藏的單字喔～</div>`;
+      return;
+    }
+    listEl.innerHTML = '';
+    state.wordbook.forEach((v, idx) => {
+      const card = document.createElement('div');
+      card.className = 'p-3 rounded-xl bg-white border border-indigo-100 flex items-center justify-between gap-2 shadow-sm';
+      card.innerHTML = `
+        <div>
+          <div class="font-cute font-bold text-base text-indigo-800">${v.en}</div>
+          <div class="text-xs font-bold text-sky-600">${v.zh}</div>
+        </div>
+        <div class="flex items-center gap-1">
+          <button class="wb-say px-2 py-1 rounded-lg bg-sky-50 text-sky-600 text-[11px] font-bold border border-sky-100">🔊</button>
+          <button class="wb-del px-2 py-1 rounded-lg bg-gray-50 text-gray-400 hover:text-rose-500 text-[11px] font-bold">🗑️</button>
+        </div>`;
+      card.querySelector('.wb-say').addEventListener('click', () => speak(v.en));
+      card.querySelector('.wb-del').addEventListener('click', () => {
+        state.wordbook.splice(idx, 1);
+        saveState();
+        renderWordbook();
+      });
+      listEl.appendChild(card);
+    });
+  }
+
+  async function renderLibrary() {
+    const grid = document.getElementById('library-folders');
+    if (!grid) return;
+    grid.innerHTML = '';
+    renderWordbook();
+
+    let files = [];
+    try { files = await getAllLibFiles(); } catch (e) {}
+    const groups = {};
+    files.forEach(f => {
+      if (!groups[f.folder]) groups[f.folder] = [];
+      groups[f.folder].push(f);
+    });
+
+    const folderNames = Object.keys(groups).sort((a, b) => a.localeCompare(b));
+    if (folderNames.length === 0) {
+      grid.innerHTML = `<div class="sm:col-span-2 lg:col-span-3 text-center py-6 rounded-2xl bg-white/80 border-2 border-dashed border-sky-200 text-xs sm:text-sm font-bold text-sky-600">尚未匯入課本檔案，點選上方「選擇 PDF 或音檔」即可自動建立資料夾！</div>`;
+      return;
+    }
+
+    folderNames.forEach(folderName => {
+      const list = groups[folderName];
+      const pdfCount = list.filter(f => f.kind === 'pdf').length;
+      const audioCount = list.filter(f => f.kind === 'audio').length;
+      const done = state.libraryRewarded && state.libraryRewarded[folderName];
+
+      const card = document.createElement('button');
+      card.className = 'text-left p-4 rounded-2xl bg-gradient-to-br from-sky-50 to-indigo-50 border-2 border-indigo-200 hover:border-sky-400 btn-candy flex flex-col justify-between gap-2';
+      card.innerHTML = `
+        <div class="flex items-start justify-between gap-2 w-full">
+          <span class="text-3xl">📁</span>
+          <span class="text-[11px] font-black px-2 py-0.5 rounded-full ${done ? 'bg-emerald-100 text-emerald-700' : 'bg-white text-indigo-600'}">${done ? '✅ 已讀完' : '點擊開啟'}</span>
+        </div>
+        <div class="w-full">
+          <div class="font-black text-indigo-900 text-sm sm:text-base truncate">${folderName}</div>
+          <div class="text-xs text-gray-500 font-bold mt-1">📄 ${pdfCount} 個 PDF・🎧 ${audioCount} 個音檔</div>
+        </div>`;
+      card.addEventListener('click', () => {
+        playTone('click');
+        openFolderViewer(folderName, list);
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  function openFolderViewer(folderName, files) {
+    activeFolderName = folderName;
+    revokeActiveBlobUrls();
+    const viewer = document.getElementById('library-viewer');
+    viewer.classList.remove('hidden');
+    document.getElementById('viewer-folder-title').textContent = `📁 ${folderName}`;
+
+    const doneBtn = document.getElementById('btn-viewer-done');
+    const alreadyDone = state.libraryRewarded && state.libraryRewarded[folderName];
+    doneBtn.textContent = alreadyDone ? '✅ 已獲得積點' : '✅ 讀完積點 (+2⭐)';
+    doneBtn.disabled = !!alreadyDone;
+    doneBtn.className = `px-3.5 py-1.5 rounded-full font-bold text-xs btn-candy ${alreadyDone ? 'bg-gray-100 text-gray-400' : 'bg-emerald-100 text-emerald-700'}`;
+
+    const audioList = document.getElementById('viewer-audio-list');
+    const pdfList = document.getElementById('viewer-pdf-list');
+    audioList.innerHTML = '';
+    pdfList.innerHTML = '';
+
+    const audios = files.filter(f => f.kind === 'audio').sort((a, b) => a.name.localeCompare(b.name));
+    const pdfs = files.filter(f => f.kind === 'pdf').sort((a, b) => a.name.localeCompare(b.name));
+
+    if (audios.length > 0) {
+      audios.forEach(f => {
+        const url = URL.createObjectURL(f.blob);
+        activeBlobUrls.push(url);
+        const row = document.createElement('div');
+        row.className = 'p-3 rounded-2xl bg-cyan-50/70 border border-cyan-100 space-y-2';
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-xs sm:text-sm text-cyan-800 truncate">🎧 ${f.name}</span>
+            <button class="btn-del-lib text-xs text-rose-400 hover:text-rose-600 px-1.5">🗑️</button>
+          </div>
+          <audio controls class="w-full h-9" src="${url}"></audio>`;
+        row.querySelector('.btn-del-lib').addEventListener('click', async () => {
+          await deleteLibFile(f.id);
+          showToast(`已刪除「${f.name}」`, '🗑️');
+          renderLibrary();
+        });
+        audioList.appendChild(row);
+      });
+    }
+
+    if (pdfs.length > 0) {
+      pdfs.forEach(f => {
+        const url = URL.createObjectURL(f.blob);
+        activeBlobUrls.push(url);
+        const row = document.createElement('div');
+        row.className = 'p-3 rounded-2xl bg-sky-50/60 border border-sky-100 space-y-2';
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-xs sm:text-sm text-sky-900 truncate">📄 ${f.name}</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="${url}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white text-sky-600 text-[11px] font-bold border border-sky-200">新視窗開啟</a>
+              <button class="btn-del-lib text-xs text-rose-400 hover:text-rose-600 px-1.5">🗑️</button>
+            </div>
+          </div>
+          <iframe src="${url}" class="w-full h-[460px] rounded-xl border border-sky-200 bg-white"></iframe>`;
+        row.querySelector('.btn-del-lib').addEventListener('click', async () => {
+          await deleteLibFile(f.id);
+          showToast(`已刪除「${f.name}」`, '🗑️');
+          renderLibrary();
+        });
+        pdfList.appendChild(row);
+      });
+    }
+  }
+
+  // ==================== WIRE EVENTS ====================
+  // Battle Mini-Game (花費 5 ⭐ 兌換遊玩，四選一)
+  const BATTLE_COST = 5;
+  const ENEMIES = ['👹', '👻', '🐉', '🦖', '🧛', '🤖'];
+  let bPlayerHp = 3, bEnemyHp = 5, bCurrentWord = null;
+
+  function getAllVocabPool() {
+    const pool = [];
+    Object.values(UNITS).forEach(u => {
+      (u.vocab || []).forEach(v => pool.push(v));
+    });
+    return pool;
+  }
+
+  function updateBattleHpUI() {
+    document.getElementById('battle-player-hp').textContent = '❤️'.repeat(Math.max(0, bPlayerHp)) + '🖤'.repeat(Math.max(0, 3 - bPlayerHp));
+    document.getElementById('battle-enemy-hp').textContent = '❤️'.repeat(Math.max(0, bEnemyHp)) + '🖤'.repeat(Math.max(0, 5 - bEnemyHp));
+  }
+
+  function nextBattleQuestion() {
+    const pool = getAllVocabPool();
+    bCurrentWord = pool[Math.floor(Math.random() * pool.length)];
+    const others = pool.filter(x => x.en !== bCurrentWord.en && x.zh !== bCurrentWord.zh).sort(() => 0.5 - Math.random()).slice(0, 3);
+    const opts = [bCurrentWord.zh, ...others.map(o => o.zh)].sort(() => 0.5 - Math.random());
+
+    document.getElementById('battle-word-en').textContent = bCurrentWord.en;
+    const optsEl = document.getElementById('battle-options');
+    const fb = document.getElementById('battle-feedback');
+    optsEl.innerHTML = '';
+    fb.classList.add('hidden');
+
+    opts.forEach(o => {
+      const btn = document.createElement('button');
+      btn.className = 'px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-200 text-sm font-bold text-indigo-900 btn-candy';
+      btn.textContent = o;
+      btn.addEventListener('click', () => {
+        if (bPlayerHp <= 0 || bEnemyHp <= 0) return;
+        fb.classList.remove('hidden');
+        if (o === bCurrentWord.zh) {
+          bEnemyHp--;
+          playTone('correct');
+          fb.textContent = '💥 答對了！成功攻擊小怪獸！';
+          fb.className = 'text-sm font-black pt-1 text-emerald-600';
+        } else {
+          bPlayerHp--;
+          playTone('wrong');
+          fb.textContent = `💔 答錯了！正確答案是「${bCurrentWord.zh}」，小怪獸反擊了！`;
+          fb.className = 'text-sm font-black pt-1 text-rose-500';
+        }
+        updateBattleHpUI();
+        if (bEnemyHp <= 0) {
+          setTimeout(() => endBattle(true), 600);
+        } else if (bPlayerHp <= 0) {
+          setTimeout(() => endBattle(false), 600);
+        } else {
+          setTimeout(nextBattleQuestion, 850);
+        }
+      });
+      optsEl.appendChild(btn);
+    });
+  }
+
+  function endBattle(win) {
+    document.getElementById('battle-arena').classList.add('hidden');
+    document.getElementById('battle-result').classList.remove('hidden');
+    if (win) {
+      state.points += 2;
+      saveState();
+      launchConfetti();
+      document.getElementById('battle-result-icon').textContent = '🏆';
+      document.getElementById('battle-result-title').textContent = '恭喜勝利！打敗小怪獸了！';
+      document.getElementById('battle-result-desc').textContent = '獲得勝利獎勵 +2 ⭐ 積點！';
+    } else {
+      document.getElementById('battle-result-icon').textContent = '💪';
+      document.getElementById('battle-result-title').textContent = '差一點就贏了！';
+      document.getElementById('battle-result-desc').textContent = '多去單字區練習，再來挑戰小怪獸吧！';
+    }
+  }
+
+  function startBattle() {
+    if (state.points < BATTLE_COST) {
+      playTone('wrong');
+      return showToast(`積點不足！需要 ${BATTLE_COST} ⭐ 才能兌換對戰喔`, '⚠️');
+    }
+    state.points -= BATTLE_COST;
+    saveState();
+    bPlayerHp = 3;
+    bEnemyHp = 5;
+    document.getElementById('battle-player-icon').textContent = state.avatar || '🚀';
+    document.getElementById('battle-enemy-icon').textContent = ENEMIES[Math.floor(Math.random() * ENEMIES.length)];
+    document.getElementById('battle-lobby').classList.add('hidden');
+    document.getElementById('battle-result').classList.add('hidden');
+    document.getElementById('battle-arena').classList.remove('hidden');
+    updateBattleHpUI();
+    playTone('click');
+    showToast(`已兌換入場！消耗 ${BATTLE_COST} ⭐`, '⚔️');
+    nextBattleQuestion();
+  }
+
+  document.getElementById('btn-start-battle').addEventListener('click', startBattle);
+  document.getElementById('btn-battle-again').addEventListener('click', startBattle);
+  document.getElementById('btn-battle-back').addEventListener('click', () => {
+    document.getElementById('battle-result').classList.add('hidden');
+    document.getElementById('battle-arena').classList.add('hidden');
+    document.getElementById('battle-lobby').classList.remove('hidden');
+  });
+  document.getElementById('btn-battle-speak').addEventListener('click', () => {
+    if (bCurrentWord) speak(bCurrentWord.en);
+  });
+
+  document.querySelectorAll('.nav-btn, .nav-m-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  document.querySelectorAll('.stage-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      playTone('click');
+      currentStage = btn.dataset.stage;
+      updateUnitUI();
+      renderStage();
+      // 點完關卡按鈕後，自動平滑捲動至操作區（避開上方固定 Header）
+      const contentEl = document.getElementById('stage-content');
+      if (contentEl) {
+        const y = contentEl.getBoundingClientRect().top + window.scrollY - 105;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    });
+  });
+
+  document.getElementById('btn-speed').addEventListener('click', () => {
+    slowSpeech = !slowSpeech;
+    document.getElementById('speed-label').textContent = slowSpeech ? '慢速' : '正常';
+    showToast(slowSpeech ? '已切換為慢速朗讀 🐢' : '已切換為正常速度 🐰', '🔊');
+  });
+
+  document.getElementById('btn-open-avatar').addEventListener('click', () => {
+    const wrap = document.getElementById('avatar-options');
+    wrap.innerHTML = '';
+    AVATARS.forEach(a => {
+      const b = document.createElement('button');
+      b.className = 'text-3xl p-2 rounded-2xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-200 btn-candy';
+      b.textContent = a;
+      b.addEventListener('click', () => { state.avatar = a; saveState(); document.getElementById('avatar-modal').classList.add('hidden'); });
+      wrap.appendChild(b);
+    });
+    document.getElementById('avatar-modal').classList.remove('hidden');
+  });
+  document.getElementById('btn-close-avatar').addEventListener('click', () => document.getElementById('avatar-modal').classList.add('hidden'));
+
+  document.getElementById('btn-open-install').addEventListener('click', () => document.getElementById('install-modal').classList.remove('hidden'));
+  document.getElementById('btn-close-install').addEventListener('click', () => document.getElementById('install-modal').classList.add('hidden'));
+
+  const emailModal = document.getElementById('email-modal');
+  const emailInput = document.getElementById('email-bind-input');
+  const nameInput = document.getElementById('student-name-input');
+  const emailStatus = document.getElementById('email-current-status');
+  const unbindBtn = document.getElementById('btn-unbind-email');
+
+  document.getElementById('btn-open-email').addEventListener('click', () => {
+    emailInput.value = boundEmail || '';
+    nameInput.value = studentName || state.studentName || '';
+    if (boundEmail) {
+      emailStatus.textContent = `✅ 目前已登入：${studentName ? studentName + '（' + boundEmail + '）' : boundEmail}`;
+      emailStatus.classList.remove('hidden');
+      unbindBtn.classList.remove('hidden');
+    } else {
+      emailStatus.classList.add('hidden');
+      unbindBtn.classList.add('hidden');
+    }
+    emailModal.classList.remove('hidden');
+  });
+  document.getElementById('btn-cancel-email').addEventListener('click', () => emailModal.classList.add('hidden'));
+  document.getElementById('btn-unbind-email').addEventListener('click', () => {
+    localStorage.removeItem(EMAIL_STORAGE_KEY);
+    localStorage.removeItem(NAME_STORAGE_KEY);
+    boundEmail = '';
+    studentName = '';
+    emailModal.classList.add('hidden');
+    updateHeader();
+    showToast('已登出帳號（本機紀錄仍保留）', '📧');
+  });
+  document.getElementById('btn-confirm-email').addEventListener('click', async () => {
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim().toLowerCase();
+    if (!name) {
+      playTone('wrong');
+      return showToast('請輸入學生姓名喔！', '⚠️');
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      playTone('wrong');
+      return showToast('請輸入正確的 Email 格式喔！', '⚠️');
+    }
+    const targetKey = `${STORAGE_KEY}__${email}`;
+    const hasExisting = !!localStorage.getItem(targetKey);
+    localStorage.setItem(EMAIL_STORAGE_KEY, email);
+    localStorage.setItem(NAME_STORAGE_KEY, name);
+    boundEmail = email;
+    studentName = name;
+    const cloudData = await loadFromCloud(email);
+    if (cloudData && cloudData.state) {
+      state = { ...createDefaultState(), ...cloudData.state, studentName: name };
+      saveState();
+      showToast(`歡迎回來，${name}！已從雲端同步進度`, '☁️');
+    } else if (hasExisting) {
+      state = loadState(targetKey);
+      state.studentName = name;
+      saveState();
+      showToast(`歡迎回來，${name}！已載入專屬紀錄`, '🎉');
+    } else {
+      state.studentName = name;
+      saveState();
+      showToast(`綁定成功！已將進度保存至 ${name}（${email}）`, '✅');
+    }
+    playTone('correct');
+    emailModal.classList.add('hidden');
+    updateHeader();
+    renderUnitTabs();
+    updateUnitUI();
+    renderStage();
+    renderWordbook();
+  });
+
+  // Library events
+  document.getElementById('btn-toggle-wordbook').addEventListener('click', () => {
+    document.getElementById('wordbook-list').classList.toggle('hidden');
+  });
+  document.getElementById('btn-toggle-import').addEventListener('click', () => {
+    document.getElementById('import-panel').classList.toggle('hidden');
+  });
+  document.getElementById('btn-cancel-import').addEventListener('click', () => {
+    document.getElementById('import-panel').classList.add('hidden');
+  });
+  document.getElementById('library-file-input').addEventListener('change', e => {
+    const files = Array.from(e.target.files || []);
+    const txt = document.getElementById('import-preview-text');
+    if (files.length === 0) {
+      txt.textContent = '尚未選擇檔案（支援 PDF、MP3、M4A、WAV）';
+      return;
+    }
+    const folders = [...new Set(files.map(f => detectFolderName(f.name)))];
+    txt.textContent = `已選 ${files.length} 個檔案 → 預計建立資料夾：${folders.join('、')}`;
+  });
+  document.getElementById('btn-confirm-import').addEventListener('click', async () => {
+    const input = document.getElementById('library-file-input');
+    const override = document.getElementById('library-folder-override').value.trim();
+    const files = Array.from(input.files || []);
+    if (files.length === 0) {
+      playTone('wrong');
+      return showToast('請先選擇要匯入的 PDF 或音檔喔！', '⚠️');
+    }
+    let added = 0;
+    for (const f of files) {
+      const isPdf = f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf');
+      const isAudio = f.type.startsWith('audio/') || /\.(mp3|m4a|wav|ogg|aac)$/i.test(f.name);
+      if (!isPdf && !isAudio) continue;
+      const folder = override || detectFolderName(f.name);
+      await saveLibFile({
+        id: 'lib_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        name: f.name,
+        folder,
+        kind: isPdf ? 'pdf' : 'audio',
+        mime: f.type || (isPdf ? 'application/pdf' : 'audio/mpeg'),
+        blob: f,
+        createdAt: Date.now()
+      });
+      added++;
+    }
+    input.value = '';
+    document.getElementById('library-folder-override').value = '';
+    document.getElementById('import-preview-text').textContent = '尚未選擇檔案（支援 PDF、MP3、M4A、WAV）';
+    playTone('correct');
+    showToast(`成功匯入 ${added} 個課本檔案！`, '📚');
+    renderLibrary();
+  });
+  document.getElementById('btn-close-viewer').addEventListener('click', () => {
+    activeFolderName = null;
+    revokeActiveBlobUrls();
+    document.getElementById('library-viewer').classList.add('hidden');
+    renderLibrary();
+  });
+  document.getElementById('btn-viewer-done').addEventListener('click', () => {
+    if (!activeFolderName) return;
+    if (!state.libraryRewarded) state.libraryRewarded = {};
+    if (state.libraryRewarded[activeFolderName]) return;
+    state.libraryRewarded[activeFolderName] = true;
+    state.points += 2;
+    saveState();
+    playTone('correct');
+    showToast(`讀完「${activeFolderName}」獲得 +2 ⭐ 積點！`, '🎉');
+    renderLibrary();
+  });
+
+  // Record & Backup
+  function getRecordText() {
+    const w = document.getElementById('parent-week').value;
+    const v = document.getElementById('score-vocab').value || '未填';
+    const g = document.getElementById('score-grammar').value || '未填';
+    const r = document.getElementById('score-reading').value || '未填';
+    const l = document.getElementById('score-listening').value || '未填';
+    const issues = [...document.querySelectorAll('.issue-cb:checked')].map(c => c.value).join('、') || '無';
+    return `【小六英文學習紀錄 - ${w}】\n累積積點：${state.points} ⭐\n單字：${v}%｜句型：${g}%｜閱讀：${r}%｜聽力：${l}%\n需加強項目：${issues}`;
+  }
+
+  document.getElementById('btn-save-record').addEventListener('click', () => {
+    const w = document.getElementById('parent-week').value;
+    state.parentRecords[w] = getRecordText();
+    saveState();
+    showToast(`已儲存 ${w} 的學習紀錄！`, '💾');
+  });
+
+  document.getElementById('btn-copy-record').addEventListener('click', () => {
+    const ta = document.createElement('textarea');
+    ta.value = getRecordText();
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    showToast('已複製學習紀錄！', '📋');
+  });
+
+  document.getElementById('btn-export-json').addEventListener('click', () => {
+    try {
+      const payload = { app: '小六英文學習樂園', exportedAt: new Date().toISOString(), boundEmail: boundEmail || '', state };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `grade6_english_backup.json`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      playTone('correct');
+      showToast('已匯出學習紀錄備份檔！', '📤');
+    } catch (e) {
+      playTone('wrong');
+      showToast('匯出失敗，請稍後再試', '⚠️');
+    }
+  });
+
+  document.getElementById('input-import-json').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || '{}'));
+        const importedState = parsed.state || parsed;
+        if (!importedState || typeof importedState !== 'object') throw new Error('Invalid format');
+        state = {
+          ...createDefaultState(),
+          ...importedState,
+          points: typeof importedState.points === 'number' ? importedState.points : (importedState.coins || 0)
+        };
+        if (parsed.boundEmail) {
+          boundEmail = String(parsed.boundEmail).trim().toLowerCase();
+          localStorage.setItem(EMAIL_STORAGE_KEY, boundEmail);
+        }
+        saveState();
+        updateHeader();
+        renderUnitTabs();
+        updateUnitUI();
+        renderStage();
+        renderWordbook();
+        playTone('correct');
+        showToast('🎉 已成功還原學習紀錄備份！', '📥');
+      } catch (err) {
+        playTone('wrong');
+        showToast('備份檔格式不正確，請確認選擇的是 .json 檔', '⚠️');
+      } finally {
+        e.target.value = '';
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  // ==================== INITIAL RENDER ====================
+  updateHeader();
+  renderUnitTabs();
+  updateUnitUI();
+  renderStage();
+});
+</script>
+</body>
+</html>
