@@ -359,13 +359,13 @@
               <label class="block text-sm font-bold text-indigo-700 mb-1">選擇單元</label>
               <select id="parent-week" class="w-full p-2.5 rounded-2xl border-2 border-indigo-200 bg-white font-bold text-gray-700 outline-none focus:border-sky-400">
                 <option value="Starter">Starter 暖身單元</option>
-                <option value="Unit 1">Unit 1 Where Are You From?</option>
-                <option value="Unit 2">Unit 2 How Do You Go to School?</option>
+                <option value="Unit 1">Unit 1 Where Did You Go Last Weekend?</option>
+                <option value="Unit 2">Unit 2 What Did He Do Yesterday?</option>
                 <option value="Review 1">Review 1 (R1)</option>
-                <option value="Unit 3">Unit 3 What Do You Do in Your Free Time?</option>
-                <option value="Unit 4">Unit 4 What Time Do You Get Up?</option>
+                <option value="Unit 3">Unit 3 What Would You Like to Eat?</option>
+                <option value="Unit 4">Unit 4 When Is Your Birthday?</option>
                 <option value="Review 2">Review 2 (R2)</option>
-                <option value="Culture">Culture: New Years Around the World</option>
+                <option value="Plus">附錄 (Word / Grammar / Phonics Plus)</option>
               </select>
             </div>
             <div class="grid grid-cols-2 gap-3">
@@ -419,194 +419,195 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  // ==================== 小六課本預設單元架構（已完整匯入 HWG7 習作真實內容） ====================
+  // ==================== 小六課本預設單元架構（Here We Go 7 完整真實內容） ====================
   const UNITS = {
     starter: {
       label: 'Starter',
       title: 'HWG7 Starter 暖身單元',
-      subtitle: '對應：習作 p.1–4（健康狀況、餐點與所有格複習）',
+      subtitle: '對應：課本 p.1–6 / 習作 p.1–4（野餐故事、-er/-or 發音、食物與所有格）',
       vocab: [
-        { en: 'headache', zh: '頭痛', ex: 'She has a headache.', icon: '🤕' },
-        { en: 'fever', zh: '發燒', ex: 'Do you have a fever? Yes, I do.', icon: '🤒' },
-        { en: 'sore throat', zh: '喉嚨痛', ex: 'Does your sister have a sore throat?', icon: '😷' },
-        { en: 'salad', zh: '沙拉', ex: "I'd like some salad for dinner.", icon: '🥗' },
-        { en: 'glasses', zh: '眼鏡', ex: "Whose glasses are these? They're Adam's.", icon: '👓' },
-        { en: 'nose', zh: '鼻子', ex: 'His nose hurts.', icon: '👃' },
         { en: 'picnic', zh: '野餐', ex: "It's sunny outside. Let's have a picnic.", icon: '🧺' },
-        { en: 'cheeseburger', zh: '起司漢堡', ex: "I'd like some cheeseburgers.", icon: '🍔' },
-        { en: 'soda', zh: '汽水', ex: "Whose soda is that on the chair? It's my soda.", icon: '🥤' },
-        { en: 'actor', zh: '演員 (-or)', ex: 'The actor is on stage.', icon: '🎭' },
+        { en: 'beef', zh: '牛肉', ex: 'Would you like some beef sandwiches?', icon: '🥩' },
+        { en: 'cheeseburger', zh: '起司漢堡 (-er)', ex: "I'd like some cheeseburgers.", icon: '🍔' },
+        { en: 'soda', zh: '汽水', ex: 'Whose soda is that on the chair?', icon: '🥤' },
+        { en: 'river', zh: '河流 (-er)', ex: 'The sailor likes to sail on the river.', icon: '🌊' },
+        { en: 'summer', zh: '夏天 (-er)', ex: "It's summer.", icon: '☀️' },
+        { en: 'teacher', zh: '老師 (-er)', ex: 'She is my English teacher.', icon: '👩‍🏫' },
+        { en: 'actor', zh: '演員 (-or)', ex: 'He is a famous actor.', icon: '🎭' },
         { en: 'doctor', zh: '醫生 (-or)', ex: 'The doctor likes to eat a cheeseburger.', icon: '👨‍⚕️' },
-        { en: 'sailor', zh: '水手 (-or)', ex: 'The sailor likes to sail on the river.', icon: '⛵' }
+        { en: 'sailor', zh: '水手 (-or)', ex: 'The sailor sails on the river.', icon: '⛵' },
+        { en: 'tailor', zh: '裁縫師 (-or)', ex: 'The tailor makes nice clothes.', icon: '🧵' }
       ],
-      grammarTitle: 'Starter 健康、餐點與所有格句型',
-      grammarTip: "What's wrong? / Do you have a fever? / What would you like for dinner? / Whose glasses are these?",
+      grammarTitle: 'Starter: Would you like...? / Whose ... is that?',
+      grammarTip: '詢問對方想吃什麼用 Would you like some...?；詢問物品是誰的用 Whose ... is that?',
       grammar: [
-        { q: "___ wrong? His nose hurts.", options: ["What's", 'Whose', 'Who'], ans: "What's", hint: '詢問「怎麼了？」用 What’s wrong?' },
-        { q: '___ you have a fever? Yes, I do.', options: ['Do', 'Does', 'Are'], ans: 'Do', hint: '主詞是 you，搭配 Do。' },
-        { q: "What ___ you like for dinner? I'd like some salad.", options: ['would', 'do', 'are'], ans: 'would', hint: "I'd like 對應問句 What would you like?" },
-        { q: "___ glasses are these? They're Adam's glasses.", options: ['Whose', 'What', 'Where'], ans: 'Whose', hint: '詢問「誰的」用 Whose。' },
-        { q: 'Does your sister have a sore throat? No, she doesn’t. She ___ a headache.', options: ['has', 'have', 'is'], ans: 'has', hint: '第三人稱單數 She 搭配 has。' }
+        { q: 'Would you like some beef sandwiches? ___, please.', options: ['Yes', 'No', 'It'], ans: 'Yes', hint: '搭配 please 通常表示肯定回答 Yes, please.' },
+        { q: '___ soda is that on the chair? It is my soda.', options: ['Whose', 'Who', 'Where'], ans: 'Whose', hint: '詢問「誰的」物品要用 Whose。' },
+        { q: "What would you like for dinner? I'd like some ___.", options: ['salad', 'fever', 'headache'], ans: 'salad', hint: '晚餐想吃的食物是 salad。' },
+        { q: '___ you have a fever? Yes, I do. I feel bad.', options: ['Do', 'Does', 'Are'], ans: 'Do', hint: '主詞是 you，助動詞用 Do。' }
       ],
-      readingTitle: 'Starter Reading & Numbers',
-      story: 'There are 365 days in a year. Today at school, the nurse checks the students. One boy says his nose hurts, and another girl has a fever of 38.5°C. At dinner time, everyone talks about what they would like to eat—some want noodles, some want soup, and some want fresh salad!',
+      readingTitle: 'Starter Story: Let’s Have a Picnic!',
+      story: "It's sunny outside. Let's have a picnic! Good idea! Would you like some beef sandwiches? Yes, please. I'd like some cheeseburgers. Whose soda is that on the chair? It's my soda. Watch out!",
       questions: [
-        { q: 'How many days are there in a year?', options: ['356', '365', '360'], ans: '365' },
-        { q: 'What is the girl’s temperature (體溫)?', options: ['36.5°C', '37.5°C', '38.5°C'], ans: '38.5°C' }
+        { q: 'How is the weather outside?', options: ['Rainy', 'Sunny', 'Cloudy'], ans: 'Sunny' },
+        { q: 'What food does the girl ask about?', options: ['Beef sandwiches', 'Pizza', 'Noodles'], ans: 'Beef sandwiches' },
+        { q: 'Where is the soda?', options: ['On the table', 'On the chair', 'In the bag'], ans: 'On the chair' }
       ],
       listening: [
-        { say: 'There are 365 days in a year.', q: '一年有幾天？', options: ['350天', '365天', '360天'], ans: '365天' },
-        { say: 'What would you like for dinner? I would like some salad.', q: '他晚餐想吃什麼？', options: ['沙拉', '湯', '麵'], ans: '沙拉' }
+        { say: 'Would you like some beef sandwiches?', q: '對方想問你是否要吃什麼？', options: ['牛肉三明治', '起司漢堡', '汽水'], ans: '牛肉三明治' },
+        { say: 'Whose soda is that on the chair?', q: '椅子上的是什麼？', options: ['果汁', '汽水', '湯'], ans: '汽水' }
       ]
     },
     u1: {
       label: 'U1',
       title: 'HWG7 Unit 1: Where Are You From?',
-      subtitle: '對應：課本 p.7–20 / 習作 p.5–10（國家、ir/ur 發音與印度之旅）',
+      subtitle: '對應：課本 p.7–20 / 習作 p.5–10（國家、ir/ur 發音與泰姬瑪哈陵）',
       vocab: [
-        { en: 'Taiwan', zh: '台灣', ex: "I'm from Taiwan.", icon: '🇹🇼' },
+        { en: 'Australia', zh: '澳大利亞', ex: 'Ella is from Australia.', icon: '🇦🇺' },
+        { en: 'India', zh: '印度', ex: 'We are in India.', icon: '🇮🇳' },
         { en: 'Japan', zh: '日本', ex: 'Tracy is from Japan.', icon: '🇯🇵' },
-        { en: 'the USA', zh: '美國', ex: 'Andy and Ben are from the USA.', icon: '🇺🇸' },
+        { en: 'Singapore', zh: '新加坡', ex: 'Fred is from Singapore.', icon: '🇸🇬' },
+        { en: 'Spain', zh: '西班牙', ex: 'Diego is from Spain.', icon: '🇪🇸' },
+        { en: 'Taiwan', zh: '臺灣', ex: "I'm from Taiwan.", icon: '🇹🇼' },
         { en: 'the UK', zh: '英國', ex: "He's from the UK.", icon: '🇬🇧' },
-        { en: 'Australia', zh: '澳洲', ex: 'Ella is from Australia. She likes koalas.', icon: '🇦🇺' },
-        { en: 'India', zh: '印度', ex: "She's from India.", icon: '🇮🇳' },
-        { en: 'Singapore', zh: '新加坡', ex: 'Is he from Singapore?', icon: '🇸🇬' },
-        { en: 'Spain', zh: '西班牙', ex: 'Lucia is from Spain.', icon: '🇪🇸' },
-        { en: 'bird', zh: '鳥 (ir)', ex: 'Birds are chirping on Thursday.', icon: '🐦' },
-        { en: 'nurse', zh: '護理師 (ur)', ex: 'A nurse and three girls have curry and rice.', icon: '👩‍⚕️' },
-        { en: 'purple', zh: '紫色 (ur)', ex: 'Her shirt is purple.', icon: '🟣' },
-        { en: 'curry', zh: '咖哩 (ur)', ex: 'That looks good. Is it curry?', icon: '🍛' }
+        { en: 'the USA', zh: '美國', ex: "She's from the USA.", icon: '🇺🇸' },
+        { en: 'bird', zh: '鳥 (ir)', ex: 'The birds are chirping.', icon: '🐦' },
+        { en: 'circle', zh: '圓形 (ir)', ex: 'Draw a circle on the paper.', icon: '⭕' },
+        { en: 'shirt', zh: '襯衫 (ir)', ex: 'His shirt is blue.', icon: '👕' },
+        { en: 'curry', zh: '咖哩 (ur)', ex: 'They are having some curry and rice.', icon: '🍛' },
+        { en: 'nurse', zh: '護理師 (ur)', ex: 'The nurse is very kind.', icon: '👩‍⚕️' },
+        { en: 'purple', zh: '紫色 (ur)', ex: 'I like purple flowers.', icon: '🟣' },
+        { en: 'Thursday', zh: '星期四 (ur)', ex: "It's Thursday today.", icon: '📅' }
       ],
-      grammarTitle: 'Unit 1: Where are you from? / Is he from...?',
+      grammarTitle: 'Unit 1: Where are you from? / Is she from...?',
+      grammarTip: '詢問國籍用 Where + be動詞 + 主詞 + from?；國家字首大寫（the UK / the USA 要加 the）！',
+      grammar: [
+        { q: '___ are you from? I am from Taiwan.', options: ['Where', 'What', 'Who'], ans: 'Where', hint: '詢問「來自哪裡」要用 Where。' },
+        { q: 'Where ___ Jill and Lucy from?', options: ['are', 'is', 'am'], ans: 'are', hint: '兩個人是複數，be動詞用 are。' },
+        { q: 'Is she from India? Yes, ___.', options: ['she is', 'she isn’t', 'he is'], ans: 'she is', hint: '肯定簡答用 Yes, she is.' },
+        { q: '___ Mike from Singapore? No, he isn’t.', options: ['Is', 'Are', 'Does'], ans: 'Is', hint: 'Mike 是單數，搭配 Is。' },
+        { q: 'I ___ from India, and Danny ___ from Singapore.', options: ['am, is', 'am, are', 'are, is'], ans: 'am, is', hint: 'I 配 am，Danny 配 is。' }
+      ],
       readingTitle: 'Abu and Friends in India (課本 p.20)',
       story: 'Abu and his friends are in India. First, they go to the Taj Mahal. They meet a man from the UK and a woman from the USA. Next, they go to a market. Then, they try some nice curry and tea. Finally, they go to a shop and see many saris there. Abu looks beautiful in a sari. Everyone has a great time there.',
       questions: [
-        { q: 'Where do Abu and his friends go first?', options: ['A sari shop', 'The Taj Mahal', 'A market'], ans: 'The Taj Mahal' },
-        { q: 'Where is the woman they meet from?', options: ['The UK', 'The USA', 'India'], ans: 'The USA' },
+        { q: 'Where do Abu and his friends go first?', options: ['A market', 'The Taj Mahal', 'A sari shop'], ans: 'The Taj Mahal' },
+        { q: 'Where is the woman from?', options: ['The UK', 'The USA', 'India'], ans: 'The USA' },
         { q: 'What nice food and drink do they try at the market?', options: ['Curry and tea', 'Cake and ice cream', 'Salad and soup'], ans: 'Curry and tea' },
-        { q: 'Who looks beautiful in a sari?', options: ['Abu', 'Rocky', 'Teddy'], ans: 'Abu' }
-      ],
-      readingTitle: "Kelly's Classmates (習作 p.8)",
-      story: "Hi, my name is Kelly. I'm eleven years old. My classmates are from different countries. No one is from the same country as me. Andy, Ben, Jack, and Leo are from the USA. They play together all day. Ella is from Australia. She likes koalas, and I like koalas, too. Tracy is from Japan. We have art class together on Friday. We can both draw very well!",
-      questions: [
-        { q: 'Where are Andy, Ben, Jack, and Leo from?', options: ['The UK', 'The USA', 'Japan'], ans: 'The USA' },
-        { q: 'Where is Ella from?', options: ['Australia', 'Japan', 'Spain'], ans: 'Australia' },
-        { q: 'Who likes koalas?', options: ['Only Ella', 'Only Kelly', 'Both Ella and Kelly'], ans: 'Both Ella and Kelly' },
-        { q: 'Where is Tracy from?', options: ['Japan', 'Taiwan', 'India'], ans: 'Japan' },
-        { q: 'When do Kelly and Tracy have art class together?', options: ['Monday', 'Wednesday', 'Friday'], ans: 'Friday' }
+        { q: 'Who looks beautiful in a sari?', options: ['Abu', 'Rocky', 'Mia'], ans: 'Abu' }
       ],
       listening: [
-        { say: 'Fred is from Singapore.', q: 'Fred 來自哪裡？', options: ['新加坡', '印度', '西班牙'], ans: '新加坡' },
-        { say: 'She is from Spain.', q: '她來自哪裡？', options: ['英國', '西班牙', '美國'], ans: '西班牙' }
+        { say: 'She is from the UK.', q: '她來自哪個國家？', options: ['英國', '美國', '澳洲'], ans: '英國' },
+        { say: 'They are having some curry and rice.', q: '他們正在吃什麼？', options: ['咖哩飯', '三明治', '麵條'], ans: '咖哩飯' }
       ]
     },
     u2: {
       label: 'U2',
       title: 'HWG7 Unit 2: How Do You Go to School?',
-      subtitle: '對應：課本 p.21–34 / 習作 p.11–16（交通工具、ar/or 發音與埃及博物館）',
+      subtitle: '對應：課本 p.21–34 / 習作 p.11–16（交通方式、ar/or 發音與埃及之旅）',
       vocab: [
-        { en: 'by car', zh: '搭汽車', ex: 'We go to the zoo by car.', icon: '🚗' },
-        { en: 'by bike', zh: '騎腳踏車', ex: 'I go to the library by bike.', icon: '🚲' },
+        { en: 'by bike', zh: '騎腳踏車', ex: 'I go to school by bike.', icon: '🚲' },
         { en: 'by bus', zh: '搭公車', ex: 'They go to school by bus.', icon: '🚌' },
-        { en: 'by train', zh: '搭火車', ex: 'We go to the museum by train.', icon: '🚆' },
-        { en: 'by metro', zh: '搭捷運', ex: 'She goes to school by metro.', icon: '🚇' },
+        { en: 'by car', zh: '搭汽車', ex: 'We go to the zoo by car.', icon: '🚗' },
+        { en: 'by metro', zh: '搭捷運 (MRT)', ex: 'She goes to school by metro.', icon: '🚇' },
         { en: 'by scooter', zh: '騎機車', ex: 'He goes home by scooter.', icon: '🛵' },
         { en: 'by taxi', zh: '搭計程車', ex: 'They go to the hospital by taxi.', icon: '🚕' },
-        { en: 'on foot', zh: '走路／步行', ex: 'Patrick goes to school on foot.', icon: '🚶' },
-        { en: 'park', zh: '公園 (ar)', ex: 'He rides his horse at the park.', icon: '🌳' },
+        { en: 'by train', zh: '搭火車', ex: 'We go to the museum by train.', icon: '🚆' },
+        { en: 'on foot', zh: '走路', ex: 'I go to school on foot.', icon: '🚶' },
+        { en: 'dark', zh: '暗的 (ar)', ex: 'Wow, it is dark!', icon: '🌑' },
         { en: 'farm', zh: '農場 (ar)', ex: 'A man has a farm and a horse.', icon: '🌾' },
-        { en: 'horse', zh: '馬 (or)', ex: 'He rides a horse in the evening.', icon: '🐴' },
-        { en: 'corn', zh: '玉米 (or)', ex: 'He picks corn at the farm.', icon: '🌽' }
+        { en: 'park', zh: '公園 (ar)', ex: 'He rides his horse at the park.', icon: '🌳' },
+        { en: 'shark', zh: '鯊魚 (ar)', ex: 'A shark swims in the sea.', icon: '🦈' },
+        { en: 'corn', zh: '玉米 (or)', ex: 'He picks corn at the farm.', icon: '🌽' },
+        { en: 'fork', zh: '叉子 (or)', ex: 'We eat with a fork.', icon: '🍴' },
+        { en: 'horse', zh: '馬 (or)', ex: 'He rides a horse.', icon: '🐴' }
       ],
-      grammarTitle: 'Unit 2: How do you go to school?',
-      grammarTip: '搭交通工具用 by + 交通工具（如 by bus, by bike），「走路」固定用 on foot！',
+      grammarTitle: 'Unit 2: How do you go to school? / Does he go...?',
+      grammarTip: '搭乘交通工具用 by + 工具（不加 a/the）；只有走路用 on foot！第三人稱單數動詞 go → goes。',
+      grammar: [
+        { q: '___ do you go to school? By bus.', options: ['How', 'What', 'Where'], ans: 'How', hint: '詢問交通方式用 How。' },
+        { q: 'Patrick goes to school ___ foot.', options: ['on', 'by', 'from'], ans: 'on', hint: '走路固定用 on foot！' },
+        { q: 'My brother ___ to school by train.', options: ['goes', 'go', 'going'], ans: 'goes', hint: 'My brother 是三單，go 要加 es。' },
+        { q: '___ Amy go to school on foot? No, she doesn’t.', options: ['Does', 'Do', 'Is'], ans: 'Does', hint: 'Amy 是單數第三人稱，助動詞用 Does。' },
+        { q: 'Mom and Dad ___ to the zoo by MRT.', options: ['go', 'goes', 'going'], ans: 'go', hint: 'Mom and Dad 是複數，用原形動詞 go。' }
+      ],
       readingTitle: 'Mia and Amber in Egypt (課本 p.34)',
       story: "Mia is in Egypt with Amber now. It's sunny today. They buy some souvenirs, and then they go to the museum. Mia and Amber go there by bus and meet a student. The ways they go to school are different. Mia rides a bike to school, but the boy rides a camel. That's so cool!",
       questions: [
-        { q: 'Where are Mia and Amber now?', options: ['India', 'Egypt', 'Japan'], ans: 'Egypt' },
+        { q: 'How is the weather in Egypt today?', options: ['Sunny', 'Rainy', 'Windy'], ans: 'Sunny' },
         { q: 'How do Mia and Amber go to the museum?', options: ['By bus', 'By train', 'On foot'], ans: 'By bus' },
-        { q: 'How does the Egyptian student go to school?', options: ['By bike', 'By camel', 'By metro'], ans: 'By camel' }
-      ],
-      readingTitle: 'The Way They Go to School (習作 p.14)',
-      story: "There are twenty-five students in Molly's class. They go to school in different ways depending on the weather. For example, it's sunny on Monday and Friday. Many students go to school on foot or by bike. It's windy and cloudy on Tuesday. Eight students go to school by bus and some go to school by metro. It's rainy on Wednesday. Many students go to school by car, and only one student goes to school on foot.",
-      questions: [
-        { q: "How many students are in Molly's class?", options: ['Twenty', 'Twenty-five', 'Thirty'], ans: 'Twenty-five' },
-        { q: 'How is the weather on Monday and Friday?', options: ['Rainy', 'Sunny', 'Cloudy'], ans: 'Sunny' },
-        { q: 'On rainy Wednesday, how do many students go to school?', options: ['By car', 'By bike', 'On foot'], ans: 'By car' }
+        { q: 'How does the boy in Egypt go to school?', options: ['He rides a bike', 'He rides a camel', 'He goes by car'], ans: 'He rides a camel' }
       ],
       listening: [
-        { say: 'I go to school by metro.', q: '他怎麼去上學？', options: ['搭捷運', '走路', '騎腳踏車'], ans: '搭捷運' },
-        { say: 'Does Ivy go to school by car? No, she goes by scooter.', q: 'Ivy 怎麼去上學？', options: ['搭汽車', '騎機車', '搭火車'], ans: '騎機車' }
+        { say: 'He goes to school by scooter.', q: '他怎麼去上學？', options: ['騎機車', '搭火車', '走路'], ans: '騎機車' },
+        { say: 'We go to the museum by train.', q: '他們怎麼去博物館？', options: ['搭火車', '搭捷運', '搭計程車'], ans: '搭火車' }
       ]
     },
     r1: {
       label: 'R1',
       title: 'HWG7 Review 1 (R1)',
-      subtitle: '對應：課本 p.35–38 / 習作 p.17–20（Unit 1–2 綜合複習與 My Hometown）',
+      subtitle: '對應：課本 p.35–38 / 習作 p.17–20（U1–U2 綜合複習與高雄介紹）',
       vocab: [
-        { en: 'airport', zh: '機場', ex: 'First, she goes to the airport.', icon: '✈️' },
-        { en: 'Germany', zh: '德國', ex: 'Then, she goes to Germany.', icon: '🇩🇪' },
-        { en: 'by ship', zh: '搭船', ex: 'She goes to Singapore by ship.', icon: '🚢' },
-        { en: 'by plane', zh: '搭飛機', ex: 'She goes to India by plane.', icon: '✈️' },
         { en: 'hometown', zh: '故鄉', ex: 'Kaohsiung is my hometown.', icon: '🏙️' },
-        { en: 'sunset', zh: '夕陽', ex: 'Sizihwan Bay is famous for its sunset.', icon: '🌇' }
+        { en: 'famous', zh: '著名的', ex: 'Sizihwan Bay is famous for its sunset.', icon: '🌟' },
+        { en: 'sunset', zh: '夕陽', ex: 'We watch the sunset by the sea.', icon: '🌇' },
+        { en: 'light rail', zh: '輕軌', ex: 'I can go there by light rail.', icon: '🚊' },
+        { en: 'airport', zh: '機場', ex: 'First, she goes to the airport.', icon: '✈️' }
       ],
-      grammarTitle: 'Review 1 綜合文法測驗 (習作 p.19)',
-      grammarTip: '複習 Where are/is...from? 與 How do/does...go to school?',
-      readingTitle: "Annie's Hometown: Kaohsiung (課本 p.36)",
+      grammarTitle: 'Review 1 綜合文法測驗',
+      grammarTip: '綜合複習 be動詞（Where are you from?）與助動詞（How do/does ... go?）。',
+      grammar: [
+        { q: 'Where ___ Jill and Lucy from?', options: ['are', 'is', 'am'], ans: 'are', hint: '兩個人是複數，用 are。' },
+        { q: '___ Anna go to the library by bike?', options: ['Does', 'Do', 'Is'], ans: 'Does', hint: 'Anna 是單數第三人稱，用 Does。' },
+        { q: 'Patrick goes to school ___ foot.', options: ['on', 'by', 'from'], ans: 'on', hint: 'on foot 固定用法。' },
+        { q: '___ Mike from Singapore? No, he ___.', options: ['Is, isn’t', 'Is, is', 'Does, doesn’t'], ans: 'Is, isn’t', hint: 'No 後面要配否定 isn’t。' }
+      ],
+      readingTitle: 'My Hometown: Kaohsiung (課本 p.36)',
       story: "Hi, I'm Annie. I'm from Taiwan. I live in Kaohsiung. It's my hometown. I can go to Shoushan Zoo by metro and bus. There are many cute animals in the zoo. Sizihwan Bay is famous for its sunset. I can go there by metro, by light rail, or by scooter. There are many other places worth visiting in my hometown. I love my hometown.",
       questions: [
-        { q: 'How can Annie go to Shoushan Zoo?', options: ['By train and bike', 'By metro and bus', 'On foot'], ans: 'By metro and bus' },
-        { q: 'What is Sizihwan Bay famous for?', options: ['Its sunset', 'Its library', 'Its snow'], ans: 'Its sunset' },
-        { q: 'Which city is Annie’s hometown?', options: ['Taipei', 'Tainan', 'Kaohsiung'], ans: 'Kaohsiung' }
-      ],
-      readingTitle: "Una's World Trip (習作 p.20)",
-      story: 'Una is from the USA. First, she goes to the airport by bus and flies to the UK. Next, she goes to Spain by ship. Then, she goes to Germany by train. After that, she goes to India by plane. Look at her ticket: India to Singapore, Saturday 10:30 a.m. by ship!',
-      questions: [
-        { q: 'Where is Una from?', options: ['The USA', 'The UK', 'India'], ans: 'The USA' },
-        { q: 'How does Una go to India?', options: ['By ship', 'By plane', 'By train'], ans: 'By plane' },
-        { q: 'Where does Una go after India?', options: ['Taiwan', 'Japan', 'Singapore'], ans: 'Singapore' }
+        { q: 'Where does Annie live?', options: ['Taipei', 'Kaohsiung', 'Tainan'], ans: 'Kaohsiung' },
+        { q: 'How can Annie go to Shoushan Zoo?', options: ['By metro and bus', 'By train and bike', 'On foot'], ans: 'By metro and bus' },
+        { q: 'What is Sizihwan Bay famous for?', options: ['Hot springs', 'Its sunset', 'Night view'], ans: 'Its sunset' }
       ],
       listening: [
-        { say: 'Una goes to India by plane.', q: 'Una 怎麼去印度？', options: ['搭船', '搭飛機', '搭火車'], ans: '搭飛機' }
+        { say: 'Sizihwan Bay is famous for its sunset.', q: '西子灣以什麼聞名？', options: ['夕陽', '動物園', '溫泉'], ans: '夕陽' }
       ]
     },
     u3: {
       label: 'U3',
       title: 'HWG7 Unit 3: What Do You Do in Your Free Time?',
-      subtitle: '對應：課本 p.39–52 / 習作 p.21–26（休閒活動、oi/oy 發音與維也納之旅）',
+      subtitle: '對應：課本 p.39–52 / 習作 p.21–26（休閒活動、oi/oy 發音與維也納音樂之旅）',
       vocab: [
-        { en: 'ride a bike', zh: '騎腳踏車', ex: 'Kelly rides a bike in her free time.', icon: '🚴' },
-        { en: 'go jogging', zh: '去慢跑', ex: 'Ben goes jogging in his free time.', icon: '🏃' },
+        { en: 'go jogging', zh: '慢跑', ex: 'I go jogging in my free time.', icon: '🏃' },
+        { en: 'listen to music', zh: '聽音樂', ex: 'She listens to music in her free time.', icon: '🎧' },
         { en: 'play baseball', zh: '打棒球', ex: 'He plays baseball in his free time.', icon: '⚾' },
         { en: 'play basketball', zh: '打籃球', ex: 'They play basketball in their free time.', icon: '🏀' },
-        { en: 'listen to music', zh: '聽音樂', ex: 'She listens to music in her free time.', icon: '🎧' },
-        { en: 'watch TV', zh: '看電視', ex: 'I watch TV in my free time.', icon: '📺' },
-        { en: 'study English', zh: '讀英文', ex: 'Roy studies English in his free time.', icon: '📖' },
-        { en: 'surf the Internet', zh: '上網', ex: 'He surfs the Internet.', icon: '💻' },
+        { en: 'ride a bike', zh: '騎腳踏車', ex: 'Kelly rides a bike in her free time.', icon: '🚴' },
+        { en: 'study English', zh: '研讀英語', ex: 'Roy studies English in his free time.', icon: '📚' },
+        { en: 'surf the Internet', zh: '上網', ex: 'I surf the Internet in my free time.', icon: '💻' },
+        { en: 'watch TV', zh: '看電視', ex: 'She watches TV in her free time.', icon: '📺' },
         { en: 'coin', zh: '硬幣 (oi)', ex: 'The boy has some coins.', icon: '🪙' },
         { en: 'toy', zh: '玩具 (oy)', ex: 'He puts them in his toy.', icon: '🧸' },
-        { en: 'soybeans', zh: '黃豆 (oy)', ex: 'The boy has some soybeans and coins.', icon: '🫘' }
+        { en: 'joy', zh: '喜悅 (oy)', ex: 'Music brings us joy.', icon: '😊' }
       ],
-      grammarTitle: 'Unit 3: What do/does ... do in free time?',
-      grammarTip: '注意第三人稱單數變化：play → plays, go → goes, study → studies, watch → watches！',
-      readingTitle: 'Vienna: The City of Music (課本 p.52)',
+      grammarTitle: 'Unit 3: What do / does ... do in free time?',
+      grammarTip: '主詞是 he / she 時，動詞要變化：watch → watches, go → goes, study → studies, play → plays。',
+      grammar: [
+        { q: 'What ___ Ken do in his free time? He surfs the Internet.', options: ['does', 'do', 'is'], ans: 'does', hint: 'Ken 是單數第三人稱，助動詞用 does。' },
+        { q: 'She ___ TV in her free time.', options: ['watches', 'watch', 'watching'], ans: 'watches', hint: 'ch 結尾加 es。' },
+        { q: 'My brother ___ English in his free time.', options: ['studies', 'studys', 'study'], ans: 'studies', hint: '子音 + y 去 y 加 ies！' },
+        { q: 'Do they play basketball in their free time? Yes, they ___.', options: ['do', 'does', 'are'], ans: 'do', hint: 'Do 問就用 do 答！' }
+      ],
+      readingTitle: 'Abu and Friends in Vienna (課本 p.52)',
       story: "Abu and his friends are in Vienna, the city of music. First, they go to an opera house. Then, they meet Mozart and Beethoven. They talk about their free time activities. Mozart writes music, and Beethoven plays the piano. Teddy watches TV, and Rocky plays baseball. Finally, Abu turns into a TV. It's amazing!",
       questions: [
-        { q: 'What is Vienna famous as?', options: ['The city of math', 'The city of music', 'The city of snow'], ans: 'The city of music' },
-        { q: 'What does Beethoven do in his free time?', options: ['Plays the piano', 'Writes music', 'Rides a bike'], ans: 'Plays the piano' },
-        { q: 'What does Abu turn into at the end?', options: ['A piano', 'A fan', 'A TV'], ans: 'A TV' }
-      ],
-      readingTitle: 'Free Time Survey (習作 p.24)',
-      story: 'Here is our class survey about free time activities. Jerry, Sally, and Ann listen to music. Stephan, Michael, Sam, Joan, Greg, and Tim play basketball. Bill, Mark, Megan, and Maya surf the Internet. Connie rides a bike. Emma and Lucas watch TV. Jeremy goes jogging. Mario, Jack, Leo, Bella, and Wilson play baseball!',
-      questions: [
-        { q: 'What does Bella do in her free time?', options: ['Plays basketball', 'Plays baseball', 'Watches TV'], ans: 'Plays baseball' },
-        { q: 'Does Lucas go jogging in his free time?', options: ['Yes, he does.', 'No, he doesn’t.'], ans: 'No, he doesn’t.' },
-        { q: 'Who likes riding a bike?', options: ['Connie', 'Jeremy', 'Sally'], ans: 'Connie' }
+        { q: 'What is Vienna known as?', options: ['The city of math', 'The city of music', 'The city of sports'], ans: 'The city of music' },
+        { q: 'What does Beethoven do in his free time?', options: ['Writes music', 'Plays the piano', 'Watches TV'], ans: 'Plays the piano' },
+        { q: 'What does Rocky do in his free time?', options: ['Plays baseball', 'Listens to music', 'Rides a bike'], ans: 'Plays baseball' }
       ],
       listening: [
-        { say: 'He surfs the Internet in his free time.', q: '他在空閒時間做什麼？', options: ['上網', '慢跑', '聽音樂'], ans: '上網' },
-        { say: 'She listens to music in her free time.', q: '她在空閒時間做什麼？', options: ['看電視', '打棒球', '聽音樂'], ans: '聽音樂' }
+        { say: 'He surfs the Internet in his free time.', q: '他空閒時間做什麼？', options: ['上網', '打籃球', '慢跑'], ans: '上網' },
+        { say: 'She studies English in her free time.', q: '她空閒時間做什麼？', options: ['學英文', '看電視', '聽音樂'], ans: '學英文' }
       ]
     },
     u4: {
@@ -614,59 +615,55 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'HWG7 Unit 4: What Time Do You Get Up?',
       subtitle: '對應：課本 p.53–66 / 習作 p.27–32（日常作息、ou/ow 發音與北極圈小精靈）',
       vocab: [
-        { en: 'get up', zh: '起床', ex: 'She gets up at six thirty.', icon: '🌅' },
+        { en: 'get up', zh: '起床', ex: 'I get up at six thirty.', icon: '⏰' },
+        { en: 'go to school', zh: '上學', ex: 'We go to school at eight.', icon: '🏫' },
         { en: 'have lunch', zh: '吃午餐', ex: 'He has lunch at twelve.', icon: '🍱' },
         { en: 'go home', zh: '回家', ex: 'We go home at three.', icon: '🏠' },
-        { en: 'do my homework', zh: '做功課', ex: 'Tina does her homework at four thirty.', icon: '✍️' },
-        { en: 'take a shower', zh: '洗澡／淋浴', ex: 'I take a shower at seven thirty.', icon: '🚿' },
-        { en: 'go to bed', zh: '上床睡覺', ex: 'My brother goes to bed at nine.', icon: '😴' },
-        { en: 'cloud', zh: '雲 (ou)', ex: 'There is a white cloud in the sky.', icon: '☁️' },
-        { en: 'house', zh: '房子 (ou)', ex: 'They are in a warm house.', icon: '🏠' },
-        { en: 'clown', zh: '小丑 (ow)', ex: 'Shout out to the clown now!', icon: '🤡' },
-        { en: 'owl', zh: '貓頭鷹 (ow)', ex: 'Look at the cute owl.', icon: '🦉' }
+        { en: 'do my homework', zh: '做我的功課', ex: 'Tina does her homework at four thirty.', icon: '📝' },
+        { en: 'take a shower', zh: '淋浴', ex: 'I take a shower at seven thirty.', icon: '🚿' },
+        { en: 'go to bed', zh: '上床睡覺', ex: 'My brother goes to bed at nine.', icon: '🛏️' },
+        { en: 'cloud', zh: '雲 (ou)', ex: 'I see a white cloud.', icon: '☁️' },
+        { en: 'house', zh: '房子 (ou)', ex: 'This is a nice house.', icon: '🏡' },
+        { en: 'clown', zh: '小丑 (ow)', ex: 'Shout out to the clown!', icon: '🤡' },
+        { en: 'owl', zh: '貓頭鷹 (ow)', ex: 'The owl is in the tree.', icon: '🦉' }
       ],
-      grammarTitle: 'Unit 4: What time do/does ...?',
+      grammarTitle: 'Unit 4: What time do / does ...?',
+      grammarTip: '問幾點用 What time；回答時間前面要加介系詞 at（例：at 7:30）。',
+      grammar: [
+        { q: 'What time ___ the students go home?', options: ['do', 'does', 'are'], ans: 'do', hint: 'students 是複數，助動詞用 do。' },
+        { q: 'The boy ___ up ___ 9:30 on weekends.', options: ['gets, at', 'get, at', 'gets, on'], ans: 'gets, at', hint: '三單用 gets，明確時間用 at。' },
+        { q: 'What time ___ Jay have lunch? At 11:40.', options: ['does', 'do', 'is'], ans: 'does', hint: 'Jay 是單數第三人稱，用 does。' },
+        { q: 'He ___ his homework at school.', options: ['does', 'do', 'is'], ans: 'does', hint: 'He 三單，do → does。' }
+      ],
       readingTitle: "Joy's Favorite Day (課本 p.66)",
       story: "Hi, I'm Joy. Friday is my favorite day! I get up at eight and have breakfast in the yard. After breakfast, I usually make a snowman. Then, I go to school at ten. School is fun! I wrap gifts at two o'clock. At five, I go home and have dinner at six thirty. I go to bed at nine thirty. What a busy day!",
       questions: [
         { q: 'What time does Joy get up?', options: ['Seven', 'Eight', 'Ten'], ans: 'Eight' },
-        { q: 'What does Joy do after breakfast?', options: ['Makes a snowman', 'Wraps gifts', 'Goes home'], ans: 'Makes a snowman' },
-        { q: 'What time does Joy wrap gifts?', options: ['2:00 p.m.', '4:00 p.m.', '6:30 p.m.'], ans: '2:00 p.m.' },
-        { q: 'What time does Joy go to bed?', options: ['8:30 p.m.', '9:00 p.m.', '9:30 p.m.'], ans: '9:30 p.m.' }
-      ],
-      readingTitle: 'Jim and Eva’s Day (習作 p.30)',
-      story: "Jim and Eva are brother and sister. They go to school at seven thirty. Jim is an early bird. He gets up at six thirty, but Eva gets up at seven twenty. Then, they have lunch together at twelve o'clock. Jim and Eva go home at four o'clock. Eva takes a shower at four thirty, but Jim does his homework first. Then, he plays basketball at five and takes a shower at six. Jim and Eva have dinner with their mom and dad. After that, they watch TV. At nine thirty, Jim and Eva go to bed.",
-      questions: [
-        { q: 'What time does Eva get up?', options: ['6:30', '7:20', '7:30'], ans: '7:20' },
-        { q: 'What time does Jim get up?', options: ['6:30', '7:20', '7:30'], ans: '6:30' },
-        { q: 'What does Jim do first after going home at 4:00?', options: ['Plays basketball', 'Does his homework', 'Takes a shower'], ans: 'Does his homework' },
-        { q: 'What time do Jim and Eva go to bed?', options: ['8:30', '9:00', '9:30'], ans: '9:30' }
+        { q: 'What does Joy do at two o’clock p.m.?', options: ['Makes a snowman', 'Wraps gifts', 'Has dinner'], ans: 'Wraps gifts' },
+        { q: 'What time does Joy go to bed?', options: ['Six thirty', 'Nine thirty', 'Ten thirty'], ans: 'Nine thirty' }
       ],
       listening: [
-        { say: 'I get up at seven thirty.', q: '他幾點起床？', options: ['七點', '七點半', '八點'], ans: '七點半' },
-        { say: 'He has lunch at eleven forty.', q: '他幾點吃午餐？', options: ['11:20', '11:40', '12:00'], ans: '11:40' }
+        { say: 'She does her homework at eight fifteen.', q: '她幾點寫作業？', options: ['8:15', '8:30', '8:50'], ans: '8:15' },
+        { say: 'He takes a shower at seven fifty.', q: '他幾點洗澡？', options: ['7:15', '7:30', '7:50'], ans: '7:50' }
       ]
     },
     r2: {
       label: 'R2',
       title: 'HWG7 Review 2 (R2)',
-      subtitle: '對應：習作 p.33–36（Unit 3–4 綜合複習與 Elisa & Tiffany）',
+      subtitle: '對應：課本 p.67–70 / 習作 p.33–36（U3–U4 綜合複習）',
       vocab: [
+        { en: 'comics', zh: '漫畫', ex: 'My friends and I read comics together.', icon: '📖' },
         { en: 'on weekends', zh: '在週末', ex: 'I get up at 8:30 on weekends.', icon: '📅' },
-        { en: 'sometimes', zh: '有時候', ex: 'Sometimes, I go to the museum.', icon: '🔄' },
-        { en: 'comics', zh: '漫畫', ex: 'My friends and I read comics together.', icon: '📚' },
-        { en: 'museum', zh: '博物館', ex: 'I go to the museum in my free time.', icon: '🏛️' }
+        { en: 'sometimes', zh: '有時', ex: 'Sometimes, I go to the museum.', icon: '⏰' }
       ],
-      grammarTitle: 'Review 2 綜合文法測驗 (習作 p.35)',
-      grammarTip: '注意 doesn’t 後面要用原形動詞：doesn’t do, He does！',
+      grammarTitle: 'Review 2 綜合文法測驗',
+      grammarTip: '區分 What（做什麼）與 What time（幾點），以及時間介系詞 at。',
       grammar: [
-        { q: 'My brother ___ math in his free time.', options: ['studies', 'study', 'studying'], ans: 'studies', hint: 'My brother 三單，study 變 studies。' },
-        { q: 'What time ___ the students go home?', options: ['do', 'does', 'are'], ans: 'do', hint: 'the students 複數，用 do。' },
+        { q: 'My brother ___ math in his free time.', options: ['studies', 'study', 'studying'], ans: 'studies', hint: 'my brother 是三單，study → studies。' },
         { q: 'What does Vicky do in ___ free time?', options: ['her', 'his', 'your'], ans: 'her', hint: 'Vicky 是女生，所有格用 her。' },
-        { q: 'The boy ___ up ___ 9:30 on weekends.', options: ['gets, at', 'get, at', 'gets, on'], ans: 'gets, at', hint: '單數 gets；幾點鐘 at。' },
-        { q: "Josh doesn't ___ his homework at home. He ___ it at school.", options: ['do, does', 'does, does', 'do, do'], ans: 'do, does', hint: "doesn't 後面用原形 do；肯定句 He 用 does。" }
+        { q: '___ does your English teacher do in his free time? He rides a bike.', options: ['What', 'How', 'What time'], ans: 'What', hint: '回答活動內容要用 What。' }
       ],
-      readingTitle: 'Elisa Wu & Tiffany Swift (習作 p.36)',
+      readingTitle: 'Elisa & Tiffany (習作 p.36)',
       story: "Hello, I'm Elisa. I get up at 8:30 on weekends. Then I play basketball with my sister in the park. Sometimes, I go to the museum in my free time. My friends and I read comics together on Friday night. Hi, I'm Tiffany. I get up at 9:00 on weekends. I ride a bike and play basketball with my mom and dad in my free time. I like sports and I love comics, too.",
       questions: [
         { q: 'Do Elisa and Tiffany both get up at 9:00 on weekends?', options: ['Yes', 'No (Elisa gets up at 8:30)'], ans: 'No (Elisa gets up at 8:30)' },
@@ -716,6 +713,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const STORAGE_KEY = 'grade6_english_points_v1';
   const EMAIL_STORAGE_KEY = 'grade6_english_bound_email';
   const NAME_STORAGE_KEY = 'grade6_english_student_name';
+  // 將您在 Google Apps Script 部署的「網頁應用程式網址」貼在這裡即可啟用跨裝置同步
+  const CLOUD_API_URL = '';
 
   function getActiveStorageKey() {
     const email = (localStorage.getItem(EMAIL_STORAGE_KEY) || '').trim().toLowerCase();
@@ -770,6 +769,30 @@ document.addEventListener('DOMContentLoaded', () => {
   let vocabMode = 'cards';
   let slowSpeech = false;
   let comboCount = 0;
+  let syncTimer = null;
+
+  async function syncToCloud() {
+    if (!CLOUD_API_URL || !boundEmail) return;
+    try {
+      await fetch(CLOUD_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ email: boundEmail, name: studentName, points: state.points, state })
+      });
+    } catch (e) {}
+  }
+
+  async function loadFromCloud(email) {
+    if (!CLOUD_API_URL || !email) return null;
+    try {
+      const res = await fetch(`${CLOUD_API_URL}?email=${encodeURIComponent(email)}`);
+      const data = await res.json();
+      if (data && data.ok && data.found && data.state) {
+        return { name: data.name || '', state: JSON.parse(data.state) };
+      }
+    } catch (e) {}
+    return null;
+  }
 
   function saveState() {
     try {
@@ -777,6 +800,10 @@ document.addEventListener('DOMContentLoaded', () => {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {}
     updateHeader();
+    if (CLOUD_API_URL && boundEmail) {
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(syncToCloud, 800);
+    }
   }
 
   function getUnitProg(unit = currentUnit) {
@@ -1512,19 +1539,21 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function detectFolderName(fileName) {
-    // 優先智慧辨識 HWG7 課本與習作的單元名稱（課本與習作會自動合併到同一單元資料夾）
-    if (/HWG7/i.test(fileName)) {
-      if (/Starter/i.test(fileName)) return 'HWG7 Starter 暖身單元';
-      if (/_U1_/i.test(fileName)) return 'HWG7 Unit 1';
-      if (/_U2_/i.test(fileName)) return 'HWG7 Unit 2';
-      if (/_R1_/i.test(fileName)) return 'HWG7 Review 1 (R1)';
-      if (/_U3_/i.test(fileName)) return 'HWG7 Unit 3';
-      if (/_U4_/i.test(fileName)) return 'HWG7 Unit 4';
-      if (/_R2_/i.test(fileName)) return 'HWG7 Review 2 (R2)';
-      if (/Culture/i.test(fileName)) return 'HWG7 Culture & Reading';
-      if (/附錄/.test(fileName)) return 'HWG7 附錄';
-      if (/\(全\)/.test(fileName)) return 'HWG7 全冊（課本與習作）';
-      return 'HWG7 其他教材';
+    // 優先智慧辨識 HWG9（六年級）與 HWG7 課本／習作的單元名稱，自動合併到同一單元資料夾
+    const match = fileName.match(/HWG(\d+)/i);
+    if (match) {
+      const book = `HWG${match[1]}`;
+      if (/Starter/i.test(fileName)) return `${book} Starter 暖身單元`;
+      if (/_U1_/i.test(fileName)) return `${book} Unit 1`;
+      if (/_U2_/i.test(fileName)) return `${book} Unit 2`;
+      if (/_R1_/i.test(fileName)) return `${book} Review 1 (R1)`;
+      if (/_U3_/i.test(fileName)) return `${book} Unit 3`;
+      if (/_U4_/i.test(fileName)) return `${book} Unit 4`;
+      if (/_R2_/i.test(fileName)) return `${book} Review 2 (R2)`;
+      if (/Culture/i.test(fileName)) return `${book} Culture & Reading`;
+      if (/附錄/.test(fileName)) return `${book} 附錄`;
+      if (/\(全\)/.test(fileName)) return `${book} 全冊（課本與習作）`;
+      return `${book} 其他教材`;
     }
     let base = fileName.replace(/\.[^/.]+$/, '');
     base = base.replace(/[_-]+/g, ' ');
@@ -1753,9 +1782,9 @@ document.addEventListener('DOMContentLoaded', () => {
     studentName = '';
     emailModal.classList.add('hidden');
     updateHeader();
-    showToast('已登出帳號', '📧');
+    showToast('已登出帳號（本機紀錄仍保留）', '📧');
   });
-  document.getElementById('btn-confirm-email').addEventListener('click', () => {
+  document.getElementById('btn-confirm-email').addEventListener('click', async () => {
     const name = nameInput.value.trim();
     const email = emailInput.value.trim().toLowerCase();
     if (!name) {
@@ -1772,7 +1801,12 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.setItem(NAME_STORAGE_KEY, name);
     boundEmail = email;
     studentName = name;
-    if (hasExisting) {
+    const cloudData = await loadFromCloud(email);
+    if (cloudData && cloudData.state) {
+      state = { ...createDefaultState(), ...cloudData.state, studentName: name };
+      saveState();
+      showToast(`歡迎回來，${name}！已從雲端同步進度`, '☁️');
+    } else if (hasExisting) {
       state = loadState(targetKey);
       state.studentName = name;
       saveState();
