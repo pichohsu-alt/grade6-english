@@ -336,27 +336,32 @@
               匯入 HWG7 課本與習作 PDF 或 MP3/M4A 音檔，系統會自動合併歸類到對應單元資料夾！
             </p>
           </div>
-          <button id="btn-toggle-import" class="px-4 py-2 rounded-2xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm btn-candy">
-            + 匯入課本檔案
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="https://drive.google.com/drive/folders/12CuG-NvtfCWPKKMDbj3WMOPjCorysRH9?usp=drive_link" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm btn-candy flex items-center gap-1.5">
+              <span>☁️</span> 開啟雲端音檔
+            </a>
+            <button id="btn-toggle-import" class="px-4 py-2 rounded-2xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm btn-candy">
+              + 匯入課本檔案
+            </button>
+          </div>
         </div>
 
-        <div id="import-panel" class="mb-5 p-4 rounded-2xl bg-indigo-50/80 border-2 border-dashed border-indigo-200 space-y-3">
+        <div id="import-panel" class="hidden mb-5 p-4 rounded-2xl bg-sky-50/80 border-2 border-dashed border-sky-200 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-indigo-700 mb-1">1. 選擇 PDF 或音檔（可一次多選）</label>
-              <input id="library-file-input" type="file" multiple accept=".pdf,audio/*" class="w-full text-xs bg-white p-2 rounded-xl border border-indigo-200 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-indigo-100 file:text-indigo-700 hover:file:bg-indigo-200 cursor-pointer">
+              <label class="block text-xs font-bold text-sky-700 mb-1">1. 選擇 PDF 或音檔（可一次多選）</label>
+              <input id="library-file-input" type="file" multiple accept=".pdf,audio/*" class="w-full text-xs bg-white p-2 rounded-xl border border-sky-200 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sky-100 file:text-sky-700 cursor-pointer">
             </div>
             <div>
-              <label class="block text-xs font-bold text-indigo-700 mb-1">2. 指定資料夾名稱（留空＝自動辨識單元）</label>
-              <input id="library-folder-override" type="text" placeholder="例如：HWG7 Unit 1" class="w-full px-3.5 py-2.5 rounded-xl border border-indigo-200 bg-white text-sm outline-none focus:border-indigo-400">
+              <label class="block text-xs font-bold text-sky-700 mb-1">2. 指定資料夾名稱（留空＝自動辨識）</label>
+              <input id="library-folder-override" type="text" placeholder="例如：HWG7 Unit 1" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-white text-sm outline-none">
             </div>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span id="import-preview-text" class="text-xs font-bold text-indigo-600">尚未選擇檔案（支援 PDF、MP3、M4A、WAV）</span>
+            <span id="import-preview-text" class="text-xs font-bold text-sky-700">尚未選擇檔案（支援 PDF、MP3、M4A、WAV）</span>
             <div class="flex gap-2">
               <button id="btn-cancel-import" class="px-4 py-1.5 rounded-xl bg-white text-gray-500 border border-gray-200 text-xs font-bold">收起</button>
-              <button id="btn-confirm-import" class="px-5 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold btn-candy">✨ 自動辨識並匯入</button>
+              <button id="btn-confirm-import" class="px-5 py-1.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-bold btn-candy">✨ 自動辨識並匯入</button>
             </div>
           </div>
         </div>
@@ -510,7 +515,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { q: '___ you have a fever? Yes, I do. I feel bad.', options: ['Do', 'Does', 'Are', 'Is'], ans: 'Do', hint: '主詞是 you，助動詞用 Do。' }
       ],
       readingTitle: 'Starter Story: Let’s Have a Picnic!',
-      story: "It's sunny outside. Let's have a picnic! Good idea! Would you like some beef sandwiches? Yes, please. I'd like some cheeseburgers. Whose soda is that on the chair? It's my soda. Watch out!",
+      story: "It's sunny outside. Let's have a picnic. Good idea! Yeah! Would you like some beef sandwiches? Yes, please. I'd like some cheeseburgers. Whose soda is that on the chair? It's my soda. Watch out!",
       questions: [
         { q: 'How is the weather outside?', options: ['Rainy', 'Sunny', 'Cloudy', 'Windy'], ans: 'Sunny' },
         { q: 'What food does the girl ask about?', options: ['Beef sandwiches', 'Pizza', 'Noodles', 'Salad'], ans: 'Beef sandwiches' },
@@ -551,17 +556,18 @@ document.addEventListener('DOMContentLoaded', () => {
         { q: '___ Mike from Singapore? No, he isn’t.', options: ['Is', 'Are', 'Does', 'Do'], ans: 'Is', hint: 'Mike 是單數，搭配 Is。' },
         { q: 'I ___ from India, and Danny ___ from Singapore.', options: ['am, is', 'am, are', 'are, is', 'is, am'], ans: 'am, is', hint: 'I 配 am，Danny 配 is。' }
       ],
-      readingTitle: 'Abu and Friends in India (課本 p.20)',
-      story: 'Abu and his friends are in India. First, they go to the Taj Mahal. They meet a man from the UK and a woman from the USA. Next, they go to a market. Then, they try some nice curry and tea. Finally, they go to a shop and see many saris there. Abu looks beautiful in a sari. Everyone has a great time there.',
+      readingTitle: 'Unit 1 Story Time: The Taj Mahal (課本 p.8–11)',
+      story: "It's amazing! We are in India. That's the Taj Mahal. It's so beautiful! Where are you from? I'm from Taiwan. Are you from the UK? Yes, I am. She's my friend. She's from the USA. What's wrong? I'm hungry. Let's eat something. That looks good. Is it curry? Yes, it is. Where are you from? We're from Taiwan. You're so pretty! Say cheese!",
       questions: [
-        { q: 'Where do Abu and his friends go first?', options: ['A market', 'The Taj Mahal', 'A sari shop', 'A school'], ans: 'The Taj Mahal' },
-        { q: 'Where is the woman from?', options: ['The UK', 'The USA', 'India', 'Japan'], ans: 'The USA' },
-        { q: 'What nice food and drink do they try at the market?', options: ['Curry and tea', 'Cake and ice cream', 'Salad and soup', 'Pizza and soda'], ans: 'Curry and tea' },
-        { q: 'Who looks beautiful in a sari?', options: ['Abu', 'Rocky', 'Mia', 'Amber'], ans: 'Abu' }
+        { q: 'Where are the kids in the story?', options: ['In India', 'In Japan', 'In Spain', 'In Australia'], ans: 'In India' },
+        { q: 'Where is the man with the camera from?', options: ['The UK', 'The USA', 'Taiwan', 'Singapore'], ans: 'The UK' },
+        { q: 'Where is his friend (the woman) from?', options: ['The USA', 'The UK', 'India', 'Taiwan'], ans: 'The USA' },
+        { q: 'What food do they eat at the street market?', options: ['Curry', 'Pizza', 'Sushi', 'Hamburgers'], ans: 'Curry' }
       ],
       listening: [
-        { say: 'She is from the UK.', q: 'Where is she from?', options: ['The UK', 'The USA', 'Australia', 'India'], ans: 'The UK' },
-        { say: 'They are having some curry and rice.', q: 'What are they eating?', options: ['Curry and rice', 'Sandwiches', 'Noodles', 'Hamburgers'], ans: 'Curry and rice' }
+        { say: "Where are you from? I'm from Taiwan.", q: 'Where is the speaker from?', options: ['Taiwan', 'India', 'Japan', 'The UK'], ans: 'Taiwan' },
+        { say: "Yes, I am. She's my friend. She's from the USA.", q: 'Where is his friend from?', options: ['The USA', 'The UK', 'Australia', 'Spain'], ans: 'The USA' },
+        { say: 'That looks good. Is it curry? Yes, it is.', q: 'What food looks good?', options: ['Curry', 'Salad', 'Cake', 'Noodles'], ans: 'Curry' }
       ]
     },
     u2: {
@@ -594,16 +600,17 @@ document.addEventListener('DOMContentLoaded', () => {
         { q: '___ Amy go to school on foot? No, she doesn’t.', options: ['Does', 'Do', 'Is', 'Are'], ans: 'Does', hint: 'Amy 是單數第三人稱，助動詞用 Does。' },
         { q: 'Mom and Dad ___ to the zoo by MRT.', options: ['go', 'goes', 'going', 'went'], ans: 'go', hint: 'Mom and Dad 是複數，用原形動詞 go。' }
       ],
-      readingTitle: 'Mia and Amber in Egypt (課本 p.34)',
-      story: "Mia is in Egypt with Amber now. It's sunny today. They buy some souvenirs, and then they go to the museum. Mia and Amber go there by bus and meet a student. The ways they go to school are different. Mia rides a bike to school, but the boy rides a camel. That's so cool!",
+      readingTitle: 'Unit 2 Story Time: Grand Egyptian Museum (課本 p.22–25)',
+      story: "Hi! Welcome! Where are you from? We're from Taiwan. Let's go to the museum. Cool! Who's he? He is... I am the king of Egypt. Ahhh! Whoosh! Wow, it's dark! Where are we? You're on a boat. Where are you going? We're going to school. By boat? Yes. How do you go to school? I go to school on foot. He goes to school by car. Ahhh! Look! Abu!",
       questions: [
-        { q: 'How is the weather in Egypt today?', options: ['Sunny', 'Rainy', 'Windy', 'Snowy'], ans: 'Sunny' },
-        { q: 'How do Mia and Amber go to the museum?', options: ['By bus', 'By train', 'On foot', 'By bike'], ans: 'By bus' },
-        { q: 'How does the boy in Egypt go to school?', options: ['He rides a bike', 'He rides a camel', 'He goes by car', 'He goes by bus'], ans: 'He rides a camel' }
+        { q: 'Where do Mia and Amber go in Egypt?', options: ['The museum', 'The park', 'The farm', 'The library'], ans: 'The museum' },
+        { q: 'How do the kids in ancient Egypt go to school?', options: ['By boat', 'By bus', 'By train', 'By scooter'], ans: 'By boat' },
+        { q: 'How does the boy in the story go to school?', options: ['By car', 'By bike', 'On foot', 'By metro'], ans: 'By car' }
       ],
       listening: [
-        { say: 'He goes to school by scooter.', q: 'How does he go to school?', options: ['By scooter', 'By train', 'On foot', 'By bus'], ans: 'By scooter' },
-        { say: 'We go to the museum by train.', q: 'How do they go to the museum?', options: ['By train', 'By metro', 'By taxi', 'By bike'], ans: 'By train' }
+        { say: 'How do you go to school? I go to school on foot.', q: 'How does the speaker go to school?', options: ['On foot', 'By bus', 'By car', 'By boat'], ans: 'On foot' },
+        { say: 'He goes to school by car.', q: 'How does he go to school?', options: ['By car', 'By bike', 'By train', 'By taxi'], ans: 'By car' },
+        { say: 'We are going to school by boat.', q: 'How are they going to school?', options: ['By boat', 'On foot', 'By bus', 'By MRT'], ans: 'By boat' }
       ]
     },
     r1: {
@@ -623,17 +630,18 @@ document.addEventListener('DOMContentLoaded', () => {
         { q: 'Where ___ Jill and Lucy from?', options: ['are', 'is', 'am', 'be'], ans: 'are', hint: '兩個人是複數，用 are。' },
         { q: '___ Anna go to the library by bike?', options: ['Does', 'Do', 'Is', 'Are'], ans: 'Does', hint: 'Anna 是單數第三人稱，用 Does。' },
         { q: 'Patrick goes to school ___ foot.', options: ['on', 'by', 'from', 'in'], ans: 'on', hint: 'on foot 固定用法。' },
-        { q: '___ Mike from Singapore? No, he ___.', options: ['Is, isn’t', 'Is, is', 'Does, doesn’t', 'Are, aren’t'], ans: 'Is, isn’t', hint: 'No 後面要配否定 isn’t。' }
       ],
-      readingTitle: 'My Hometown: Kaohsiung (課本 p.36)',
-      story: "Hi, I'm Annie. I'm from Taiwan. I live in Kaohsiung. It's my hometown. I can go to Shoushan Zoo by metro and bus. There are many cute animals in the zoo. Sizihwan Bay is famous for its sunset. I can go there by metro, by light rail, or by scooter. There are many other places worth visiting in my hometown. I love my hometown.",
+      readingTitle: 'Review 1: Iron Boy, Spider Cat & Milo (課本 p.35)',
+      story: "What's that? I don't know. Maybe it's a spaceship. Where are you from? I'm from Jupiter. Where are you going? I'm going to Kaohsiung to try milkfish congee. How do I go there? You can go there by bus. Follow me! Would you like tofu with a thousand-year egg? A thousand-year egg?! No, thank you.",
       questions: [
-        { q: 'Where does Annie live?', options: ['Taipei', 'Kaohsiung', 'Tainan', 'Taichung'], ans: 'Kaohsiung' },
-        { q: 'How can Annie go to Shoushan Zoo?', options: ['By metro and bus', 'By train and bike', 'On foot', 'By taxi'], ans: 'By metro and bus' },
-        { q: 'What is Sizihwan Bay famous for?', options: ['Hot springs', 'Its sunset', 'Night view', 'Tall buildings'], ans: 'Its sunset' }
+        { q: 'Where is Milo from?', options: ['Jupiter', 'Taiwan', 'India', 'Egypt'], ans: 'Jupiter' },
+        { q: 'What does Milo want to try in Kaohsiung?', options: ['Milkfish congee', 'Curry', 'Beef sandwiches', 'Tofu'], ans: 'Milkfish congee' },
+        { q: 'How can Milo go to Kaohsiung?', options: ['By bus', 'By train', 'By bike', 'On foot'], ans: 'By bus' },
+        { q: 'Does Milo want to eat a thousand-year egg?', options: ['No, thank you.', 'Yes, please.', 'Maybe later.', 'He loves it.'], ans: 'No, thank you.' }
       ],
       listening: [
-        { say: 'Sizihwan Bay is famous for its sunset.', q: 'What is Sizihwan Bay famous for?', options: ['Its sunset', 'The zoo', 'Hot springs', 'Night market'], ans: 'Its sunset' }
+        { say: "I'm from Jupiter. I'm going to Kaohsiung to try milkfish congee.", q: 'Where is Milo going?', options: ['Kaohsiung', 'Taipei', 'Tainan', 'Japan'], ans: 'Kaohsiung' },
+        { say: 'You can go there by bus. Follow me!', q: 'How can he go there?', options: ['By bus', 'By scooter', 'By taxi', 'On foot'], ans: 'By bus' }
       ]
     },
     u3: {
@@ -659,18 +667,19 @@ document.addEventListener('DOMContentLoaded', () => {
         { q: 'What ___ Ken do in his free time? He surfs the Internet.', options: ['does', 'do', 'is', 'are'], ans: 'does', hint: 'Ken 是單數第三人稱，助動詞用 does。' },
         { q: 'She ___ TV in her free time.', options: ['watches', 'watch', 'watching', 'to watch'], ans: 'watches', hint: 'ch 結尾加 es。' },
         { q: 'My brother ___ English in his free time.', options: ['studies', 'studys', 'study', 'studying'], ans: 'studies', hint: '子音 + y 去 y 加 ies！' },
-        { q: 'Do they play basketball in their free time? Yes, they ___.', options: ['do', 'does', 'are', 'is'], ans: 'do', hint: 'Do 問就用 do 答！' }
       ],
-      readingTitle: 'Abu and Friends in Vienna (課本 p.52)',
-      story: "Abu and his friends are in Vienna, the city of music. First, they go to an opera house. Then, they meet Mozart and Beethoven. They talk about their free time activities. Mozart writes music, and Beethoven plays the piano. Teddy watches TV, and Rocky plays baseball. Finally, Abu turns into a TV. It's amazing!",
+      readingTitle: 'Unit 3 Story Time: Oh, Vienna! (課本 p.40–43)',
+      story: "Oh, Vienna! It's the city of music! Let's go to the opera house. How can we go there? We can go there by tram. Look! The music is beautiful. I love Mozart! Let's visit Mozart. Hi, Mr. Mozart. We're your fans. Oh, welcome! This is Beethoven. What do you do in your free time? I play the piano in my free time. What does Mozart do in his free time? He writes music in his free time. I watch TV in my free time. What is TV? Let me show you. Look! I play baseball on weekends. Wow! Magic!",
       questions: [
-        { q: 'What is Vienna known as?', options: ['The city of math.', 'The city of music.', 'The city of sports.', 'The city of art.'], ans: 'The city of music.' },
-        { q: 'What does Beethoven do in his free time?', options: ['He writes music.', 'He plays the piano.', 'He watches TV.', 'He plays baseball.'], ans: 'He plays the piano.' },
-        { q: 'What does Rocky do in his free time?', options: ['He plays baseball.', 'He listens to music.', 'He rides a bike.', 'He goes jogging.'], ans: 'He plays baseball.' }
+        { q: 'What is Vienna known as?', options: ['The city of music.', 'The city of math.', 'The city of sports.', 'The city of art.'], ans: 'The city of music.' },
+        { q: 'How can they go to the opera house?', options: ['By tram', 'By boat', 'By taxi', 'On foot'], ans: 'By tram' },
+        { q: 'What does Beethoven do in his free time?', options: ['He plays the piano.', 'He writes music.', 'He watches TV.', 'He plays baseball.'], ans: 'He plays the piano.' },
+        { q: 'What does Mozart do in his free time?', options: ['He writes music.', 'He plays the piano.', 'He goes jogging.', 'He surfs the Internet.'], ans: 'He writes music.' }
       ],
       listening: [
-        { say: 'He surfs the Internet in his free time.', q: 'What does he do in his free time?', options: ['He surfs the Internet.', 'He plays basketball.', 'He goes jogging.', 'He watches TV.'], ans: 'He surfs the Internet.' },
-        { say: 'She studies English in her free time.', q: 'What does she do in her free time?', options: ['She studies English.', 'She watches TV.', 'She listens to music.', 'She rides a bike.'], ans: 'She studies English.' }
+        { say: 'I play the piano in my free time.', q: 'What does he do in his free time?', options: ['He plays the piano.', 'He writes music.', 'He watches TV.', 'He plays baseball.'], ans: 'He plays the piano.' },
+        { say: 'I watch TV in my free time.', q: 'What does Teddy do in his free time?', options: ['He watches TV.', 'He rides a bike.', 'He studies English.', 'He goes jogging.'], ans: 'He watches TV.' },
+        { say: 'Look! I play baseball on weekends.', q: 'When does Rocky play baseball?', options: ['On weekends', 'On Monday', 'In the morning', 'After dinner'], ans: 'On weekends' }
       ]
     },
     u4: {
@@ -696,18 +705,19 @@ document.addEventListener('DOMContentLoaded', () => {
         { q: 'What time ___ the students go home?', options: ['do', 'does', 'are', 'is'], ans: 'do', hint: 'students 是複數，助動詞用 do。' },
         { q: 'The boy ___ up ___ 9:30 on weekends.', options: ['gets, at', 'get, at', 'gets, on', 'get, in'], ans: 'gets, at', hint: '三單用 gets，明確時間用 at。' },
         { q: 'What time ___ Jay have lunch? At 11:40.', options: ['does', 'do', 'is', 'are'], ans: 'does', hint: 'Jay 是單數第三人稱，用 does。' },
-        { q: 'He ___ his homework at school.', options: ['does', 'do', 'is', 'are'], ans: 'does', hint: 'He 三單，do → does。' }
       ],
-      readingTitle: "Joy's Favorite Day (課本 p.66)",
-      story: "Hi, I'm Joy. Friday is my favorite day! I get up at eight and have breakfast in the yard. After breakfast, I usually make a snowman. Then, I go to school at ten. School is fun! I wrap gifts at two o'clock. At five, I go home and have dinner at six thirty. I go to bed at nine thirty. What a busy day!",
+      readingTitle: 'Unit 4 Story Time: SantaPark & Arctic Circle (課本 p.54–57)',
+      story: "Wow, look! It's so cold. We're in the Arctic Circle now! Can I be an elf, too? Sure! Come on! Let me show you how. The elf school is in SantaPark. What time do you get up, Joy? I get up at eight o'clock. What do you do after breakfast? I make a snowman. I walk the reindeer. The elf school is fun. I make toys at school. What does Joy do at school? She wraps gifts. This is Santa's post office. Look! Taiwan! What time does Santa go home? He goes home at twelve o'clock. What does he do in his free time? He takes an ice bath. Here I come, Santa!",
       questions: [
-        { q: 'What time does Joy get up?', options: ['At seven o’clock.', 'At eight o’clock.', 'At ten o’clock.', 'At six o’clock.'], ans: 'At eight o’clock.' },
-        { q: 'What does Joy do at two o’clock p.m.?', options: ['She makes a snowman.', 'She wraps gifts.', 'She has dinner.', 'She goes to bed.'], ans: 'She wraps gifts.' },
-        { q: 'What time does Joy go to bed?', options: ['At six thirty.', 'At nine thirty.', 'At ten thirty.', 'At eight thirty.'], ans: 'At nine thirty.' }
+        { q: 'Where is the elf school?', options: ['In SantaPark', 'In Taiwan', 'In Egypt', 'In Vienna'], ans: 'In SantaPark' },
+        { q: 'What time does Joy get up?', options: ["At eight o'clock", "At seven o'clock", "At ten o'clock", "At twelve o'clock"], ans: "At eight o'clock" },
+        { q: 'What does Joy do at school?', options: ['She wraps gifts.', 'She makes toys.', 'She walks the reindeer.', 'She takes an ice bath.'], ans: 'She wraps gifts.' },
+        { q: 'What does Santa do in his free time?', options: ['He takes an ice bath.', 'He makes a snowman.', 'He plays basketball.', 'He watches TV.'], ans: 'He takes an ice bath.' }
       ],
       listening: [
-        { say: 'She does her homework at eight fifteen.', q: 'What time does she do her homework?', options: ['At 8:15.', 'At 8:30.', 'At 8:50.', 'At 7:15.'], ans: 'At 8:15.' },
-        { say: 'He takes a shower at seven fifty.', q: 'What time does he take a shower?', options: ['At 7:15.', 'At 7:30.', 'At 7:50.', 'At 8:50.'], ans: 'At 7:50.' }
+        { say: "What time do you get up, Joy? I get up at eight o'clock.", q: 'What time does Joy get up?', options: ['8:00', '7:00', '6:30', '9:30'], ans: '8:00' },
+        { say: 'What time does Santa go home? He goes home at twelve o’clock.', q: 'What time does Santa go home?', options: ['12:00', '10:00', '5:00', '9:30'], ans: '12:00' },
+        { say: 'What does Joy do at school? She wraps gifts.', q: 'What does Joy do at school?', options: ['She wraps gifts.', 'She makes toys.', 'She reads comics.', 'She has lunch.'], ans: 'She wraps gifts.' }
       ]
     },
     r2: {
@@ -723,18 +733,19 @@ document.addEventListener('DOMContentLoaded', () => {
       grammarTip: '區分 What（做什麼）與 What time（幾點），以及時間介系詞 at。',
       grammar: [
         { q: 'My brother ___ math in his free time.', options: ['studies', 'study', 'studying', 'studys'], ans: 'studies', hint: 'my brother 是三單，study → studies。' },
-        { q: 'What does Vicky do in ___ free time?', options: ['her', 'his', 'your', 'my'], ans: 'her', hint: 'Vicky 是女生，所有格用 her。' },
-        { q: '___ does your English teacher do in his free time? He rides a bike.', options: ['What', 'How', 'What time', 'Where'], ans: 'What', hint: '回答活動內容要用 What。' }
       ],
-      readingTitle: 'Elisa & Tiffany (習作 p.36)',
-      story: "Hello, I'm Elisa. I get up at 8:30 on weekends. Then I play basketball with my sister in the park. Sometimes, I go to the museum in my free time. My friends and I read comics together on Friday night. Hi, I'm Tiffany. I get up at 9:00 on weekends. I ride a bike and play basketball with my mom and dad in my free time. I like sports and I love comics, too.",
+      readingTitle: 'Review 2: Adam’s Weekend Schedule (課本 p.68)',
+      story: "My name is Adam. I get up at nine thirty on weekends. I usually have a fried egg on toast and milk for breakfast. After breakfast, I play with my dog. I have lunch at twelve thirty. I like noodles and soup for lunch. In the afternoon, I usually ride a bike or play basketball with my sister. Then I have dinner with my family at six thirty. At eleven, I go to bed.",
       questions: [
-        { q: 'Do Elisa and Tiffany both get up at 9:00 on weekends?', options: ['Yes, both at 9:00', 'No, Elisa gets up at 8:30', 'No, Tiffany gets up at 8:30', 'No, both at 7:00'], ans: 'No, Elisa gets up at 8:30' },
-        { q: 'Who rides a bike in her free time?', options: ['Elisa', 'Tiffany', 'Elisa’s sister', 'Tiffany’s mom'], ans: 'Tiffany' },
-        { q: 'What do Elisa and Tiffany both love?', options: ['Comics and basketball', 'Swimming', 'Cooking', 'Watching TV'], ans: 'Comics and basketball' }
+        { q: 'What time does Adam get up on weekends?', options: ['At 9:30 a.m.', 'At 8:30 a.m.', 'At 10:00 a.m.', 'At 7:30 a.m.'], ans: 'At 9:30 a.m.' },
+        { q: 'What does Adam usually have for lunch?', options: ['Noodles and soup', 'Fried egg on toast', 'Curry and rice', 'Sandwiches'], ans: 'Noodles and soup' },
+        { q: 'What does Adam do in the afternoon?', options: ['Rides a bike or plays basketball', 'Goes to bed', 'Plays with his dog', 'Has breakfast'], ans: 'Rides a bike or plays basketball' },
+        { q: 'What time does Adam go to bed?', options: ['At 11:00 p.m.', 'At 9:30 p.m.', 'At 10:30 p.m.', 'At 6:30 p.m.'], ans: 'At 11:00 p.m.' }
       ],
       listening: [
-        { say: 'I have lunch at eleven thirty.', q: 'What time does he have lunch?', options: ['11:00', '11:30', '12:00', '12:30'], ans: '11:30' }
+        { say: 'I get up at nine thirty on weekends.', q: 'What time does Adam get up?', options: ['9:30', '8:30', '10:00', '11:00'], ans: '9:30' },
+        { say: 'I have lunch at twelve thirty. I like noodles and soup.', q: 'What time does Adam have lunch?', options: ['12:30', '11:30', '12:00', '1:00'], ans: '12:30' },
+        { say: 'Then I have dinner with my family at six thirty.', q: 'What time does Adam have dinner?', options: ['6:30', '6:00', '7:00', '7:30'], ans: '6:30' }
       ]
     },
     culture: {
@@ -951,8 +962,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ==================== 優先播放 Starter 原音 MP3（若無則改用語音朗讀） ====================
   let currentMp3Audio = null;
+  // 將部署好的小六雲端音檔 Apps Script 網址貼在這裡（FOLDER_ID: '12CuG-NvtfCWPKKMDbj3WMOPjCorysRH9'）
+  const CLOUD_AUDIO_API = 'https://script.google.com/macros/s/AKfycbwzs0y33KGBJOniCulFJ_9ylVuey2RI_pHmTFbBkppwAYl5vkaidURWGnQ0VjuDIU20Tg/exec';
+  let cachedCloudAudioFiles = null;
+
+  function base64ToBlobG6(b64, mime) {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: mime || 'audio/mpeg' });
+  }
 
   async function playStarterMp3OrSpeak(keywordRegex, fallbackText, btn, stopBtn, defaultLabel) {
+    // 1. 優先檢查本機已匯入的 MP3
     try {
       const files = await getAllLibFiles();
       const matched = files.find(f => f.kind === 'audio' && keywordRegex.test(f.name));
@@ -978,6 +1000,59 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
     } catch (e) {}
+
+    // 2. 若本機無檔案，自動向 Google 雲端書櫃抓取對應單元 MP3（免手動匯入）
+    if (CLOUD_AUDIO_API) {
+      try {
+        if (btn) btn.textContent = '⏳ 載入雲端原音...';
+        if (!cachedCloudAudioFiles) {
+          const listRes = await fetch(`${CLOUD_AUDIO_API}?action=list`);
+          const listData = await listRes.json();
+          if (listData && listData.ok && Array.isArray(listData.files)) {
+            cachedCloudAudioFiles = listData.files.filter(f =>
+              (f.mime && f.mime.startsWith('audio/')) || /\.(mp3|m4a|wav|ogg|aac)$/i.test(f.name)
+            );
+          }
+        }
+        const cloudMatch = (cachedCloudAudioFiles || []).find(f => keywordRegex.test(f.name));
+        if (cloudMatch) {
+          const dlRes = await fetch(`${CLOUD_AUDIO_API}?action=download&id=${encodeURIComponent(cloudMatch.id)}`);
+          const dlData = await dlRes.json();
+          if (dlData && dlData.ok && dlData.base64) {
+            stopSpeech();
+            const blob = base64ToBlobG6(dlData.base64, dlData.mime || cloudMatch.mime);
+            // 自動快取到本機 IndexedDB，下次點擊秒播免重抓！
+            await saveLibFile({
+              id: 'cloud_' + cloudMatch.id,
+              name: dlData.name || cloudMatch.name,
+              folder: detectFolderName(dlData.name || cloudMatch.name),
+              kind: 'audio',
+              mime: dlData.mime || 'audio/mpeg',
+              blob,
+              createdAt: Date.now()
+            }).catch(() => {});
+            const url = URL.createObjectURL(blob);
+            activeBlobUrls.push(url);
+            currentMp3Audio = new Audio(url);
+            currentMp3Audio.playbackRate = slowSpeech ? 0.75 : 1.0;
+            if (btn) btn.textContent = '⏸️ 暫停原音';
+            if (stopBtn) stopBtn.classList.remove('hidden');
+            currentMp3Audio.onended = () => {
+              if (btn) btn.textContent = defaultLabel || '🔊 朗讀課文';
+              if (stopBtn) stopBtn.classList.add('hidden');
+              currentMp3Audio = null;
+            };
+            await currentMp3Audio.play();
+            showToast(`☁️ 已自動載入並播放雲端原音：${cloudMatch.name}`, '🎧');
+            return;
+          }
+        }
+      } catch (e) {
+        if (btn) btn.textContent = defaultLabel || '🔊 朗讀課文';
+      }
+    }
+
+    // 3. 備援：瀏覽器語音朗讀
     toggleSpeakWithPause(fallbackText, btn, stopBtn, defaultLabel);
   }
 
@@ -1498,18 +1573,26 @@ document.addEventListener('DOMContentLoaded', () => {
       const readBtn = header.querySelector('#btn-read-story');
       const stopBtn = header.querySelector('#btn-stop-story');
       readBtn.addEventListener('click', () => {
-        if (currentUnit === 'starter') {
-          if (currentMp3Audio && !currentMp3Audio.paused) {
-            currentMp3Audio.pause();
-            readBtn.textContent = '▶️ 繼續原音';
-          } else if (currentMp3Audio && currentMp3Audio.paused) {
-            currentMp3Audio.play();
-            readBtn.textContent = '⏸️ 暫停原音';
-          } else {
-            playStarterMp3OrSpeak(/(starter|p2|page\s*2|story)/i, u.story, readBtn, stopBtn, '🔊 朗讀課文');
-          }
+        // 依課本 PDF 上標示的「CD 編號 + 音軌數字」精準配對原音 MP3
+        const unitAudioMap = {
+          starter: /(starter|cd\s*1.*0?4|1[-_\s]*0?4\b|track\s*0?4\b|4[-–]5)/i,
+          u1: /(cd\s*1.*16|1[-_\s]*16\b|track\s*16\b|16[-–]17)/i,
+          u2: /(cd\s*1.*32|1[-_\s]*32\b|track\s*32\b|32[-–]33)/i,
+          r1: /(cd\s*1.*48|1[-_\s]*48\b|track\s*48\b)/i,
+          u3: /(cd\s*2.*0?2|2[-_\s]*0?2\b|track\s*0?2\b|2[-–]3)/i,
+          u4: /(cd\s*2.*18|2[-_\s]*18\b|track\s*18\b|18[-–]19)/i,
+          r2: /(cd\s*2.*33|2[-_\s]*33\b|track\s*33\b)/i,
+          culture: /(culture|new\s*year)/i
+        };
+        const kw = unitAudioMap[currentUnit] || new RegExp(currentUnit, 'i');
+        if (currentMp3Audio && !currentMp3Audio.paused) {
+          currentMp3Audio.pause();
+          readBtn.textContent = '▶️ 繼續原音';
+        } else if (currentMp3Audio && currentMp3Audio.paused) {
+          currentMp3Audio.play();
+          readBtn.textContent = '⏸️ 暫停原音';
         } else {
-          toggleSpeakWithPause(u.story, readBtn, stopBtn, '🔊 朗讀課文');
+          playStarterMp3OrSpeak(kw, u.story, readBtn, stopBtn, '🔊 朗讀課文');
         }
       });
       stopBtn.addEventListener('click', () => stopSpeech());
